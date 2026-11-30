@@ -49,7 +49,8 @@ $chainMap = [
 
     'CU->TA->BM'                     => 21,
     'CU->TA->TE->BH'                 => 22,
-    'CU->TA->F->BH'                 => 23,
+    'CU->TA->CA->BH'                 => 23,
+    'CU->TA->F->BH'                 => 24,
 ];
 $upperChain =[];
 $upperChainString = null;
@@ -297,6 +298,11 @@ function resolveUpperChain($conn, $initialReference)
             'CTE' => [
                 'chief_techno_enterprise',
                 'chief_techno_enterprise_id'
+            ],
+            // BH is the final level in your chainMap.
+            'BH' => [
+                'employees',
+                'employee_id'
             ]
         ];
 
@@ -370,10 +376,6 @@ function resolveUpperChain($conn, $initialReference)
             'ETE' => [
                 'executive_techno_enterprise',
                 'executive_techno_enterprise_id'
-            ],
-            'BH' => [
-                'employees',
-                'employee_id'
             ]
         ];
 
@@ -410,28 +412,37 @@ function resolveUpperChain($conn, $initialReference)
             $reference
         );
 
-        /*
-         * Move to the next upper level.
-         */
-        if (!array_key_exists('reference_no', $record)) {
+        
+        // ==========================================
+        // GET NEXT UPPER-LEVEL REFERENCE
+        // ==========================================
+
+        // Employees (BH) use reporting_manger.
+        // All other hierarchy tables use reference_no.
+        $referenceColumn = ($prefix === 'BH')
+            ? 'reporting_manger'
+            : 'reference_no';
+
+        if (!array_key_exists($referenceColumn, $record)) {
             return [
                 'success' => false,
-                'error' => "reference_no column missing in {$table}.",
+                'error' => "{$referenceColumn} column missing in {$table}.",
                 'chain' => implode('->', $chain),
                 'chain_details' => $chainDetails
             ];
         }
 
-        $reference = trim((string) $record['reference_no']);
+        $reference = trim((string)($record[$referenceColumn] ?? ''));
 
         if ($reference === '') {
             return [
                 'success' => false,
-                'error' => "reference_no is empty in {$table}.",
+                'error' => "{$referenceColumn} is empty in {$table}.",
                 'chain' => implode('->', $chain),
                 'chain_details' => $chainDetails
             ];
         }
+
     }
 
     return [
@@ -823,52 +834,52 @@ if (strtoupper(trim((string) $prefix)) === 'CU') {
             $debugJson = '{}';
         }
 
-        // echo '<script>
-        //     (function () {
-        //         var debugData = ' . $debugJson . ';
+        echo '<script>
+            (function () {
+                var debugData = ' . $debugJson . ';
 
-        //         console.group("CU Upper Chain Debug");
+                console.group("CU Upper Chain Debug");
 
-        //         console.log("Prefix:", debugData.prefix);
-        //         console.log("User ID:", debugData.user_id);
+                console.log("Prefix:", debugData.prefix);
+                console.log("User ID:", debugData.user_id);
 
-        //         console.log(
-        //             "Upper Chain Result:",
-        //             debugData.upper_chain
-        //         );
+                console.log(
+                    "Upper Chain Result:",
+                    debugData.upper_chain
+                );
 
-        //         console.log(
-        //             "Resolved Chain:",
-        //             debugData.upper_chain.chain || null
-        //         );
+                console.log(
+                    "Resolved Chain:",
+                    debugData.upper_chain.chain || null
+                );
 
-        //         console.log(
-        //             "Upper Chain ID:",
-        //             debugData.upper_chain.upper_chain_id || null
-        //         );
+                console.log(
+                    "Upper Chain ID:",
+                    debugData.upper_chain.upper_chain_id || null
+                );
 
-        //         console.log(
-        //             "Chain Details (all levels):",
-        //             debugData.upper_chain.chain_details || []
-        //         );
+                console.log(
+                    "Chain Details (all levels):",
+                    debugData.upper_chain.chain_details || []
+                );
 
-        //         console.table(
-        //             debugData.upper_chain.chain_details || []
-        //         );
+                console.table(
+                    debugData.upper_chain.chain_details || []
+                );
 
-        //         console.log(
-        //             "Customer Referrals:",
-        //             debugData.customer_referrals
-        //         );
+                console.log(
+                    "Customer Referrals:",
+                    debugData.customer_referrals
+                );
 
-        //         console.log(
-        //             "Global Chain Map:",
-        //             debugData.chain_map
-        //         );
+                console.log(
+                    "Global Chain Map:",
+                    debugData.chain_map
+                );
 
-        //         console.groupEnd();
-        //     })();
-        // </script>';
+                console.groupEnd();
+            })();
+        </script>';
 
     } catch (Throwable $e) {
 
