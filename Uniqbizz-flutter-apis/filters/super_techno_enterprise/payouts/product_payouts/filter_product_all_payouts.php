@@ -37,8 +37,8 @@
 
     $checkStmt = $conn->prepare("
         SELECT 1 
-        FROM super_techno_eneterprise 
-        WHERE super_techno_eneterprise_id = :user_ref 
+        FROM super_techno_enterprise 
+        WHERE super_techno_enterprise_id = :user_ref 
         LIMIT 1
     ");
     $checkStmt->bindValue(':user_ref', $userId, PDO::PARAM_STR);

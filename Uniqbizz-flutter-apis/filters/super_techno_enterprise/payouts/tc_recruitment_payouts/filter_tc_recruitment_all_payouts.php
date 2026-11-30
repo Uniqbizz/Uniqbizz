@@ -54,7 +54,7 @@
         exit;
     }
 
-    $columnDesignation = 'buiness_mentor'; // Fixed as per your code
+    $columnDesignation = 'business_mentor'; // Fixed as per your code
 
     // Prepare SQL with date filtering
     $sql = "SELECT * FROM `ca_ta_payout` WHERE $columnDesignation = :userId";
