@@ -32,16 +32,18 @@
                 (
                     (
                         SELECT COUNT(*)
-                        FROM corporate_agency
-                        WHERE reference_no = :user_id
-                        AND status IN (1,3)
+                        FROM corporate_agency ca
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
+                        AND ca.status IN (1,3)
                     )
                     +
                     (
                         SELECT COUNT(*)
-                        FROM sub_franchisee
-                        WHERE reference_no = :user_id
-                        AND status IN (1,3)
+                        FROM sub_franchisee ca
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
+                        AND ca.status IN (1,3)
                     )
                 ) AS te_count,
 
@@ -51,7 +53,8 @@
                         FROM ca_travelagency ta
                         INNER JOIN corporate_agency ca
                             ON ta.reference_no = ca.corporate_agency_id
-                        WHERE ca.reference_no = :user_id
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
                     )
@@ -61,7 +64,8 @@
                         FROM ca_travelagency ta
                         INNER JOIN sub_franchisee ca
                             ON ta.reference_no = ca.sub_franchisee_id
-                        WHERE ca.reference_no = :user_id
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
                     )
@@ -75,7 +79,8 @@
                             ON cu.ta_reference_no = ta.ca_travelagency_id
                         INNER JOIN corporate_agency ca
                             ON ta.reference_no = ca.corporate_agency_id
-                        WHERE ca.reference_no = :user_id
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
                         AND cu.status IN (1,3)
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
@@ -88,7 +93,8 @@
                             ON cu.ta_reference_no = ta.ca_travelagency_id
                         INNER JOIN sub_franchisee ca
                             ON ta.reference_no = ca.sub_franchisee_id
-                        WHERE ca.reference_no = :user_id
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        WHERE ste.reference_no = :user_id
                         AND cu.status IN (1,3)
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
@@ -97,79 +103,79 @@
 
                 (
                     (
-                        SELECT COALESCE(SUM(ste_amount),0)
+                        SELECT COALESCE(SUM(ete_amount),0)
                         FROM techno_enterprise_payout
-                        WHERE ste_id = :user_id
+                        WHERE ete_id = :user_id
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commission_mf),0)
+                        SELECT COALESCE(SUM(commission_zm),0)
                         FROM sub_franchisee_payout
-                        WHERE master_franchisee = :user_id
+                        WHERE zonal_manager = :user_id
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commision_bm),0)
+                        SELECT COALESCE(SUM(commision_bdm),0)
                         FROM ca_cu_payout
-                        WHERE business_mentor = :user_id
+                        WHERE business_development_manager = :user_id
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(bm_amt),0)
+                        SELECT COALESCE(SUM(bdm_amt),0)
                         FROM product_payout
-                        WHERE bm_id = :user_id
+                        WHERE bdm_id = :user_id
                     )
                 ) AS all_earning,
 
                 (
                     (
-                        SELECT COALESCE(SUM(ste_amount),0)
+                        SELECT COALESCE(SUM(ete_amount),0)
                         FROM techno_enterprise_payout
-                        WHERE ste_id = :user_id AND ste_status=2
+                        WHERE ete_id = :user_id AND ete_status=2
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commission_mf),0)
+                        SELECT COALESCE(SUM(commission_zm),0)
                         FROM sub_franchisee_payout
-                        WHERE master_franchisee = :user_id AND status_mf=2
+                        WHERE zonal_manager = :user_id AND status_zm=2
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commision_bm),0)
+                        SELECT COALESCE(SUM(commision_bdm),0)
                         FROM ca_cu_payout
-                        WHERE business_mentor = :user_id AND status_bm=2
+                        WHERE business_development_manager = :user_id AND status_bdm=2
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(bm_amt),0)
+                        SELECT COALESCE(SUM(bdm_amt),0)
                         FROM product_payout
-                        WHERE bm_id = :user_id AND bm_status=2
+                        WHERE bdm_id = :user_id AND bdm_status=2
                     )
                 ) AS all_pending_earning,
 
                 (
                     (
-                        SELECT COALESCE(SUM(ste_amount),0)
+                        SELECT COALESCE(SUM(ete_amount),0)
                         FROM techno_enterprise_payout
-                        WHERE ste_id = :user_id AND ste_status=1
+                        WHERE ete_id = :user_id AND ete_status=1
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commission_mf),0)
+                        SELECT COALESCE(SUM(commission_zm),0)
                         FROM sub_franchisee_payout
-                        WHERE master_franchisee = :user_id AND status_mf=1
+                        WHERE zonal_manager = :user_id AND status_zm=1
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(commision_bm),0)
+                        SELECT COALESCE(SUM(commision_bdm),0)
                         FROM ca_cu_payout
-                        WHERE business_mentor = :user_id AND status_bm=1
+                        WHERE business_development_manager = :user_id AND status_bdm=1
                     )
                     +
                     (
-                        SELECT COALESCE(SUM(bm_amt),0)
+                        SELECT COALESCE(SUM(bdm_amt),0)
                         FROM product_payout
-                        WHERE bm_id = :user_id AND bm_status=1
+                        WHERE bdm_id = :user_id AND bdm_status=1
                     )
                 ) AS all_paid_earning
         ");

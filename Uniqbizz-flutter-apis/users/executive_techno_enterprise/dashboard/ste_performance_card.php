@@ -70,7 +70,8 @@
                     ON cu.ta_reference_no = ta.ca_travelagency_id
                     AND cu.status IN (1,3)
 
-                WHERE ca.reference_no = :user_id
+                LEFT JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                WHERE ste.reference_no = :user_id
                 AND ca.status IN (1,3)
 
                 GROUP BY

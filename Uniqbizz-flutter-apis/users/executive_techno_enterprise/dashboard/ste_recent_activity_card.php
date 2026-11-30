@@ -47,12 +47,13 @@
 
         $sqlTE = $conn->prepare("
             SELECT
-                CONCAT(firstname,' ',lastname) AS name,
-                register_date AS activity_date
-            FROM corporate_agency
-            WHERE reference_no = :user_id
-            AND status IN (1,3)
-            ORDER BY register_date DESC
+                CONCAT(ca.firstname,' ',ca.lastname) AS name,
+                ca.register_date AS activity_date
+            FROM corporate_agency ca
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            WHERE ste.reference_no = :user_id
+            AND ca.status IN (1,3)
+            ORDER BY ca.register_date DESC
             LIMIT 2
         ");
 
@@ -78,12 +79,13 @@
 
         $sqlF = $conn->prepare("
             SELECT
-                CONCAT(firstname,' ',lastname) AS name,
-                register_date AS activity_date
-            FROM sub_franchisee
-            WHERE reference_no = :user_id
-            AND status IN (1,3)
-            ORDER BY register_date DESC
+                CONCAT(ca.firstname,' ',ca.lastname) AS name,
+                ca.register_date AS activity_date
+            FROM ca.sub_franchisee
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            WHERE ste.reference_no = :user_id
+            AND ca.status IN (1,3)
+            ORDER BY ca.register_date DESC
             LIMIT 2
         ");
 
@@ -116,7 +118,8 @@
                 ON cu.ta_reference_no = ta.ca_travelagency_id
             INNER JOIN corporate_agency ca
                 ON ta.reference_no = ca.corporate_agency_id
-            WHERE ca.reference_no = :user_id
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            WHERE ste.reference_no = :user_id
             AND cu.status IN (1,3)
             ORDER BY cu.register_date DESC
             LIMIT 2
@@ -144,10 +147,10 @@
 
         $sqlRecruitment = $conn->prepare("
             SELECT
-                ste_amount,
+                ete_amount,
                 created_date
             FROM techno_enterprise_payout
-            WHERE ste_id = :user_id
+            WHERE ete_id = :user_id
             ORDER BY created_date DESC
             LIMIT 2
         ");
@@ -174,10 +177,10 @@
 
         $sqlFRecruitment = $conn->prepare("
             SELECT
-                commission_mf,
+                commission_zm,
                 created_date
             FROM sub_franchisee_payout
-            WHERE master_franchisee = :user_id
+            WHERE zonal_manager = :user_id
             ORDER BY created_date DESC
             LIMIT 2
         ");
@@ -204,10 +207,10 @@
 
         $sqlCRecruitment = $conn->prepare("
             SELECT
-                commision_bm,
+                commision_bdm,
                 created_date
             FROM ca_cu_payout
-            WHERE business_mentor = :user_id
+            WHERE business_development_manager = :user_id
             ORDER BY created_date DESC
             LIMIT 2
         ");
@@ -234,10 +237,10 @@
 
         $sqlBooking = $conn->prepare("
             SELECT
-                bm_amt,
+                bdm_amt,
                 created_date
             FROM product_payout
-            WHERE bm_id = :user_id
+            WHERE bdm_id = :user_id
             ORDER BY created_date DESC
             LIMIT 2
         ");
