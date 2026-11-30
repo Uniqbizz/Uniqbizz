@@ -526,7 +526,7 @@
                             SELECT *
                             FROM request_details_reply
                             WHERE request_id = :request_id
-                            ORDER BY id DESC
+                            ORDER BY id ASC
                         ");
 
                         $replyStmt->execute([
@@ -564,7 +564,7 @@
 
                         include(__DIR__ . '/ajax/tour_details_data.php');
                     ?>
-                                <div class="accordion custom-history-accordion" id="formHistoryAccordion">
+                            <div class="accordion custom-history-accordion" id="formHistoryAccordion">
                                 <!-- Section 1 -->
                                 <div class="accordion-item">
 
@@ -1905,7 +1905,7 @@
                             $stmt->execute([
                                 ':request_id' => $request_id,
                                 ':package_id' => $package_id,
-                                ':reply_id'   => $reply_id
+                                ':reply_id'   => $replyData['id']
                             ]);
 
                             $existingCustomerReply = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -4030,7 +4030,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
                             
 
                     <?php endforeach;

@@ -47,7 +47,9 @@ $chainMap = [
     'CU->TA->F->BM'                  => 19,
     'CU->TA->F->STE->ETE->CTE'       => 20,
 
-    'CU->TA->BM'                     => 21
+    'CU->TA->BM'                     => 21,
+    'CU->TA->TE->BH'                 => 22,
+    'CU->TA->F->BH'                 => 23,
 ];
 $upperChain =[];
 $upperChainString = null;
