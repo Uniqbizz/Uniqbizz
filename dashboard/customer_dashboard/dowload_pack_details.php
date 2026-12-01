@@ -187,23 +187,37 @@ if ($data9->rowCount() > 0) {
                                                 <h4 class="title">Included</h4>
                                                 <ul class="expect-list">
                                                     <?php
-                                                    $decription = $itinery['inclusion'];
-                                                    $decription_1 = explode('.', $decription);
-                                                    foreach ($decription_1 as $desc) {
-                                                        echo ' <li class="list">' . $desc . '</li> ';
+                                                    $inclusions = json_decode($itinery['inclusion'] ?? '[]', true);
+
+                                                    if (is_array($inclusions)) {
+                                                        foreach ($inclusions as $desc) {
+                                                            $desc = trim($desc);
+
+                                                            if ($desc !== '') {
+                                                                echo '<li class="list">' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</li>';
+                                                            }
+                                                        }
                                                     }
                                                     ?>
                                                 </ul>
                                             </div>
+
                                             <div class="divider border-1 p-0"></div>
+
                                             <div class="includ-exclude-point col-md-5">
                                                 <h4 class="title">Exclude</h4>
                                                 <ul class="expect-list">
                                                     <?php
-                                                    $decription = $itinery['exclusion'];
-                                                    $decription_1 = explode('.', $decription);
-                                                    foreach ($decription_1 as $desc) {
-                                                        echo ' <li class="list">' . $desc . '</li> ';
+                                                    $exclusions = json_decode($itinery['exclusion'] ?? '[]', true);
+
+                                                    if (is_array($exclusions)) {
+                                                        foreach ($exclusions as $desc) {
+                                                            $desc = trim($desc);
+
+                                                            if ($desc !== '') {
+                                                                echo '<li class="list">' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</li>';
+                                                            }
+                                                        }
                                                     }
                                                     ?>
                                                 </ul>
