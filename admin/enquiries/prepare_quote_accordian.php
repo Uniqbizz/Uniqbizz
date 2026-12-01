@@ -1884,7 +1884,7 @@
 
                                             $requestDetailsMarkup = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
                                             ?>
-                                            <?php if (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19, 21,22,23], true)) { ?>
+                                            <?php if (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24], true)) { ?>
                                             <!-- cu->tc->te/f->bm/mf/sf -->
                                             <div class="table-responsive">
                                                 <table class="table table-bordered table-hover align-middle mb-0">
@@ -5024,7 +5024,7 @@
                                         ?>
 
 
-                                            <?php if (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23], true)) { ?>
+                                            <?php if (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24], true)) { ?>
                                             <!-- cu->tc->te/f->bm/mf/sf -->
                                             <div class="table-responsive">
                                                 <table class="table table-bordered table-hover align-middle mb-0 commission-incentive-table">
