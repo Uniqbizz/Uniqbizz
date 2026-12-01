@@ -3857,6 +3857,77 @@
                                                                                 </p>
 
                                                                             <?php } ?>
+                                                                            <!-- ================================== -->
+                                                                            <!-- POSITIVE APPROVAL FEEDBACK -->
+                                                                            <!-- ================================== -->
+
+                                                                            <div class="ubx-approval-feedback mt-3 mb-3">
+
+                                                                                <h6 class="fw-bold text-success mb-2">
+                                                                                    <i class="ri-emotion-happy-line me-1"></i>
+                                                                                    What do you like about this quotation?
+                                                                                    <span class="text-muted fw-normal">(Optional)</span>
+                                                                                </h6>
+
+                                                                                <div class="ubx-reason-list">
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="The quotation is within my budget">
+                                                                                        <span>The quotation is within my budget</span>
+                                                                                    </label>
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="I like the itinerary and destinations">
+                                                                                        <span>I like the itinerary and destinations</span>
+                                                                                    </label>
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="The package inclusions meet my expectations">
+                                                                                        <span>The package inclusions meet my expectations</span>
+                                                                                    </label>
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="The pricing and services are satisfactory">
+                                                                                        <span>The pricing and services are satisfactory</span>
+                                                                                    </label>
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="The quotation meets my travel requirements">
+                                                                                        <span>The quotation meets my travel requirements</span>
+                                                                                    </label>
+
+                                                                                    <label class="ubx-reason-option">
+                                                                                        <input type="radio" name="approval_reason"
+                                                                                            value="Other" id="ubxOtherApprovalReason">
+                                                                                        <span>Other</span>
+                                                                                    </label>
+
+                                                                                </div>
+
+                                                                                <div class="mt-3" id="ubxOtherApprovalReasonBox" style="display:none;">
+
+                                                                                    <label class="form-label fontSize11 fw-semibold">
+                                                                                        Please share your feedback
+                                                                                    </label>
+
+                                                                                    <textarea
+                                                                                        class="form-control"
+                                                                                        name="approval_other_reason"
+                                                                                        id="ubxOtherApprovalReasonText"
+                                                                                        rows="3"
+                                                                                        maxlength="1000"
+                                                                                        placeholder="Tell us what you like about this quotation..."
+                                                                                        disabled
+                                                                                    ></textarea>
+
+                                                                                </div>
+
+                                                                            </div>
 
                                                                             <div class="ubx-approval-note mb-3">
                                                                                 <i class="ri-shield-check-line me-1"></i>
@@ -4651,7 +4722,79 @@
 
                 }
 
+                $(document).on('change', 'input[name="approval_reason"]', function () {
 
+                    if ($(this).val() === 'Other') {
+
+                        $('#ubxOtherApprovalReasonBox').slideDown(200);
+                        $('#ubxOtherApprovalReasonText')
+                            .prop('disabled', false);
+
+                    } else {
+
+                        $('#ubxOtherApprovalReasonBox').slideUp(200);
+                        $('#ubxOtherApprovalReasonText')
+                            .prop('disabled', true)
+                            .val('');
+                    }
+
+                });  
+                // ==========================================
+                // APPROVAL OTHER REASON
+                // ==========================================
+
+                function toggleOtherApprovalReason() {
+
+                    if (!approvePanel) {
+                        return;
+                    }
+
+                    var selectedReason = approvePanel.querySelector(
+                        'input[name="approval_reason"]:checked'
+                    );
+
+                    var isOther = selectedReason &&
+                        selectedReason.value.trim().toLowerCase() === 'other';
+
+                    var otherBox = document.getElementById(
+                        'ubxOtherApprovalReasonBox'
+                    );
+
+                    var otherText = document.getElementById(
+                        'ubxOtherApprovalReasonText'
+                    );
+
+                    if (otherBox) {
+                        otherBox.style.display = isOther ? 'block' : 'none';
+                    }
+
+                    if (otherText) {
+
+                        otherText.disabled = !isOther;
+                        otherText.required = !!isOther;
+                        otherText.maxLength = 999;
+
+                        if (!isOther) {
+                            otherText.value = '';
+                        }
+                    }
+                }
+
+                // Listen for approval reason changes
+                if (approvePanel) {
+
+                    approvePanel.querySelectorAll(
+                        'input[name="approval_reason"]'
+                    ).forEach(function (radio) {
+
+                        radio.addEventListener('change', toggleOtherApprovalReason);
+
+                    });
+
+                }
+
+                // Initialize approval reason
+                toggleOtherApprovalReason();                                                     
                 // ==========================================
                 // OTHER REJECTION REASON
                 // ==========================================
@@ -4902,11 +5045,33 @@
 
                     if (selectedAction === 'approved') {
 
-                        if (!validateMemberDetails()) {
+                    // Validate traveller details
+                    if (!validateMemberDetails()) {
+                        return;
+                    }
+
+                    // Validate Other approval feedback
+                    var selectedApprovalReason = approvePanel.querySelector(
+                        'input[name="approval_reason"]:checked'
+                    );
+
+                    if (
+                        selectedApprovalReason &&
+                        selectedApprovalReason.value.trim().toLowerCase() === 'other'
+                    ) {
+
+                        var approvalOtherText = document.getElementById(
+                            'ubxOtherApprovalReasonText'
+                        );
+
+                        if (!approvalOtherText || !validateTextLength(
+                            approvalOtherText,
+                            'Approval Feedback'
+                        )) {
                             return;
                         }
-
                     }
+                }
 
 
                     // ==================================

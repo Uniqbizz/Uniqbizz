@@ -217,6 +217,41 @@ $vehicleOptions = [
                                                      per adult
                                                 </div>
                                             </div>
+                                            <?php
+                                                $formattedValidity = !empty($validity)
+                                                    ? date('d-F-Y', strtotime($validity))
+                                                    : '';
+                                            ?>
+
+                                            <div class="d-flex flex-column gap-1 mt-2">
+
+                                                <!-- Package Validity -->
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <i class="ri-calendar-check-line text-success"></i>
+                                                    <span class="small">
+                                                        Package validity:
+                                                        <strong class="priceTextGreen">
+                                                            <?= htmlspecialchars($formattedValidity) ?>
+                                                        </strong>
+                                                    </span>
+                                                </div>
+
+                                                <!-- Coupon Applicability -->
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <?php if (isset($_SESSION['user_type_id_value']) && $_SESSION['user_type_id_value'] == 10 && (int)$couponApplicable === 1) { ?>
+                                                        <i class="ri-coupon-3-line text-success"></i>
+                                                        <span class="small text-success">
+                                                            Coupons applicable on this package
+                                                        </span>
+                                                    <?php } else { ?>
+                                                        <i class="ri-coupon-3-line text-danger"></i>
+                                                        <span class="small text-danger">
+                                                            Coupons not applicable on this package
+                                                        </span>
+                                                    <?php } ?>
+                                                </div>
+
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -568,6 +603,7 @@ $vehicleOptions = [
                                     </div>
                                     
                                     <?php if(isset($_SESSION['user_type_id_value']) && $_SESSION['user_type_id_value'] == 10 && $_SESSION['customer_type'] == 'Neo Select'){  ?>
+                                    <?php if($couponApplicable == 1): ?>
                                     <hr class="my-1 border border-2 mx-3">
                                     <div class="p-3 pb-0">
                                         <p class="fontSize10 fw-bold mb-2">
@@ -600,6 +636,7 @@ $vehicleOptions = [
                                         </p>
                                     </div>
                                     <?php
+                                    endif;
                                     $referralWalletBalance = $referralBalance ?? 0;
                                     $discountWalletBalance = $discountBalance ?? 0;
                                     ?>
@@ -658,7 +695,7 @@ $vehicleOptions = [
                                         </div>
                                         <!-- COUPON SELECT -->
                                         <div class="package-coupon-box">
-
+                                            <?php if($couponApplicable == 1): ?>
                                             <!-- COUPON SELECTION ROW -->
                                             <div class="d-flex align-items-center gap-2 mb-3">
 
@@ -698,7 +735,7 @@ $vehicleOptions = [
                                                 </div>
 
                                             </div>
-
+                                            
                                             <!-- COUPON DISCOUNT ROW -->
                                             <div class="d-flex justify-content-between align-items-center px-2 mb-3">
 
@@ -712,6 +749,7 @@ $vehicleOptions = [
                                                 </span>
 
                                             </div>
+                                            
                                             <hr class="my-1 border border-2 mx-3">
                                             <div class=" p-3 d-flex justify-content-between px-3">
                                                 <p class="fontSize10 textDark fw-bold">
@@ -722,7 +760,8 @@ $vehicleOptions = [
                                                     - ₹ 0
                                                 </p>
                                             </div>
-                                            <?php
+                                            <?php 
+                                            endif; 
                                             $referralWalletBalance = $referralBalance ?? 0;
                                             ?>
 

@@ -723,40 +723,31 @@ function updateCouponDropdowns() {
 
 function generateCouponDropdowns() {
 
-    const adults =
-        parseInt($('#adultCount').val()) || 0;
+    if (!$('#couponPassengerContainer').length) {
+        return;
+    }
 
-    const children =
-        parseInt($('#childrenCount').val()) || 0;
+    adults = parseInt($('#adultCount').val()) || 0;
+    children = parseInt($('#childrenCount').val()) || 0;
 
-    const container =
-        $('#couponPassengerContainer');
+    container = $('#couponPassengerContainer');
 
     container.empty();
 
     // Create Adult rows
-    for (let i = 1; i <= adults; i++) {
-
-        container.append(
-            createCouponRow('Adult', i)
-        );
-
+    for (i = 1; i <= adults; i++) {
+        container.append(createCouponRow('Adult', i));
     }
 
     // Create Child rows
-    for (let i = 1; i <= children; i++) {
-
-        container.append(
-            createCouponRow('Child', i)
-        );
-
+    for (i = 1; i <= children; i++) {
+        container.append(createCouponRow('Child', i));
     }
 
     updateCouponDropdowns();
 
     // Reset total coupon discount
     updateTotalCouponDiscount();
-
 }
 
 // =====================================================
@@ -2147,29 +2138,30 @@ $("#submitRequst").on("click", function (e) {
     // -----------------------------------------------------
     // PASSENGER COUPONS
     // -----------------------------------------------------
-    $("#couponPassengerContainer .coupon-passenger-row").each(function () {
-        const select = $(this).find(".coupon-select");
-        if (select.length && select.val()) {
-            const selectedOption = select.find("option:selected");
-            // Get Adult 1 / Adult 2 / Child 1 etc.
-            const passenger =
-                $(this)
+    if ($("#couponPassengerContainer").length) {
+
+        $("#couponPassengerContainer .coupon-passenger-row").each(function () {
+
+            const select = $(this).find(".coupon-select");
+
+            if (select.length && select.val()) {
+                const selectedOption = select.find("option:selected");
+
+                const passenger = $(this)
                     .find("p.fontSize10")
                     .first()
                     .text()
                     .trim();
-            coupons.push({
-                passenger: passenger || "",
-                code: select.val(),
-                type:
-                    selectedOption.data("type") || "",
-                amount:
-                    parseFloat(
-                        selectedOption.data("amount")
-                    ) || 0
-            });
-        }
-    });
+
+                coupons.push({
+                    passenger: passenger || "",
+                    code: select.val(),
+                    type: selectedOption.data("type") || "",
+                    amount: parseFloat(selectedOption.data("amount")) || 0
+                });
+            }
+        });
+    }
     // -----------------------------------------------------
     // NORMAL CUSTOMER - ONE COUPON PER PACKAGE
     // -----------------------------------------------------

@@ -244,6 +244,23 @@ $stmtPolicy = $conn->prepare("
 
 $stmtPolicy->execute([$id]);
 $policies = $stmtPolicy->fetchAll(PDO::FETCH_ASSOC);
+$stmtPolicy1 = $conn->prepare("
+    SELECT coupon_allowed
+    FROM package_policy
+    WHERE package_id = ?
+    ORDER BY id ASC
+    LIMIT 1
+");
+
+$stmtPolicy1->execute([$id]);
+
+// 1 = Yes, 2 = No
+$couponApplicable = (int) $stmtPolicy1->fetchColumn();
+
+// Default to 2 (No) if no record exists
+if ($couponApplicable === 0) {
+    $couponApplicable = 2;
+}
 //share model start 30-07-2026
 
 $title = "Bizzmirth Holidays Pvt Ltd";

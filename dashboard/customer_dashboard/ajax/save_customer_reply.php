@@ -79,6 +79,12 @@ $replyId = filter_var(
     $_POST['reply_id'] ?? null,
     FILTER_VALIDATE_INT
 );
+$approvalReason = trim($_POST['approval_reason'] ?? '');
+$approvalOtherReason = trim($_POST['approval_other_reason'] ?? '');
+
+if ($approvalReason === 'Other') {
+    $approvalReason = $approvalOtherReason;
+}
 
 $responseAction = trim($_POST['response_action'] ?? '');
 
@@ -148,7 +154,58 @@ if ($responseAction === 'approved') {
 
     $title = 'Customer Approved the Quotation';
 
-    $message = 'Customer has approved the quotation and submitted the traveller details.';
+    $approvalReason = trim($_POST['approval_reason'] ?? '');
+    $approvalOtherReason = trim($_POST['approval_other_reason'] ?? '');
+
+    $allowedApprovalReasons = [
+        'The quotation is within my budget',
+        'I like the itinerary and destinations',
+        'The package inclusions meet my expectations',
+        'The pricing and services are satisfactory',
+        'The quotation meets my travel requirements',
+        'Other'
+    ];
+
+    if (
+        $approvalReason !== '' &&
+        !in_array($approvalReason, $allowedApprovalReasons, true)
+    ) {
+        sendResponse(
+            false,
+            'Please select a valid approval reason.',
+            422
+        );
+    }
+
+    if ($approvalReason === 'Other') {
+
+        if ($approvalOtherReason === '') {
+            sendResponse(
+                false,
+                'Please enter your approval feedback.',
+                422
+            );
+        }
+
+        if (mb_strlen($approvalOtherReason) > 999) {
+            sendResponse(
+                false,
+                'Approval feedback cannot exceed 999 characters.',
+                422
+            );
+        }
+
+        $message = $approvalOtherReason;
+
+    } elseif ($approvalReason !== '') {
+
+        $message = $approvalReason;
+
+    } else {
+
+        $message = 'Customer approved the quotation and submitted the traveller details.';
+
+    }
 
 }
 
