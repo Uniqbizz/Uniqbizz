@@ -10,7 +10,7 @@
     $prevdate = date(" F,Y", strtotime("-1 months")); //month and year. 'F' - month in Text form. '-1' to get prev month
     $prevDateMonth = date('m', strtotime("-1 months")); //month in number form. '-1' to get prev month
     $prevDateYear = date('Y');  //Year in number form. 
-    if ($userType == '10') {
+    if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         $base_url_sidebar = "/ca.uniqbizz.com/dashboard/customer_dashboard/";
         $base_url_asset = "/ca.uniqbizz.com/dashboard/";
         $home_url = "/ca.uniqbizz.com/";
@@ -67,7 +67,7 @@
     <!-- Date Range Picker CSS End -->
     
     <?php 
-        if ($userType == '10') {
+        if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
     ?>
     <!-- Customer Dashboard CSS -->
     <link rel="stylesheet" href="assets/css/customer_dashboard.css" />
