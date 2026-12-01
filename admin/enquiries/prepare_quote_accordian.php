@@ -34,6 +34,25 @@
     ]);
 
     $replyRecords = $replyStmt->fetchAll(PDO::FETCH_ASSOC);
+    // Get the latest customer reply status, if one exists.
+    $custReplyStmt = $conn->prepare("
+        SELECT status
+        FROM request_details_customer_reply
+        WHERE request_id = :request_id
+        ORDER BY id DESC
+        LIMIT 1
+    ");
+
+    $custReplyStmt->execute([
+        ':request_id' => $request_id
+    ]);
+
+    $custReplyResult = $custReplyStmt->fetch(PDO::FETCH_ASSOC);
+
+    // Latest status, or null if no customer reply exists.
+    $custReplyStatus = $custReplyResult
+        ? $custReplyResult['status']
+        : null;
 
 
     // ==========================================
@@ -46,6 +65,14 @@
         [1, 3],
         true
     );
+    // Customer reply status:
+    // 1 = Approved
+    // 2 = Change Request
+    // 0 = Cancelled / Rejected
+
+    if ($custReplyStatus !== null && (int) $custReplyStatus === 0) {
+        $showOriginalEditable = false;
+    }
 
 ?>
 <?php foreach ($replyRecords as $index => $replyData): ?>
