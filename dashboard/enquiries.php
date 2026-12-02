@@ -565,7 +565,7 @@
                     <?php }else{ 
                         // Get package_id from the latest record
                         $package_id = $requestData['package_id'] ?? 0;
-                        $reply_id = $requestData['id'] ?? 0;
+                        
 
                         include(__DIR__ . '/ajax/tour_details_data.php');
                     ?>
@@ -1841,7 +1841,7 @@
                                 </div>
                     <?php if($replyRecords){
                      foreach ($replyRecords as $index => $replyData): 
-
+                        $reply_id = $replyData['id'] ?? 0;
                         $accordionNumber = $index + 1;
 
                         $collapseId = 'collapseReply' . $accordionNumber;

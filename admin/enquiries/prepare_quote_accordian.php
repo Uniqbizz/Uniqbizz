@@ -413,25 +413,25 @@
 
                                                         <tr>
 
-                                                            <td class="fontSize11 text-center">
+                                                            <td class="fontSize10 text-center">
                                                                 <?= $index + 1 ?>
                                                             </td>
 
-                                                            <td class="fontSize11">
+                                                            <td class="fontSize10">
                                                                 <span class="badge <?= $badgeClass ?>">
                                                                     <?= htmlspecialchars($memberType, ENT_QUOTES, 'UTF-8') ?>
                                                                 </span>
                                                             </td>
 
-                                                            <td class="fontSize11 fw-semibold textDarkBlue">
+                                                            <td class="fontSize10 fw-semibold textDarkBlue">
                                                                 <?= htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8') ?>
                                                             </td>
 
-                                                            <td class="fontSize11">
+                                                            <td class="fontSize10">
                                                                 <?= htmlspecialchars($member['age'], ENT_QUOTES, 'UTF-8') ?>
                                                             </td>
 
-                                                            <td class="fontSize11">
+                                                            <td class="fontSize10">
                                                                 <?= htmlspecialchars($member['gender'], ENT_QUOTES, 'UTF-8') ?>
                                                             </td>
 
