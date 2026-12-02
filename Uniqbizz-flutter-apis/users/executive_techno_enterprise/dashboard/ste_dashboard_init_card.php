@@ -33,7 +33,7 @@
                     (
                         SELECT COUNT(*)
                         FROM corporate_agency ca
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND ca.status IN (1,3)
                     )
@@ -41,7 +41,7 @@
                     (
                         SELECT COUNT(*)
                         FROM sub_franchisee ca
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND ca.status IN (1,3)
                     )
@@ -53,7 +53,7 @@
                         FROM ca_travelagency ta
                         INNER JOIN corporate_agency ca
                             ON ta.reference_no = ca.corporate_agency_id
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
@@ -64,7 +64,7 @@
                         FROM ca_travelagency ta
                         INNER JOIN sub_franchisee ca
                             ON ta.reference_no = ca.sub_franchisee_id
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND ta.status IN (1,3)
                         AND ca.status IN (1,3)
@@ -79,7 +79,7 @@
                             ON cu.ta_reference_no = ta.ca_travelagency_id
                         INNER JOIN corporate_agency ca
                             ON ta.reference_no = ca.corporate_agency_id
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND cu.status IN (1,3)
                         AND ta.status IN (1,3)
@@ -93,7 +93,7 @@
                             ON cu.ta_reference_no = ta.ca_travelagency_id
                         INNER JOIN sub_franchisee ca
                             ON ta.reference_no = ca.sub_franchisee_id
-                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+                        INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                         WHERE ste.reference_no = :user_id
                         AND cu.status IN (1,3)
                         AND ta.status IN (1,3)

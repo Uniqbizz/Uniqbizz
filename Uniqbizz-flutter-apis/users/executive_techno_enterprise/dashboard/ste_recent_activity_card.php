@@ -50,7 +50,7 @@
                 CONCAT(ca.firstname,' ',ca.lastname) AS name,
                 ca.register_date AS activity_date
             FROM corporate_agency ca
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
             WHERE ste.reference_no = :user_id
             AND ca.status IN (1,3)
             ORDER BY ca.register_date DESC
@@ -81,8 +81,8 @@
             SELECT
                 CONCAT(ca.firstname,' ',ca.lastname) AS name,
                 ca.register_date AS activity_date
-            FROM ca.sub_franchisee
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            FROM sub_franchisee ca
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
             WHERE ste.reference_no = :user_id
             AND ca.status IN (1,3)
             ORDER BY ca.register_date DESC
@@ -118,7 +118,7 @@
                 ON cu.ta_reference_no = ta.ca_travelagency_id
             INNER JOIN corporate_agency ca
                 ON ta.reference_no = ca.corporate_agency_id
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
             WHERE ste.reference_no = :user_id
             AND cu.status IN (1,3)
             ORDER BY cu.register_date DESC
@@ -164,7 +164,7 @@
             $activities[] = [
                 'type' => 'recruitment',
                 'title' => 'TE Recruitment Commission Credited',
-                'description' => '+ ₹ ' . number_format($row['ste_amount']),
+                'description' => '+ ₹ ' . number_format($row['ete_amount']),
                 'date' => $row['created_date']
             ];
         }

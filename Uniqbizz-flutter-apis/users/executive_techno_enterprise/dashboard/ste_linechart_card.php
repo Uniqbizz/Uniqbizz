@@ -68,7 +68,7 @@
                 ON cu.ta_reference_no = ta.ca_travelagency_id
             INNER JOIN corporate_agency corp
                 ON ta.reference_no = corp.corporate_agency_id
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=corp.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=corp.reference_no
             WHERE ste.reference_no = :user_id
             AND cu.status IN (1,3)
             AND ta.status IN (1,3)
@@ -82,7 +82,7 @@
                 ON cu.ta_reference_no = ta.ca_travelagency_id
             INNER JOIN sub_franchisee sf
                 ON ta.reference_no = sf.sub_franchisee_id
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=corp.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=sf.reference_no
             WHERE ste.reference_no = :user_id
             AND cu.status IN (1,3)
             AND ta.status IN (1,3)
@@ -108,7 +108,7 @@
             FROM (
                 SELECT YEAR(ca.register_date) AS year
                 FROM corporate_agency ca
-                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=corp.reference_no
+                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
                 WHERE ste.reference_no = :user_id
                 AND ca.status IN (1,3)
 
@@ -116,7 +116,7 @@
 
                 SELECT YEAR(sf.register_date) AS year
                 FROM sub_franchisee sf
-                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=sf.reference_no
+                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=sf.reference_no
                 WHERE ste.reference_no = :user_id
                 AND sf.status IN (1,3)
             ) years_data
@@ -164,7 +164,7 @@
                     ON cu.ta_reference_no = ta.ca_travelagency_id
                 INNER JOIN corporate_agency corp
                     ON ta.reference_no = corp.corporate_agency_id
-                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=corp.reference_no
+                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=corp.reference_no
                 WHERE ste.reference_no = :user_id
                 AND YEAR(cu.register_date) = :selected_year
                 AND cu.status IN (1,3)
@@ -179,7 +179,7 @@
                     ON cu.ta_reference_no = ta.ca_travelagency_id
                 INNER JOIN sub_franchisee sf
                     ON ta.reference_no = sf.sub_franchisee_id
-                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=sf.reference_no
+                INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=sf.reference_no
                 WHERE ste.reference_no = :user_id
                 AND YEAR(cu.register_date) = :selected_year
                 AND cu.status IN (1,3)
@@ -208,7 +208,7 @@
                 MONTH(ca.register_date) AS month_no,
                 COUNT(*) AS te_count
             FROM corporate_agency ca
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=ca.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=ca.reference_no
             WHERE ste.reference_no = :user_id
             AND YEAR(ca.register_date) = :year
             AND ca.status IN (1,3)
@@ -234,7 +234,7 @@
                 MONTH(sf.register_date) AS month_no,
                 COUNT(*) AS sf_count
             FROM sub_franchisee sf
-            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise=sf.reference_no
+            INNER JOIN super_techno_enterprise ste on ste.super_techno_enterprise_id=sf.reference_no
             WHERE ste.reference_no = :user_id
             AND YEAR(sf.register_date) = :year
             AND sf.status IN (1,3)
