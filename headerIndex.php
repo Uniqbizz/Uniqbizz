@@ -211,7 +211,7 @@
                                                                         </a>
                                                                     </li>';
                                                             }else{
-                                                                $dashboardFolder = "dashboard/";
+                                                                $dashboardFolder = "dashboard";
 
                                                                 echo '<li class="d-flex">
                                                                         <i class="ri-dashboard-line align-content-center"></i>
@@ -477,7 +477,7 @@
                                                             </a>
                                                         </li>';
                                                 }else{
-                                                    $dashboardFolder = "dashboard/";
+                                                    $dashboardFolder = "dashboard";
 
                                                     echo '<li class="d-flex">
                                                             <i class="ri-dashboard-line align-content-center"></i>
