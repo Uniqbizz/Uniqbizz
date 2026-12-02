@@ -1128,8 +1128,15 @@ $vehicleOptions = [
             const gstPercentage = <?= json_encode((float)($gst['gst'] ?? 0)) ?>;
             // validity
             const packValidity = <?= json_encode($validity) ?>;
-            const isCustomerLogin = <?= (int)($_SESSION['user_type_id_value'] ?? 0) === 10 ? 'true' : 'false' ?>;
-            
+            const isCustomerLogin = <?= (
+                (int)($_SESSION['user_type_id_value'] ?? 0) === 10 &&
+                in_array($_SESSION['customer_type'] ?? '', ['Neo Select', 'Premium'], true)
+            ) ? 'true' : 'false' ?>;
+
+            const isCustomerLogin1 = <?= (
+                (int)($_SESSION['user_type_id_value'] ?? 0) === 10 &&
+                !in_array($_SESSION['customer_type'] ?? '', ['Neo Select', 'Premium'], true)
+            ) ? 'true' : 'false' ?>;
         </script>
         <script src="assets/js/requestDetails.js"></script>
         <script>

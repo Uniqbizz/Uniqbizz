@@ -2426,7 +2426,7 @@ $("#submitRequst").on("click", function (e) {
                         </div>
                     `,
                     showConfirmButton: true,
-                    showDenyButton: isCustomerLogin,
+                    showDenyButton: isCustomerLogin || isCustomerLogin1,
 
                     confirmButtonText: "Done",
                     denyButtonText: "View Enquiry",
@@ -2447,12 +2447,12 @@ $("#submitRequst").on("click", function (e) {
 
                             if (isCustomerLogin) {
                                 window.location.href = 'dashboard/customer_dashboard/enquiries_list.php';
+                            } else if (isCustomerLogin1) {
+                                window.location.href = 'dashboard/enquiries_list.php';
                             }
 
                         } else if (result.isConfirmed) {
-
                             window.location.reload();
-
                         }
 
                     });

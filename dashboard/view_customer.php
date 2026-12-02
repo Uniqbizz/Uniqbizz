@@ -1,6 +1,6 @@
 <?php
     include_once 'dashboard_user_details.php';
-    if ($userType == '10') {
+    if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         $base_url_sidebar = "/ca.uniqbizz.com/dashboard/customer_dashboard/";
         $base_url_asset = "/ca.uniqbizz.com/dashboard/";
         $home_url = "/ca.uniqbizz.com/";
@@ -64,7 +64,7 @@
         <div id="layout-wrapper">
 
             <?php 
-                if ($userType == 10) {
+                if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                     include_once(__DIR__ . '/customer_dashboard/customer_header.php');
                 }else{
 
@@ -98,7 +98,7 @@
             </div><!-- /.modal -->
             <!-- ========== App Menu ========== -->
             <?php 
-                if ($userType == 10) {
+                if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                     include_once(__DIR__ . '/customer_dashboard/customer_sidebar.php');
                 }else{
 
@@ -123,7 +123,7 @@
                                         <ol class="breadcrumb m-0">
                                             <li class="breadcrumb-item"><a href="
                                             <?php 
-                                                if ($userType == '10') {
+                                                if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                                             ?>
                                                     <?= $base_url_sidebar ?>customer_dashboard.php
                                             <?php
@@ -2277,7 +2277,7 @@
 
                 </div><!-- End Page-content -->
                 <?php 
-                    if ($userType == 10) {
+                    if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                         include_once(__DIR__ . '/customer_dashboard/customer_footer.php');
                     }else{
 
@@ -2312,7 +2312,7 @@
         <!-- !-- materialdesign icon js- -->
         <script src="assets/js/pages/remix-icons-listing.js"></script>
         <?php 
-            if ($userType == 10) {
+            if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         ?>
         <!-- Vector map-->
         <script src="<?= $base_url ?>assets/libs/jsvectormap/js/jsvectormap.min.js"></script>

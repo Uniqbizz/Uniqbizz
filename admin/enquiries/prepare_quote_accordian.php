@@ -2588,7 +2588,7 @@
                                                         class="form-control"
                                                         id=""
                                                         name="coupon_adjustment"
-                                                        value="<?= $packagePricing['coupon_adjustment'] ??0.00?>"
+                                                        value="<?= $requestDetailsMarkup['coupon_adjustment'] ??0.00?>"
                                                         min="0"
                                                         step="1"
                                                         placeholder="0.00"
@@ -4103,7 +4103,7 @@
 
                                     <div class="d-flex justify-content-between align-items-center mt-2">
                                         <small class="text-muted">
-                                            You can select multiple coupons.
+                                            Hold Ctrl and click </br>to select multiple coupons.
                                         </small>
 
                                         <span class="fontSize10 fw-bold discountGreen"
@@ -4276,7 +4276,7 @@
 
                                     <div class="d-flex justify-content-between align-items-center mt-2">
                                         <small class="text-muted">
-                                            You can select multiple coupons.
+                                            Hold Ctrl and click to select multiple coupons.
                                         </small>
 
                                         <span class="fontSize10 fw-bold discountGreen"

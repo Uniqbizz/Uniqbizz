@@ -197,7 +197,7 @@
 <body>
     <div id="layout-wrapper">
        <?php 
-            if ($userType == 10) {
+            if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                 include_once(__DIR__ . '/customer_dashboard/customer_header.php');
             }else{
 
@@ -205,7 +205,7 @@
             }
         ?>
         <?php 
-            if ($userType == 10) {
+            if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                 include_once(__DIR__ . '/customer_dashboard/customer_sidebar.php');
             }else{
 
@@ -2149,7 +2149,7 @@
                     </div>
                 </div>
                 <?php 
-                    if ($userType == 10) {
+                    if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                         include_once(__DIR__ . '/customer_dashboard/customer_footer.php');
                     }else{
 
@@ -2306,7 +2306,7 @@
     <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
    
     <?php 
-        if ($userType == 10) {
+        if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
     ?>
     <script src="assets/js/pages/remix-icons-listing.js"></script>
     <!-- Vector map-->

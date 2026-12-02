@@ -80,6 +80,11 @@
                     <?php  
                         }else if($userType == "10"){
                     ?>
+                        <li class="nav-item <?php if ($first_part=="enquiries_list.php") {echo "actives"; } else  {echo "noactive";}?>">
+                            <a class="nav-link menu-link" href="enquiries_list.php" role="button" aria-expanded="false" aria-controls="sidebarDashboards">
+                                <i class="ri-questionnaire-line"></i> <span data-key="t-customer">Enquiries</span>
+                            </a>
+                        </li>
                         <li class="nav-item <?php if ($first_part=="view_customer.php") {echo "actives"; } else  {echo "noactive";}?>">
                             <a class="nav-link menu-link" href="view_customer.php" role="button" aria-expanded="false" aria-controls="sidebarDashboards">
                                 <i class="ri-contacts-line"></i> <span data-key="t-customer">Customer</span>

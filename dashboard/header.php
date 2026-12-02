@@ -426,7 +426,7 @@ include_once 'dashboard_user_details.php';
                             <!-- <img class="rounded-circle header-profile-user" src="<?php echo '../uploading/' . $profile_pic; ?>" alt="Header Avatar"> -->
                             <?php if (!empty($_SESSION['profile_pic'])): ?>
                                 <img
-                                    src="../../uploading/<?= $_SESSION['profile_pic'] ?>"
+                                    src="../uploading/<?= $_SESSION['profile_pic'] ?>"
                                     class="rounded-circle header-profile-user"
                                     alt="<?= htmlspecialchars($firstname . ' ' . $lastname) ?>"
                                 >

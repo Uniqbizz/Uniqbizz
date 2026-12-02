@@ -985,7 +985,7 @@ if (is_array($upperChain) && !empty($upperChain)) {
         $customerCom2=$packagePricingTechnoInstitution['L1_customer']?? 0.00;
         $customerCom3=$packagePricingTechnoInstitution['L2_customer']?? 0.00;
 
-    } elseif (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19,21], true)) {
+    } elseif (in_array($upperChainId, [9, 10, 11, 13, 14, 15, 17, 18, 19,21,22,23,24], true)) {
 
         // package_pricing_markup
         $suspenseAmount = $packagePricingMarkup['suspense'] ?? 0.00;

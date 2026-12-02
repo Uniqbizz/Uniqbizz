@@ -108,14 +108,14 @@
                                 <div class="col-12"> <!-- Page title -->
                                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                                         <p class="mb-sm-0 head fw-bold text-uppercase">Product Payout</p>
-                                        <div class="page-title-right sub-title">
+                                        <!-- <div class="page-title-right sub-title">
                                             <ol class="breadcrumb m-0">
                                                 <li class="breadcrumb-item">
                                                     <a href="view_business_consultant.php">View</a>
                                                 </li>
                                                 <li class="breadcrumb-item active">Payout</li>
                                             </ol>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </div> <!-- page title end -->
                                 <div class="card">
