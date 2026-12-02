@@ -215,7 +215,7 @@
 
                                                                 echo '<li class="d-flex">
                                                                         <i class="ri-dashboard-line align-content-center"></i>
-                                                                        <a class="dropdown-item" href="' . $dashboardFolder . 'index.php">
+                                                                        <a class="dropdown-item" href="' . $dashboardFolder . '/index.php">
                                                                             Dashboard
                                                                         </a>
                                                                     </li>';
@@ -481,7 +481,7 @@
 
                                                     echo '<li class="d-flex">
                                                             <i class="ri-dashboard-line align-content-center"></i>
-                                                            <a class="dropdown-item" href="' . $dashboardFolder . 'index.php">
+                                                            <a class="dropdown-item" href="' . $dashboardFolder . '/index.php">
                                                                 Dashboard
                                                             </a>
                                                         </li>';
