@@ -15,20 +15,14 @@ $TotalMonth = $request['month'] ?? null;
 $user_id = $request['userId'] ?? null;
 
 $designation = 'business_mentor';
-$commision = 'commision_bm';
+$commision = 'commision_bdm';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
 
 // Detect message column (same logic)
-$user_id_str = substr($user_id, 0, 1) == 'F' ? substr($user_id, 0, 1) : substr($user_id, 0, 2);
 
-if ($user_id_str == 'MF' || $user_id_str == 'SF' || $user_id_str == 'BM' || $user_id_str == 'ST') {
-    $messageCol = "message_bm";
-} else if ($user_id_str == 'F' || $user_id_str == 'CA' || $user_id_str == 'TE') {
-    $messageCol = "message_te";
-} else if ($user_id_str == 'TA') {
-    $messageCol = "message_tc";
-}
+$messageCol = "message_bdm";
+
 
 $response = [
     'success' => false,
@@ -87,10 +81,10 @@ try {
             ca.created_date,
             ca.status,
             ca.id,
-            ca.message_bm,
-            ca.message_bm,
-            ca.commision_bm,
-            ca.commision_bm,
+            ca.message_bdm,
+            ca.message_bdm,
+            ca.commision_bdm,
+            ca.commision_bdm,
             ca.travel_consultant,
             ca.message_tc,
             ca.commision_tc,

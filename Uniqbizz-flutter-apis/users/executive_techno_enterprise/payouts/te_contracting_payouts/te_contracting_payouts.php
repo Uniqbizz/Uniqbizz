@@ -22,10 +22,10 @@ $userId = $request['userId'];
 $type = $request['type']; // 'previous', 'next', or 'total'
 
 // Use your fixed values
-$columnDesignation = 'ste_id';
-$columnMessage = 'ste_message';
-$columnCommision = 'ste_amount';
-$columnStatus = 'ste_status';
+$columnDesignation = 'ete_id';
+$columnMessage = 'ete_message';
+$columnCommision = 'ete_amount';
+$columnStatus = 'ete_status';
 $tdsPercentage = 2/100; // Exactly as you have
 
 try {
@@ -89,7 +89,7 @@ try {
                 FROM techno_enterprise_payout ca
                 LEFT JOIN techno_enterprise_payout_paid cap 
                     ON cap.$columnDesignation = ca.$columnDesignation
-                    AND cap.ste_id = ca.ste_id
+                    AND cap.ete_id = ca.ete_id
                     AND YEAR(cap.date) = ?
                     AND MONTH(cap.date) = ?
                 WHERE ca.$columnDesignation = ? 

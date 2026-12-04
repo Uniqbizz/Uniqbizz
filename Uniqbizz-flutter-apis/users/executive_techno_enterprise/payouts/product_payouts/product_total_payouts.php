@@ -32,17 +32,7 @@ try {
     }
 
     $typeMap = [
-        '11' => ['col' => 'ta', 'calc' => 'ta_amt', 'extra' => 'ta_markup'],
-        '16' => ['col' => 'te', 'calc' => 'te_amt'],
-        '29' => ['col' => 'te', 'calc' => 'te_amt'],
-        '10' => ['col' => 'cu', 'calc' => ''], // special
-        '26' => ['col' => 'bm', 'calc' => 'bm_amt'],
-        '28' => ['col' => 'bm', 'calc' => 'bm_amt'],
-        '30' => ['col' => 'bm', 'calc' => 'bm_amt'],
-        '35' => ['col' => 'bm', 'calc' => 'bm_amt'],
-        '25' => ['col' => 'bdm', 'calc' => 'bdm_amt'],
-        '31' => ['col' => 'bdm', 'calc' => 'bdm_amt'],
-        '24' => ['col' => 'bch', 'calc' => 'bch_amt']
+        '34' => ['col' => 'bdm', 'calc' => 'bdm_amt']
     ];
 
     if (!isset($typeMap[$userType])) {
@@ -53,11 +43,8 @@ try {
     $col = $map['col'];
 
     // ✅ WHERE clause
-    if ($userType == '10') {
-        $where = "(p.cu1_id = :userId OR p.cu2_id = :userId OR p.cu3_id = :userId)";
-    } else {
-        $where = "p.{$col}_id = :userId";
-    }
+    
+    $where = "p.{$col}_id = :userId";
 
     if (!$isAllTime) {
         $where .= " AND YEAR(p.created_date) = :year AND MONTH(p.created_date) = :month";
@@ -98,29 +85,10 @@ try {
         $customerName = trim(($row['firstname'] ?? '') . ' ' . ($row['lastname'] ?? ''));
 
         // ✅ Amount logic
-        if ($userType == '10') {
-            if ($row['cu1_id'] == $userId) {
-                $amt = $row['cu1_amt'];
-                $message = $row['cu1_mess'];
-                $status = $row['cu1_status'];
-            } elseif ($row['cu2_id'] == $userId) {
-                $amt = $row['cu2_amt'];
-                $message = $row['cu2_mess'];
-                $status = $row['cu2_status'];
-            } else {
-                $amt = $row['cu3_amt'];
-                $message = $row['cu3_mess'];
-                $status = $row['cu3_status'];
-            }
-        } else {
-            $amt = $row["{$col}_amt"];
-            $message = $row["{$col}_mess"];
-            $status = $row["{$col}_status"];
-
-            if ($userType == '11') {
-                $amt += $row['ta_markup'];
-            }
-        }
+        
+        $amt = $row["{$col}_amt"];
+        $message = $row["{$col}_mess"];
+        $status = $row["{$col}_status"];
 
         $amt = (float)$amt;
         $tds = $amt * $tdsPercentage;
@@ -140,10 +108,6 @@ try {
             'totalPayable' => $payable,
             'status' => ($status == '1') ? 'Paid' : 'Pending'
         ];
-
-        if ($userType == '11') {
-            $txn['markup'] = $row['ta_markup'];
-        }
 
         $transactions[] = $txn;
     }

@@ -24,7 +24,7 @@ if (!isset($request['userId'])) {
 }
 
 $userId = $request['userId'];
-$columnDesignation = 'ste_id'; // Fixed as per your code
+$columnDesignation = 'ete_id'; // Fixed as per your code
 
 // Prepare SQL using your exact query
 $sql = "SELECT * FROM `techno_enterprise_payout` WHERE $columnDesignation = :userId ORDER BY `techno_enterprise_payout`.`id` DESC";
@@ -42,16 +42,16 @@ if ($stmt->rowCount() > 0) {
         $dt = $dt->format('Y-m-d');
         
         // Message - replace . with <br>
-    $message1 = str_replace('.', ' ', $row['ste_message']);
+    $message1 = str_replace('.', ' ', $row['ete_message']);
     
     // Amount calculations
     $tdsPercentage = 0.02;
-    $CommAmt  = floatval($row['ste_amount']);
+    $CommAmt  = floatval($row['ete_amount']);
     $tds = $CommAmt  * $tdsPercentage;
     $totalAmt  = $CommAmt  - $tds;
     
     // Status
-    $statusText  = ($row['ste_status'] == '1') ? 'Paid' : 'Pending';
+    $statusText  = ($row['ete_status'] == '1') ? 'Paid' : 'Pending';
         
         $payouts[] = [
             'date' => $dt,

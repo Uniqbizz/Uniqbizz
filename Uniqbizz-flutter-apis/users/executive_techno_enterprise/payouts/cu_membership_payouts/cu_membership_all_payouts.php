@@ -24,7 +24,7 @@ if (!isset($request['userId'])) {
 }
 
 $userId = $request['userId'];
-$columnDesignation = 'business_mentor'; // Fixed as per your code
+$columnDesignation = 'business_development_manager'; // Fixed as per your code
 
 // Prepare SQL using your exact query
 $sql = "SELECT * FROM `ca_cu_payout` WHERE $columnDesignation = :userId ORDER BY `ca_cu_payout`.`id` DESC";
@@ -42,16 +42,16 @@ if ($stmt->rowCount() > 0) {
         $dt = $dt->format('Y-m-d');
         
         // Message - replace . with <br>
-    $message1 = str_replace('.', ' ', $row['message_bm']);
+    $message1 = str_replace('.', ' ', $row['message_bdm']);
     
     // Amount calculations
     $tdsPercentage = 0.02;
-    $CommAmt  = floatval($row['commision_bm']);
+    $CommAmt  = floatval($row['commision_bdm']);
     $tds = $CommAmt  * $tdsPercentage;
     $totalAmt  = $CommAmt  - $tds;
     
     // Status
-    $statusText  = ($row['status_bm'] == '1') ? 'Paid' : 'Pending';
+    $statusText  = ($row['status_bdm'] == '1') ? 'Paid' : 'Pending';
         
         $payouts[] = [
             'date' => $dt,

@@ -6,8 +6,7 @@ header('Content-Type: application/json');
 
 // Get request parameters
 $request = json_decode(file_get_contents('php://input'), true);
-$userId = $request['userId'] ?? $userId;
-$userType = $request['userType'] ?? $userType;
+$userId = $request['userId'] ?? null;
 $month = isset($request['month']) ? (int)$request['month'] : null; // force int
 $year = isset($request['year']) ? (int)$request['year'] : null;
 $action = $request['action'] ?? '';
@@ -30,40 +29,10 @@ function truncateToTwoDecimals($num)
 
 try {
     // Determine user type and corresponding fields (same logic as your original code)
-    if ($userType == '11') { //travel_consultant
-        $userIdCommi = 'ta_id';
-        $amtCal = 'ta_markup + ta_amt';
-    } elseif ($userType == '16') { //Techno Enterprise/ corporate agency
-        $userIdCommi = 'te_id';
-        $amtCal = 'te_amt';
-    } elseif ($userType == '10') { //customer
-        $userIdCommi = 'cu1_id';
-        $amtCal = 'cu1_amt';
-    } elseif ($userType == '26') { //business Mentor
-        $userIdCommi = 'bm_id';
-        $amtCal = 'bm_amt';
-    } elseif ($userType == '25') { // business Development manager
-        $userIdCommi = 'bdm_id';
-        $amtCal = 'bdm_amt';
-    } elseif ($userType == '24') { // business channel manager
-        $userIdCommi = 'bch_id';
-        $amtCal = 'bch_amt';
-    } elseif ($userType == '28') { //master franchisee
-        $userIdCommi = 'bm_id';
-        $amtCal = 'bm_amt';
-    } elseif ($userType == '30') { //sposor franchisee
-        $userIdCommi = 'bm_id';
-        $amtCal = 'bm_amt';
-    } elseif ($userType == '35') { //STE
-        $userIdCommi = 'bm_id';
-        $amtCal = 'bm_amt';
-    } elseif ($userType == '29') { //franchisee (sub_franchisee)
-        $userIdCommi = 'te_id';
-        $amtCal = 'te_amt';
-    } else {
-        throw new Exception("Invalid user type");
-    }
-
+    
+    $userIdCommi = 'bdm_id';
+    $amtCal = 'bdm_amt';
+    
     // Determine date ranges based on action
     if ($action === 'previous') {
         if ($month && $year) {
@@ -97,11 +66,8 @@ try {
 
 
     // Build the base SQL query (same logic as your original code)
-    if ($userType == '10') {
-        $sql = "SELECT * FROM `product_payout` WHERE (cu1_id = :userId OR cu2_id = :userId OR cu3_id = :userId)";
-    } else {
-        $sql = "SELECT * FROM `product_payout` WHERE $userIdCommi = :userId";
-    }
+   
+    $sql = "SELECT * FROM `product_payout` WHERE $userIdCommi = :userId";
 
     // Add date filter if not requesting all payouts
     if ($action !== 'total') {
@@ -142,25 +108,10 @@ try {
         $cuName = ($cu_name['firstname'] ?? '') . ' ' . ($cu_name['lastname'] ?? '');
 
         // Determine payout details based on user type (same as original)
-        if ($userType == '10') {
-            if ($row['cu1_id'] == $userId) {
-                $message = $row['cu1_mess'];
-                $amt = $row['cu1_amt'];
-                $status = $row['cu1_status'];
-            } elseif ($row['cu2_id'] == $userId) {
-                $message = $row['cu2_mess'];
-                $amt = $row['cu2_amt'];
-                $status = $row['cu2_status'];
-            } else {
-                $message = $row['cu3_mess'];
-                $amt = $row['cu3_amt'];
-                $status = $row['cu3_status'];
-            }
-        } else {
-            $message = $row['bm' . '_mess'];
-            $amt = $row['bm' . '_amt'];
-            $status = $row['bm' . '_status'];
-        }
+        
+        $message = $row['bdm' . '_mess'];
+        $amt = $row['bdm' . '_amt'];
+        $status = $row['bdm' . '_status'];
 
         $tds = $amt * $tdsPercentage;
         $total = truncateToTwoDecimals($amt - $tds);
@@ -181,9 +132,6 @@ try {
         ];
 
         // Add markup for travel consultants (same as original)
-        if ($userType == '11') {
-            $transaction['markup'] = $row['ta_markup'];
-        }
 
         $transactions[] = $transaction;
     }

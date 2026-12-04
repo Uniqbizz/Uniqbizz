@@ -14,21 +14,12 @@ $TotalYear = $request['year'] ?? null;
 $TotalMonth = $request['month'] ?? null;
 $user_id = $request['userId'] ?? null;
 
-$designation = 'ste_id';
-$commision = 'ste_amount';
+$designation = 'ete_id';
+$commision = 'ete_amount';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
 
-// Detect message column (same logic)
-$user_id_str = substr($user_id, 0, 1) == 'F' ? substr($user_id, 0, 1) : substr($user_id, 0, 2);
-
-if ($user_id_str == 'MF' || $user_id_str == 'SF' || $user_id_str == 'BM') {
-    $messageCol = "ste_message";
-} else if ($user_id_str == 'F' || $user_id_str == 'CA' || $user_id_str == 'TE') {
-    $messageCol = "message_te";
-} else if ($user_id_str == 'TA') {
-    $messageCol = "message_tc";
-}
+$messageCol = "ete_message";
 
 $response = [
     'success' => false,
@@ -41,7 +32,7 @@ $response = [
 try {
 
     if (empty($user_id)) {
-        throw new Exception("Missing userId");
+        throw new Exception("Missing params");
     }
 
     // =========================
@@ -88,16 +79,16 @@ try {
             ca.status,
             ca.id,
             ca.te_message,
-            ca.ste_message,
+            ca.ete_message,
             ca.te_amount,
-            ca.ste_amount,
-            ca.ste_status,
+            ca.ete_amount,
+            ca.ete_status,
             cap.status AS paid_status,
             cap.date AS paydate
         FROM techno_enterprise_payout ca
         LEFT JOIN techno_enterprise_payout_paid cap 
             ON cap.$designation = ca.$designation 
-            AND cap.ste_id = ca.ste_id
+            AND cap.ete_id = ca.ete_id
         WHERE $where
         ORDER BY ca.created_date DESC
     ";
