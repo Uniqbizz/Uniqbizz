@@ -57,12 +57,12 @@ $sqlUserDetails = $conn->prepare("
                 ELSE 'Incomplete'
             END AS kyc_status
 
-        FROM super_techno_enterprise ste
+        FROM executive_techno_enterprise ste
 
         LEFT JOIN documents doc
             ON doc.application_id = ste.application_id
 
-        WHERE ste.super_techno_enterprise_id = :user_id
+        WHERE ste.executive_techno_enterprise_id = :user_id
 
         LIMIT 1
         

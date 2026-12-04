@@ -41,9 +41,9 @@ $sql = $conn->prepare("
             nd.nominee_date_of_birth,
             nd.nominee_address
         FROM nominee_details nd
-        INNER JOIN super_techno_enterprise ste
+        INNER JOIN executive_techno_enterprise ste
             ON ste.application_id = nd.application_id
-        WHERE ste.super_techno_enterprise_id = :user_id
+        WHERE ste.executive_techno_enterprise_id = :user_id
         LIMIT 1
     ");
 

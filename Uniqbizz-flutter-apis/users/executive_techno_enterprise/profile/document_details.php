@@ -48,7 +48,7 @@ $sql = $conn->prepare("
 
             uv.payload
 
-        FROM super_techno_enterprise ste
+        FROM executive_techno_enterprise ste
 
         LEFT JOIN documents doc
             ON doc.application_id = ste.application_id
@@ -56,7 +56,7 @@ $sql = $conn->prepare("
         LEFT JOIN user_verification uv
             ON uv.application_id = ste.application_id
 
-        WHERE ste.super_techno_enterprise_id = :user_id
+        WHERE ste.executive_techno_enterprise_id = :user_id
 
         LIMIT 1
     ");
