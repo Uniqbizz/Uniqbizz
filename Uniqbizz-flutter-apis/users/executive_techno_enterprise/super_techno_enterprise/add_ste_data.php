@@ -202,7 +202,7 @@ try {
     $register_by = $userId;
 
     $title    = 'Super Techno Enterprise';
-    $fromWhom = $userId;
+    $fromWhom = 35;
     $operation = 'Add';
 
     // ==========================================
@@ -666,10 +666,17 @@ try {
 
     error_log('Super Techno Enterprise PDO Error: ' . $e->getMessage());
 
-    $response['success'] = false;
-    $response['message'] = 'Database error occurred.';
-
     http_response_code(500);
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Database error occurred.',
+        'error' => $e->getMessage(),
+        'error_code' => $e->getCode(),
+        'data' => null
+    ], JSON_PRETTY_PRINT);
+
+    exit;
 
 } catch (Exception $e) {
 
