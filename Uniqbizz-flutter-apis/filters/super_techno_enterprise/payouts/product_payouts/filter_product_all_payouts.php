@@ -52,7 +52,7 @@
         exit;
     }
 
-    $sql = "SELECT * FROM product_payout WHERE te_id = :uid";
+    $sql = "SELECT * FROM product_payout WHERE bm_id = :uid";
 
     // Add date range to SQL for better performance
     if (!empty($fromDate) && !empty($toDate)) {
