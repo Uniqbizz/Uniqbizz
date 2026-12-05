@@ -60,7 +60,7 @@
 
     try {
 
-        $userIdCommi = 'te_id';
+        $userIdCommi = 'bm_id';
 
         /*
         ------------------------------------------
@@ -138,9 +138,9 @@
             $cu_name = $stmt8->fetch();
             $cuName = ($cu_name['firstname'] ?? '') . ' ' . ($cu_name['lastname'] ?? '');
 
-            $message = $row['te_mess'];
-            $amt = $row['te_amt'];
-            $status = $row['te_status'];
+            $message = $row['bm_mess'];
+            $amt = $row['bm_amt'];
+            $status = $row['bm_status'];
 
             $tds = $amt * $tdsPercentage;
             $total = truncateToTwoDecimals($amt - $tds);

@@ -99,9 +99,9 @@
             $no_of_child = $row['no_of_child'];
             $ta_markup = null;
 
-            $message = $row['te_mess'];
-            $amt = $row['te_amt'];
-            $status = $row['te_status'];
+            $message = $row['bm_mess'];
+            $amt = $row['bm_amt'];
+            $status = $row['bm_status'];
 
             $tds = $amt * $tdsPercentage;
             $totalPayable = $amt - $tds;
