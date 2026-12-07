@@ -828,7 +828,7 @@
             $mindate= "01-01-2022";
             $maxdate=$today;
             foreach ($bookings as $booking) {
-                $maxdate=$booking['max_b_date'] ?? $today;
+                // $maxdate=$booking['max_b_date'] ?? $today;
                 // Ensure 'date' exists in booking data
                 if (!isset($booking['date']) || empty($booking['date'])) {
                     continue; // Skip if date is not set
