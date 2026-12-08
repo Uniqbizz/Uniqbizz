@@ -52,7 +52,103 @@ $date = date('Y');
 
     <!-- Font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet">
     <style>
+
+        /* ==========================================
+        SELECT2 BOOTSTRAP 5 DESIGN
+        ========================================== */
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container--default .select2-selection--single {
+            height: 42px !important;
+            border: 1px solid #ced4da !important;
+            border-radius: 5px !important;
+            background-color: #fff !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 0 10px !important;
+        }
+
+        .select2-container--default .select2-selection--single
+        .select2-selection__rendered {
+            color: #495057 !important;
+            line-height: 40px !important;
+            padding-left: 2px !important;
+            padding-right: 25px !important;
+            font-size: 14px;
+        }
+
+        .select2-container--default .select2-selection--single
+        .select2-selection__placeholder {
+            color: #6c757d !important;
+        }
+
+        .select2-container--default .select2-selection--single
+        .select2-selection__arrow {
+            height: 40px !important;
+            right: 8px !important;
+        }
+
+        .select2-container--default.select2-container--focus
+        .select2-selection--single {
+            border-color: #86b7fe !important;
+            outline: 0 !important;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15) !important;
+        }
+
+        /* Dropdown search box */
+        .select2-container--default .select2-search--dropdown
+        .select2-search__field {
+            border: 1px solid #ced4da !important;
+            border-radius: 4px !important;
+            padding: 7px 10px !important;
+            outline: none !important;
+        }
+
+        /* Dropdown options */
+        .select2-container--default .select2-results__option {
+            padding: 9px 12px !important;
+            font-size: 14px;
+        }
+
+        /* Highlight selected/hover option */
+        .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+            background-color: #556ee6 !important;
+            color: #fff !important;
+        }
+
+        /* Selected option */
+        .select2-container--default .select2-results__option--selected {
+            background-color: #e9ecef !important;
+            color: #343a40 !important;
+        }
+
+        /* Dropdown border */
+        .select2-dropdown {
+            border: 1px solid #ced4da !important;
+            border-radius: 5px !important;
+            overflow: hidden;
+        }
+
+        /* Disabled dropdown */
+        .select2-container--default.select2-container--disabled
+        .select2-selection--single {
+            background-color: #e9ecef !important;
+            cursor: not-allowed;
+        }
+        .select2-container {
+            width: 100% !important;
+        }
+        #user_id_name {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+        }
+
         /* dataTable, action col, dropdown align right  */
         @media screen and (max-width: 992px) and (min-width: 914px) {
             .dropdown-menu-end-1[style] {
@@ -133,11 +229,16 @@ $date = date('Y');
                                             <option value="ca_customer">Customer</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-6 col-sm-12">
-                                        <label class="text-dark fs-5">User ID & Name</label>
-                                        <select id="user_id_name" class="selectdesign">
-                                            <option value="">--Select Designation First--</option>
-                                        </select>
+                                    <div class="form-group col-md-6 col-sm-12 mb-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <label for="user_id_name" class="text-dark fs-5 mb-0 text-nowrap">
+                                                User ID & Name
+                                            </label>
+
+                                            <select id="user_id_name" class="form-select">
+                                                <option value="">--Select Designation First--</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                             </form>
@@ -165,61 +266,8 @@ $date = date('Y');
     </button>
     <!--end back-to-top-->  
 
-    <!-- <div class="sb2-2">
-        <div class="sb2-2-2">
-            <ul>
-                <li><a href="../"><i class="fa fa-home" aria-hidden="true"></i> Home</a></li>
-                <li class="active-bre"><a href="#"> Channels</a></li>
-                <li class="page-back"><a href="../"><i class="fa fa-backward" aria-hidden="true"></i> Back</a></li>
-            </ul>
-        </div>
-        <div class="sb2-2-3">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="box-inn-sp">
-                        <div class="inn-title">
-                            <h4>Channels</h4>
-                        </div>
-                        <div class="tab-inn">
-                            <form>
-                                <div class="row">
-                                    <div class="form-group col-md-6 col-sm-12">
-                                        <label> Designation</label>
-                                        <select id="designation" class="selectdesign">
-                                            <option value="">--Select Designation--</option>
-                                            <option value="travel_agent">Business Consultant</option>
-                                            <option value="customer">Customer</option>
-                                            <option value="business_trainee">Business Trainee</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6 col-sm-12">
-                                        <label>User ID & Name</label>
-                                        <select id="user_id_name" class="selectdesign">
-                                            <option value="">--Select Designation First--</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </form>
-                            <div class="row"> -->
-                                <!-- accordian starts -->
-                                <!-- <div id="accordian_container">
-                                    <span id="display-accordian"></span>
-                                </div> -->
-                                <!-- accordian ends -->
-                            <!--</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> -->
-
 
     <!--======== SCRIPT FILES =========-->
-    <!-- <script src="../js/jquery.min.js"></script>
-    <script src="../js/bootstrap.min.js"></script>
-    <script src="../js/custom.js"></script> -->
     <!-- JAVASCRIPT -->
     <script src="../assets/js/materialize.min.js"></script>
     <script src="../assets/libs/jquery/jquery.min.js"></script>
@@ -229,13 +277,11 @@ $date = date('Y');
     <script src="../assets/libs/node-waves/waves.min.js"></script>
     <!-- bootstrap-datepicker js -->
     <script src="../assets/libs/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
 
-    <!-- ecommerce-customer-list init -->
-    <!-- <script src="../assets/js/pages/ecommerce-customer-list.init.js"></script> -->
 
     <!-- App js -->
     <script src="../assets/js/app.js"></script>
-    <!-- <script type="text/javascript" src="../payout/forms/payout_details.js"></script> -->
 
     <script>
         var mybutton = document.getElementById("back-to-top");
@@ -276,37 +322,108 @@ $date = date('Y');
 
         var designation = '';
         var user_id = '';
+        $(document).ready(function () {
 
-        // get Users
-        $('#designation').on('change', function() {
-            designation = $('#designation').val();
-            document.getElementById("display-accordian").style.display = "none";
+            $('#user_id_name').select2({
+                placeholder: '--Select User ID & Name--',
+                allowClear: true,
+                width: '100%'
+            });
+
+        });
+        
+        // ==========================================
+        // GET USERS BASED ON DESIGNATION
+        // ==========================================
+
+        $('#designation').on('change', function () {
+
+            const designation = $(this).val();
+
+            // Clear previous accordions
+            $('#accordian_container').empty();
+
+            // Reset user dropdown
+            $('#user_id_name')
+                .empty()
+                .append('<option value=""></option>')
+                .val('')
+                .trigger('change');
+
+            if (!designation) {
+                return;
+            }
 
             $.ajax({
                 type: 'POST',
                 url: '../payout/forms/get_users.php',
-                data: "designation=" + designation,
-                success: function(e) {
-                    // console.log(e);
-                    $('.user_row').remove();
-                    if (e == "no_users") {
-                        alert("No Users Found !!");
-                        $('#userTable').append('<tr><td class="user_row" style="text-align: center" colspan="8">No Records Found</td></tr>');
-                    } else {
-                        $('#user_id_name').html(e);
-                        $('#userTable').append('<tr><td class="user_row" style="text-align: center" colspan="8">No User Selected</td></tr>');
+                data: {
+                    designation: designation
+                },
+                dataType: 'html',
+
+                success: function (response) {
+
+                    response = $.trim(response);
+
+                    if (response === 'no_users' || response === '') {
+
+                        $('#user_id_name')
+                            .empty()
+                            .append('<option value="">No Users Found</option>')
+                            .val('')
+                            .trigger('change');
+
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'No Users Found',
+                            text: 'There are no users available for this designation.',
+                            confirmButtonColor: '#3085d6'
+                        });
+
+                        return;
                     }
+
+                    // Load options returned by get_users.php
+                    $('#user_id_name')
+                        .html(response)
+                        .val('')
+                        .trigger('change');
+
                 },
-                error: function(err) {
-                    console.log(err);
-                },
+
+                error: function (xhr, status, error) {
+
+                    console.error('Get Users Error:', xhr.responseText);
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Request Failed',
+                        text: 'Unable to fetch users. Please try again.'
+                    });
+
+                }
             });
+
         });
 
-        //get levels
-        $('#user_id_name').on('change', function() {
+
+        // ==========================================
+        // GET CHANNELS BASED ON SELECTED USER
+        // ==========================================
+
+        $('#user_id_name').on('change', function () {
 
             const designation = $('#designation').val();
+            const user_id = $(this).val();
+
+            // Clear previous accordions
+            $('#accordian_container').empty();
+
+            // Do not continue without designation and user
+            if (!designation || !user_id) {
+                return;
+            }
 
             const userTypeMap = {
                 bcm: 24,
@@ -320,16 +437,23 @@ $date = date('Y');
                 corporate_agency: 16,
                 sub_franchisee: 29,
                 ca_travelagency: 11,
+                ca_customer: 10,
                 institution: 32,
-                institution_branch_manager: 33,
-                ca_customer: 10
+                institution_branch_manager: 33
             };
 
-            const user_type = userTypeMap[designation] || '';
+            const user_type = userTypeMap[designation];
 
-            const user_id = $('#user_id_name').val();
+            if (!user_type) {
 
-            console.log(user_id);
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Invalid Designation',
+                    text: 'Unable to identify the selected user type.'
+                });
+
+                return;
+            }
 
             $.ajax({
                 type: 'POST',
@@ -339,15 +463,29 @@ $date = date('Y');
                     user_role: designation,
                     user_type: user_type
                 },
-                success: function(res) {
-                    $("#accordian_container").html(res);
+                dataType: 'html',
+
+                success: function (response) {
+
+                    $('#accordian_container').html(response);
+
                 },
-                error: function(err) {
-                    console.log(err);
+
+                error: function (xhr, status, error) {
+
+                    console.error('Get Channels Error:', xhr.responseText);
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Request Failed',
+                        text: 'Unable to load channel details. Please try again.'
+                    });
+
                 }
             });
 
         });
+
 
         //-------------------- accordian start --------------------
         function showPannel(e) {
