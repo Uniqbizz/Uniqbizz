@@ -283,21 +283,20 @@ $travel = date('m-d');
                                                     </div> -->
                                                     <?php
                                                         $stmtPictures = $conn->prepare("
-                                                            SELECT package_id, image
-                                                            FROM (
+                                                            SELECT 
+                                                                pp.package_id,
+                                                                pp.image
+                                                            FROM package_pictures pp
+                                                            INNER JOIN (
                                                                 SELECT 
                                                                     package_id,
-                                                                    image,
-                                                                    ROW_NUMBER() OVER (
-                                                                        PARTITION BY package_id
-                                                                        ORDER BY id DESC
-                                                                    ) AS row_num
+                                                                    MAX(id) AS latest_id
                                                                 FROM package_pictures
                                                                 WHERE image IS NOT NULL
                                                                 AND image != ''
-                                                            ) AS ranked
-                                                            WHERE row_num = 1
-                                                            ORDER BY package_id DESC
+                                                                GROUP BY package_id
+                                                            ) latest ON latest.latest_id = pp.id
+                                                            ORDER BY pp.package_id DESC
                                                             LIMIT 10
                                                         ");
 
@@ -532,7 +531,7 @@ $travel = date('m-d');
                                     <div class="col-lg-6 col-md-6 col-sm-6 col-12">
                                         <div class="input-block mb-2">
                                             <label class="col-form-label">GST Amount<span class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="gst_amount" placeholder="Enter GST Amount" readonly>
+                                            <input class="form-control" type="text" id="gst_amount" placeholder="Enter GST Amount">
                                         </div>
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-6 col-12">

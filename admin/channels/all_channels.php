@@ -148,6 +148,11 @@ $date = date('Y');
             min-width: 0;
             width: 100%;
         }
+        #designation {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+        }
 
         /* dataTable, action col, dropdown align right  */
         @media screen and (max-width: 992px) and (min-width: 914px) {
@@ -210,24 +215,26 @@ $date = date('Y');
                             <form>
                                 <div class="row">
                                     <div class="form-group col-md-6 col-sm-12">
-                                        <label class="text-dark fs-5"> Designation</label>
-                                        <select id="designation" class="selectdesign">
-                                            <option value="">--Select Designation--</option>
-                                            <option value="bcm">Business Channel manager</option>
-                                            <option value="cte">Cheif Techno enterprise</option>
-                                            <option value="ete">Executive Techno enterprise</option>
-                                            <option value="ste">Super Techno enterprise</option>
-                                            <option value="bdm">Business Development manager</option>
-                                            <option value="business_mentor">Business Mentor</option>
-                                            <option value="master_franchisee">Master Franchisee</option>
-                                            <option value="sponsor_franchisee">Sponsor Franchisee</option>
-                                            <option value="corporate_agency">Techno Enterprise</option>
-                                            <option value="sub_franchisee">Franchisee</option>
-                                            <option value="institution">Institution</option>
-                                            <option value="institution_branch_manager">Institution Branch Manager</option>
-                                            <option value="ca_travelagency">Travel Consultant</option>
-                                            <option value="ca_customer">Customer</option>
-                                        </select>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <label class="text-dark fs-5"> Designation</label>
+                                            <select id="designation" class="selectdesign">
+                                                <option value="">--Select Designation--</option>
+                                                <option value="bcm">Business Channel manager</option>
+                                                <option value="cte">Cheif Techno enterprise</option>
+                                                <option value="ete">Executive Techno enterprise</option>
+                                                <option value="ste">Super Techno enterprise</option>
+                                                <option value="bdm">Business Development manager</option>
+                                                <option value="business_mentor">Business Mentor</option>
+                                                <option value="master_franchisee">Master Franchisee</option>
+                                                <option value="sponsor_franchisee">Sponsor Franchisee</option>
+                                                <option value="corporate_agency">Techno Enterprise</option>
+                                                <option value="sub_franchisee">Franchisee</option>
+                                                <option value="institution">Institution</option>
+                                                <option value="institution_branch_manager">Institution Branch Manager</option>
+                                                <option value="ca_travelagency">Travel Consultant</option>
+                                                <option value="ca_customer">Customer</option>
+                                            </select>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-6 col-sm-12 mb-3">
                                         <div class="d-flex align-items-center gap-3">
@@ -326,6 +333,11 @@ $date = date('Y');
 
             $('#user_id_name').select2({
                 placeholder: '--Select User ID & Name--',
+                allowClear: true,
+                width: '100%'
+            });
+            $('#designation').select2({
+                placeholder: '--Select Designation First--',
                 allowClear: true,
                 width: '100%'
             });
