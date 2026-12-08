@@ -31,6 +31,41 @@ if (isset($_POST['user_id'])) {
         $couponCodes[] = $coupon['code'];
         $couponAmts[]  = $coupon['coupon_amt'];
     }
+    // Reference Wallet Balance
+    $referenceWalletStmt = $conn->prepare("
+        SELECT balance
+        FROM customer_reference_wallet_utilization
+        WHERE customer_id = :customer_id
+        ORDER BY id DESC
+        LIMIT 1
+    ");
+    $referenceWalletStmt->execute([':customer_id' => $user_id]);
+    $referenceWalletBalance = $referenceWalletStmt->fetchColumn() ?: 0;
+
+
+    // Discount Wallet Balance
+    $discountWalletStmt = $conn->prepare("
+        SELECT balance
+        FROM customer_discount_wallet_utilization
+        WHERE customer_id = :customer_id
+        ORDER BY id DESC
+        LIMIT 1
+    ");
+    $discountWalletStmt->execute([':customer_id' => $user_id]);
+    $discountWalletBalance = $discountWalletStmt->fetchColumn() ?: 0;
+
+
+    // Extended Wallet Balance
+    $extendedWalletStmt = $conn->prepare("
+        SELECT balance
+        FROM customer_extended_wallet_utilization
+        WHERE customer_id = :customer_id
+        ORDER BY id DESC
+        LIMIT 1
+    ");
+    $extendedWalletStmt->execute([':customer_id' => $user_id]);
+    $extendedWalletBalance = $extendedWalletStmt->fetchColumn() ?: 0;
+
 
     if ($cuS || !empty($couponCodes)) {
         $result = [
@@ -40,8 +75,13 @@ if (isset($_POST['user_id'])) {
             'custPhone'   => $cuS['contact_no'],
             'custAge'     => $cuS['age'],
             'custGender'  => strtolower($cuS['gender']),
+            'custType'  => $cuS['customer_type'],
             'couponCodes' => $couponCodes,
-            'couponAmts'  => $couponAmts
+            'couponAmts'  => $couponAmts,
+            // Wallet balances
+            'reference_wallet_balance' => (float)$referenceWalletBalance,
+            'discount_wallet_balance' => (float)$discountWalletBalance,
+            'extended_wallet_balance' => (float)$extendedWalletBalance
         ];
     } else {
         $result = [
@@ -52,7 +92,11 @@ if (isset($_POST['user_id'])) {
             'custAge'     => '',
             'custGender'  => '',
             'couponCodes' => [],
-            'couponAmts'  => []
+            'couponAmts'  => [],
+            // Wallet balances
+            'reference_wallet_balance' => '',
+            'discount_wallet_balance' => '',
+            'extended_wallet_balance' => ''
         ];
     }
 

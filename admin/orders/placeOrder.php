@@ -38,7 +38,55 @@ $travel = date('m-d');
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <!-- Date Range Picker CSS Start -->
         <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.min.css">
         <!-- Date Range Picker CSS End -->
+        <style>
+            /* Select2 - Match Bootstrap form-select */
+            #customerId + .select2-container {
+                width: 100% !important;
+            }
+
+            #customerId + .select2-container .select2-selection--single {
+                height: 38px !important;
+                border: 1px solid #dee2e6 !important;
+                border-radius: 0.375rem !important;
+                background-color: #fff !important;
+                display: flex;
+                align-items: center;
+            }
+
+            #customerId + .select2-container .select2-selection__rendered {
+                padding-left: 12px !important;
+                padding-right: 30px !important;
+                line-height: normal !important;
+                color: #212529;
+            }
+
+            #customerId + .select2-container .select2-selection__placeholder {
+                color: #6c757d !important;
+            }
+
+            #customerId + .select2-container .select2-selection__arrow {
+                height: 36px !important;
+                right: 5px !important;
+            }
+
+            #customerId + .select2-container.select2-container--focus
+            .select2-selection--single {
+                border-color: #86b7fe !important;
+                outline: 0;
+                box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+            }
+
+            /* Search field */
+            .select2-search--dropdown .select2-search__field {
+                padding: 6px 10px !important;
+                border: 1px solid #dee2e6 !important;
+                border-radius: 4px !important;
+                outline: none;
+            }
+        </style>
     </head>
     <body data-sidebar="dark">
         <div class="layout-wrapper">
@@ -126,18 +174,36 @@ $travel = date('m-d');
                                         <div class="input-block mb-2">
                                             <label class="col-form-label">Customer ID<span class="text-danger">*</span></label>
                                             <select id="customerId" class="form-select">
-                                                <option selected disabled>--Select Customer ID--</option>
+                                                <option value="">--Select Customer ID--</option>
                                                 <?php
-                                                     $stmt2 = $conn->prepare("SELECT * FROM ca_customer WHERE status='1' ");
-                                                     $stmt2->execute();
-                                                     $cuS = $stmt2->fetchAll(PDO::FETCH_ASSOC);
-                                                     $result='';
-                                                     foreach ($cuS as $cuVal) {
-                                                        $result.='<option value="'.$cuVal["ca_customer_id"].'">'.$cuVal["firstname"]. ' '.$cuVal["lastname"].'('.$cuVal["ca_customer_id"].')</option>';
-                                                     }
-                                                     echo $result;
+                                                    $stmt2 = $conn->prepare("
+                                                        SELECT ca_customer_id, firstname, lastname
+                                                        FROM ca_customer
+                                                        WHERE status = '1'
+                                                        ORDER BY firstname ASC
+                                                    ");
+                                                    $stmt2->execute();
+
+                                                    $cuS = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+
+                                                    foreach ($cuS as $cuVal) {
+                                                        $customerName = htmlspecialchars(
+                                                            $cuVal['firstname'] . ' ' . $cuVal['lastname'],
+                                                            ENT_QUOTES,
+                                                            'UTF-8'
+                                                        );
+
+                                                        $customerId = htmlspecialchars(
+                                                            $cuVal['ca_customer_id'],
+                                                            ENT_QUOTES,
+                                                            'UTF-8'
+                                                        );
+
+                                                        echo '<option value="' . $customerId . '">'
+                                                            . $customerName . ' (' . $customerId . ')'
+                                                            . '</option>';
+                                                    }
                                                 ?>
-                                                
                                             </select>
                                         </div>
                                     </div>
@@ -204,7 +270,7 @@ $travel = date('m-d');
                                         <div class="row d-flex justify-content-center">
                                             <div class="col-lg-9 col-md-9 col-sm-12 col-12">
                                                 <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
-                                                    <div class="carousel-inner rounded-4">
+                                                    <!-- <div class="carousel-inner rounded-4">
                                                         <div class="carousel-item active">
                                                             <img src="../../uploading/packages/Amritsar-Dalhousie-Dharamshala1725538644-1.jpg" class="d-block w-100" height="400px" alt="...">
                                                         </div>
@@ -214,6 +280,51 @@ $travel = date('m-d');
                                                         <div class="carousel-item">
                                                             <img src="../../uploading/packages/Bangalore-Mysore1725535571-1.jpg" class="d-block w-100" height="400px" alt="...">
                                                         </div>
+                                                    </div> -->
+                                                    <?php
+                                                        $stmtPictures = $conn->prepare("
+                                                            SELECT package_id, image
+                                                            FROM (
+                                                                SELECT 
+                                                                    package_id,
+                                                                    image,
+                                                                    ROW_NUMBER() OVER (
+                                                                        PARTITION BY package_id
+                                                                        ORDER BY id DESC
+                                                                    ) AS row_num
+                                                                FROM package_pictures
+                                                                WHERE image IS NOT NULL
+                                                                AND image != ''
+                                                            ) AS ranked
+                                                            WHERE row_num = 1
+                                                            ORDER BY package_id DESC
+                                                            LIMIT 10
+                                                        ");
+
+                                                        $stmtPictures->execute();
+                                                        $packagePictures = $stmtPictures->fetchAll(PDO::FETCH_ASSOC);
+                                                    ?>
+
+                                                    <div class="carousel-inner rounded-4">
+
+                                                        <?php if (!empty($packagePictures)): ?>
+
+                                                            <?php foreach ($packagePictures as $index => $picture): ?>
+
+                                                                <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
+                                                                    <img
+                                                                        src="../../<?= htmlspecialchars($picture['image'], ENT_QUOTES, 'UTF-8') ?>"
+                                                                        class="d-block w-100"
+                                                                        height="400px"
+                                                                        style="object-fit: cover;"
+                                                                        alt="Package Image <?= $index + 1 ?>"
+                                                                    >
+                                                                </div>
+
+                                                            <?php endforeach; ?>
+
+                                                        <?php endif; ?>
+
                                                     </div>
                                                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
                                                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -267,13 +378,13 @@ $travel = date('m-d');
                                                 <div class="col-lg-6 col-md-6 col-sm-6 col-12">
                                                     <div class=""> 
                                                         <label class="col-form-label" for="apackage_price ">Adult Price/pax</label>
-                                                        <input type="text" class="form-control" id="apackage_price" placeholder="Adult Package Price" readonly>
+                                                        <input type="number" class="form-control" id="apackage_price" placeholder="Adult Package Price">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-md-6 col-sm-6 col-12">
                                                     <div class="">
                                                         <label class="col-form-label" for="cpackage_price ">Child Price/pax</label>
-                                                        <input type="text" class="form-control" id="cpackage_price" placeholder="Child Package Price" readonly>
+                                                        <input type="number" class="form-control" id="cpackage_price" placeholder="Child Package Price">
                                                     </div>
                                                 </div>
                                                 <input type="hidden" id="gst" value=""/>
@@ -380,6 +491,44 @@ $travel = date('m-d');
                                             <input class="form-control" type="text" id="coupon_amount" placeholder="Enter Coupon Amount" readonly>
                                         </div>
                                     </div>
+                                    <div class="coupon_divs col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="input-block mb-2">
+                                            <label class="col-form-label">Additional Discount Amount</label>
+                                            <input class="form-control" type="number" id="add_coupon_amount" placeholder="Enter Coupon Amount" min="0" step="1">
+                                        </div>
+                                    </div>
+                                    <div class="coupon_divs col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="input-block mb-2">
+                                            <label class="col-form-label">Reference Wallet Amount</label>
+                                            <input class="form-control" type="number" id="reference_wallet_amount"
+                                                placeholder="Enter Reference Wallet Amount" min="0" step="1" disabled>
+                                            <small class="text-muted" id="reference_wallet_balance_text">
+                                                Available Balance: ₹0.00
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    <div class="coupon_divs col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="input-block mb-2">
+                                            <label class="col-form-label">Discount Wallet Amount</label>
+                                            <input class="form-control" type="number" id="discount_wallet_amount"
+                                                placeholder="Enter Discount Wallet Amount" min="0" step="1" disabled>
+                                            <small class="text-muted" id="discount_wallet_balance_text">
+                                                Available Balance: ₹0.00
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    <div class="coupon_divs col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="input-block mb-2">
+                                            <label class="col-form-label">Extended Wallet Amount</label>
+                                            <input class="form-control" type="number" id="extended_wallet_amount"
+                                                placeholder="Enter Extended Wallet Amount" min="0" step="1" disabled>
+                                            <small class="text-muted" id="extended_wallet_balance_text">
+                                                Available Balance: ₹0.00
+                                            </small>
+                                        </div>
+                                    </div>
                                     <div class="col-lg-6 col-md-6 col-sm-6 col-12">
                                         <div class="input-block mb-2">
                                             <label class="col-form-label">GST Amount<span class="text-danger">*</span></label>
@@ -395,6 +544,7 @@ $travel = date('m-d');
                                     <div class="d-flex justify-content-center my-3">
                                         <button type="submit" class="btn btn-primary px-5 py-2" id="place_order">Submit</button>
                                     </div>
+                                    <input type="hidden" id="custType" value="">
                                 </div>
                             </div>
                         </div>
@@ -422,7 +572,8 @@ $travel = date('m-d');
         <!-- Responsive examples -->
         <script src="../assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
         <script src="../assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
-      
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>                                                        
         <!-- App js -->
         <script src="../assets/js/app.js"></script>
         <!-- file upload code js file -->
@@ -445,7 +596,76 @@ $travel = date('m-d');
                 $('#coupons').val(null);
                 $('#coupon_amount').val('');
                 $('#coupons').css('min-height', ''); // Remove min-height
+                $('#customerId').select2({
+                    placeholder: '--Select Customer ID--',
+                    allowClear: true,
+                    width: '100%',
+                    minimumResultsForSearch: 0
+                });
             });
+            function updateWalletBalance(inputId, textId, balance) {
+
+                balance = parseFloat(balance) || 0;
+
+                $('#' + inputId).val('').prop('disabled', balance <= 0);
+
+                $('#' + inputId).attr('max', balance);
+
+                $('#' + textId).text(
+                    'Available Balance: ₹' + balance.toFixed(2)
+                );
+            }
+            function updateCouponSelection() {
+
+                let custType = ($('#custType').val() || '').trim().toLowerCase();
+
+                let adults = parseInt($('#b_no_adult').val()) || 1;
+                let children = parseInt($('#b_no_child').val()) || 0;
+
+                let totalPassengers = adults + children;
+
+                let allowMultiple = custType === 'neo select' && totalPassengers > 1;
+
+                if (allowMultiple) {
+
+                    $('#coupons').prop('multiple', true);
+
+                    $('#coupons').css({
+                        'min-height': '80px',
+                        'height': '80px'
+                    });
+
+                    // Show multiple selection instruction
+                    if ($('#coupon-multiple-hint').length === 0) {
+                        $('#coupons').after(`
+                            <small id="coupon-multiple-hint" class="text-muted d-block mt-1">
+                                <i class="ri-information-line"></i>
+                                Hold <strong>Ctrl</strong> and click to select multiple coupons.
+                            </small>
+                        `);
+                    }
+
+                } else {
+
+                    $('#coupons').prop('multiple', false);
+
+                    $('#coupons').css({
+                        'min-height': '',
+                        'height': ''
+                    });
+
+                    $('#coupon-multiple-hint').remove();
+                }
+
+                // console.log({
+                //     customerType: custType,
+                //     adults: adults,
+                //     children: children,
+                //     totalPassengers: totalPassengers,
+                //     allowMultiple: allowMultiple,
+                //     multipleAttribute: $('#coupons').prop('multiple')
+                // });
+            }
             //age limit
             function memberLimit() {
                 var noOfAdults = document.getElementById("b_no_adult").value.trim();
@@ -471,6 +691,40 @@ $travel = date('m-d');
                     } 
                 }
             }
+            function updatePayableAmount() {
+                let adults = parseInt($('#b_no_adult').val()) || 1;
+                let children = parseInt($('#b_no_child').val()) || 0;
+
+                let aprice = truncateToTwoDecimals(parseFloat($('#apackage_price').val()) || 0);
+                let cprice = truncateToTwoDecimals(parseFloat($('#cpackage_price').val()) || 0);
+
+                // Calculate payable amount
+                let payableAmount = (aprice * adults) + (cprice * children);
+                payableAmount = truncateToTwoDecimals(payableAmount);
+
+                $('#payable_amount').val(payableAmount);
+
+                // Calculate GST
+                let gst = parseFloat($('#gst').val()) || 0;
+                let gstAmount = 0;
+
+                if (gst > 0) {
+                    gstAmount = ((aprice * gst / 100) * adults) +
+                                ((cprice * gst / 100) * children);
+
+                    gstAmount = truncateToTwoDecimals(gstAmount);
+                }
+
+                $('#gst_amount').val(gstAmount);
+
+                // Calculate total after coupon deduction
+                let couponAmount = parseFloat($('#coupon_amount').val()) || 0;
+
+                let totalAmount = payableAmount + gstAmount - couponAmount;
+                totalAmount = truncateToTwoDecimals(totalAmount);
+
+                $('#total_amount').val(totalAmount);
+            }
             //min adult validation
             // $('#b_no_adult').on('change', function () {
             //     let val = parseInt($(this).val()) || 0;
@@ -491,6 +745,9 @@ $travel = date('m-d');
                     let adults = parseInt($('#b_no_adult').val()) || 1;
                     let children = parseInt($('#b_no_child').val()) || 0;
                     let infants = parseInt($('#b_no_infants').val()) || 0;
+
+                    updateCouponSelection();
+                    updatePayableAmount();
 
                     let container = $('#members_details');
 
@@ -536,29 +793,14 @@ $travel = date('m-d');
                         container.append(createMemberBlock(`Infant ${i}`, 'Below 3', 0, 2));
                     }
 
-                    let aprice = truncateToTwoDecimals(parseFloat($('#apackage_price').val())) || 0;
-                    let cprice = truncateToTwoDecimals(parseFloat($('#cpackage_price').val())) || 0;
-
-                    let payable_amount = parseFloat((aprice * adults) + (cprice * children));
-                    payable_amount = truncateToTwoDecimals(payable_amount);
-                    $('#payable_amount').val(payable_amount);
-
-                    let gst = parseFloat($('#gst').val()) || 0;
-                    let gstAmt = 0;
-                    if (gst > 0) {
-                        gstAmt = ((aprice * gst / 100) * adults) + ((cprice * gst / 100) * children);
-                        gstAmt = truncateToTwoDecimals(gstAmt);
-                    }
-                    $('#gst_amount').val(gstAmt);
-                    $('#total_amount').val(payable_amount);
-
-                    let cAmt = parseFloat($('#coupon_amount').val()) || 0;
-                    let totalAmt = payable_amount + gstAmt - cAmt;
-                    totalAmt = truncateToTwoDecimals(totalAmt);
-                    $('#total_amount').val(totalAmt);
                 }, 10);
             });
 
+            // Recalculate when adult or child package price changes
+            $('#cpackage_price, #apackage_price').on('input change', function () {
+                updatePayableAmount();
+            });
+                                            
             // });
             //age validation
             $(document).on('input', '.member-age', function () {
@@ -583,7 +825,7 @@ $travel = date('m-d');
                 const day = String(today.getDate()).padStart(2, '0');
                 const minDate = `${year}-${month}-${day}`;
 
-                travelInput.setAttribute('min', minDate);
+                // travelInput.setAttribute('min', minDate);
             });
             //package details
             $('#packageList').on('change', function () {
@@ -658,8 +900,8 @@ $travel = date('m-d');
 
                 } else if (selectedValue === 'part') {
                     $('#partPayTypeSelect').prop('disabled', false); // Show and enable
-                    $('#amountInput').val('NA');
-                    $('#amountInput').prop('readonly', true).prop('disabled', true);
+                    // $('#amountInput').val('NA');
+                    // $('#amountInput').prop('readonly', true).prop('disabled', true);
                     //$('#partPayDiv').removeClass('d-none');
                 }
             });
@@ -683,33 +925,66 @@ $travel = date('m-d');
                             $('#first_adult_name').val(response.custName);
                             $('#first_adult_age').val(response.custAge);
                             $('#first_adult_gender').val(response.custGender);
+                            // Assign customer type
+                            $('#custType').val(response.custType);
 
                             // Clear previous coupon options
-                            $('#coupons').empty().append('<option selected value="">--Select Coupon--</option>');
+                            $('#coupons').empty();
 
-                            // Make sure coupons exist
-                            if (response.couponCodes.length > 0) {
-                                // Create a map of code → amount
+                            // Populate coupons
+                            if (response.couponCodes && response.couponCodes.length > 0) {
+
                                 window.couponMap = {};
 
+                                $('#coupons').append(
+                                    '<option value="">--Select Coupon--</option>'
+                                );
+
                                 for (let i = 0; i < response.couponCodes.length; i++) {
+
                                     let code = response.couponCodes[i];
                                     let amount = response.couponAmts[i];
+
                                     window.couponMap[code] = amount;
 
-                                    // Format: CODE (Rs. AMOUNT)
                                     $('#coupons').append(
                                         `<option value="${code}">${code} (Rs. ${amount})</option>`
                                     );
                                 }
 
                                 $('.coupon_divs').removeClass('d-none');
+
                             } else {
-                                // No coupons: reset and hide amount
-                                $('#coupons').empty().append('<option selected value="">--No Coupons--</option>');
+
+                                $('#coupons').append(
+                                    '<option value="">--No Coupons--</option>'
+                                );
+
                                 $('#coupon_amount').val('');
+
                                 $('.coupon_divs').addClass('d-none');
                             }
+
+                            // IMPORTANT: Apply selection mode AFTER setting customer type and options
+                            updateCouponSelection();
+                            // Populate wallet balances
+                            updateWalletBalance(
+                                'reference_wallet_amount',
+                                'reference_wallet_balance_text',
+                                response.reference_wallet_balance
+                            );
+
+                            updateWalletBalance(
+                                'discount_wallet_amount',
+                                'discount_wallet_balance_text',
+                                response.discount_wallet_balance
+                            );
+
+                            updateWalletBalance(
+                                'extended_wallet_amount',
+                                'extended_wallet_balance_text',
+                                response.extended_wallet_balance
+                            );
 
                         } else {
                             alert('Customer not found.');
@@ -730,31 +1005,34 @@ $travel = date('m-d');
 
                 function createTransactionBlock(index, amount) {
                     return `
-                        <div class="card mb-3 shadow-sm border-success" style="${index !== 1 ? 'opacity: 0.5;' : ''}">
+                        <div class="card mb-3 shadow-sm border-success">
                             <div class="card-header text-dark fw-bold">
-                                <span>Part ${index} Payment</span>
-                                <span class=" warning-border-subtle bg-warning-subtle text-warning-emphasis fs-5 px-2 py-1" style="border-radius:5px;">Pending</span>
+                                Part ${index} Payment
                             </div>
+
                             <div class="card-body row">
-                                <div class="col-md-4 py-1">
-                                    <div class="input-block">
-                                        <label class="col-form-label" for="paidAmount${index}">Paid Amount <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="paidAmount${index}" name="paid_amount[]" placeholder="Enter Paid Amount" value="${amount.toFixed(2)}" ${index !== 1 ? 'readonly disabled' : ''}>
-                                    </div>
+                                <div class="col-md-6 py-1">
+                                    <label class="col-form-label">
+                                        Paid Amount <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="number"
+                                        class="form-control part-paid-amount"
+                                        name="paid_amount[]"
+                                        min="0"
+                                        step="0.01"
+                                        value="${amount.toFixed(2)}"
+                                        required>
                                 </div>
-                                <div class="col-md-4 py-1">
-                                    <div class="input-block">
-                                        <label class="col-form-label" for="transactionId${index}">Payment ID <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="transactionId${index}" name="transaction_id[]" placeholder="Enter Transaction ID" ${index !== 1 ? 'readonly disabled' : ''}>
-                                    </div>
+
+                                <div class="col-md-6 py-1">
+                                    <label class="col-form-label">
+                                        Payment Date <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="date"
+                                        class="form-control part-transaction-date"
+                                        name="transaction_date[]"
+                                        required>
                                 </div>
-                                <div class="col-md-4 py-1">
-                                    <div class="input-block">
-                                        <label class="col-form-label" for="transactionDate${index}">Payment Date <span class="text-danger">*</span></label>
-                                        <input type="date" class="form-control" id="transactionDate${index}" name="transaction_date[]" ${index !== 1 ? 'readonly disabled' : ''}>
-                                    </div>
-                                </div>
-                                
                             </div>
                         </div>
                     `;
@@ -786,17 +1064,7 @@ $travel = date('m-d');
             //on coupon selection
             $('#coupons').on('change', function () {
                 let selectedOptions = $('#coupons option:selected');
-
-                // Limit to max 2 selected coupons
-                if (selectedOptions.length > 2) {
-                    alert("You can select a maximum of 2 coupons.");
-
-                    // Deselect the last one
-                    selectedOptions.last().prop('selected', false);
-
-                    // Refresh selection to only the first 2
-                    selectedOptions = $('#coupons option:selected');
-                }
+                
 
                 // Update coupon amount field
                 let couponAmt = updateCouponAmount(selectedOptions);
@@ -811,7 +1079,7 @@ $travel = date('m-d');
                 // Calculate payable amount
                 let payable_amount = parseFloat((aprice * adults) + (cprice * children));
                 payable_amount = truncateToTwoDecimals(payable_amount);
-                $('#payable_amount').val(payable_amount);
+                // $('#payable_amount').val(payable_amount);
 
                 // GST calculation
                 let gstAmt = 0;
@@ -819,12 +1087,12 @@ $travel = date('m-d');
                     gstAmt = (aprice * gst / 100) + (cprice * gst / 100);
                     gstAmt = truncateToTwoDecimals(gstAmt);
                 }
-                $('#gst_amount').val(gstAmt);
+                // $('#gst_amount').val(gstAmt);
 
                 // Final total after coupon
                 let totalAmt = payable_amount + gstAmt - couponAmt;
                 totalAmt = truncateToTwoDecimals(totalAmt);
-                $('#total_amount').val(totalAmt);
+                // $('#total_amount').val(totalAmt);
             });
 
             // Truncate and sum selected coupons
@@ -865,12 +1133,14 @@ $travel = date('m-d');
                     $("#chequeOpt").removeClass("d-none");
                     $("#onlineOpt").addClass("d-none");
                     $("#transactionNo").val("");
+                    $("#amountInput").val(makepayid(6));
                 } else if (paymentMode == "online") {
                     $("#onlineOpt").removeClass("d-none");
                     $("#chequeOpt").addClass("d-none");
                     $("#chequeNo").val("");
                     $("#chequeDate").val("");
                     $("#bankName").val("");
+                    $("#amountInput").val(makepayid(6));
                 } else {
                     $("#chequeOpt").addClass("d-none");
                     $("#onlineOpt").addClass("d-none");
@@ -878,223 +1148,340 @@ $travel = date('m-d');
                     $("#chequeDate").val("");
                     $("#bankName").val("");
                     $("#transactionNo").val("");
+                    $("#amountInput").val(makepayid(6));
                 }
             });
             //on click of submit
             $('#place_order').on('click', function () {
-                // Collect static form fields
-                const travelDate = $('#travel_date').val();
-                const customerId = $('#customerId').val();
-                const customerName = $('#customer_name').val();
-                const amountInput = $('#amountInput').val();
-                let transactionId1 = '';
                 const partPayTypeSelect = $('#partPayTypeSelect').val();
-                const payTypeSelect1 = $('#payTypeSelect1').val();
-                const payTypeSelect2 = $('#payTypeSelect2').val();
-                const payableAmount = $('#payable_amount').val();
-                const part1 = window.part1 || ''; // if part1 is set elsewhere
+                const selectedPayType = $('input[name="payTypeSelect"]:checked').val();
+
+                const pay_type = selectedPayType === 'part' ? 0 : 1;
+                const part_type = pay_type === 0 ? parseInt(partPayTypeSelect) : 1;
+
                 const payment = $('.payment:checked').val();
 
-                const pay_type = partPayTypeSelect !== '' && partPayTypeSelect !== null ? 0 : 1;
-                const part_type =partPayTypeSelect == '2' ? 2:partPayTypeSelect == '3'?'3':'';
-                let transactionDate1='';
-                if(part_type != ''){
-                    transactionDate1=$('#transactionDate1').val();
-                    transactionId1 = $('#transactionId1').val()
+                const instalmentAmounts = [];
+                const instalmentDates = [];
+                const instalmentTransactionIds = [];
+
+                if (pay_type === 0) {
+                    $('.part-paid-amount').each(function () {
+                        instalmentAmounts.push($(this).val());
+                    });
+
+                    $('.part-transaction-date').each(function () {
+                        instalmentDates.push($(this).val());
+                    });
+
+                    $('.part-transaction-id').each(function () {
+                        instalmentTransactionIds.push($(this).val());
+                    });
                 }
-                const payment_id = amountInput !== 'NA' && amountInput !== '' ? amountInput : transactionId1;
-                const paid_amount = payTypeSelect1 !== '' && payTypeSelect1 !== null
-                    ? payableAmount
-                    : (payTypeSelect2 !== '' && payTypeSelect2 !== null ? part1 : '');
 
                 const formData = {
-                    date: travelDate,
-                    customerId: customerId,
-                    customer_name: customerName,
-                    payment_id: payment_id,
-                    part_type:part_type,
-                    pay_type: pay_type,
-                    transactionDate1:transactionDate1,
-                    payment: payment,
-                    paid_amount: paid_amount,
+                    date: $('#travel_date').val(),
+
+                    customerId: $('#customerId').val(),
+                    customer_name: $('#customer_name').val(),
                     email: $('#email').val(),
                     phone_no: $('#phone_no').val(),
+
                     adults: $('#b_no_adult').val(),
                     child: $('#b_no_child').val(),
                     infants: $('#b_no_infants').val(),
+
                     package_id: $('#packageList').val(),
+
                     apackage_price: $('#apackage_price').val(),
                     cpackage_price: $('#cpackage_price').val(),
+
                     gst: $('#gst').val(),
                     gst_amount: $('#gst_amount').val(),
-                    payable_amount: payableAmount,
+
+                    payable_amount: $('#payable_amount').val(),
                     coupon_amount: $('#coupon_amount').val(),
                     total_amount: $('#total_amount').val(),
-                    selected_coupons: $('#coupons').val() || [],
+
+                    // Coupon fields
+                    coupons: $('#coupons').val() || [],
+                    add_coupon_amount: $('#add_coupon_amount').val(),
+
+                    // Wallet fields
+                    reference_wallet_amount: $('#reference_wallet_amount').val() || 0,
+                    discount_wallet_amount: $('#discount_wallet_amount').val() || 0,
+                    extended_wallet_amount: $('#extended_wallet_amount').val() || 0,
+
+                    // Payment fields
+                    payment_id: $('#amountInput').val(),
+                    payment: payment,
+                    pay_type: pay_type,
+                    part_type: part_type,
+
                     chequeNo: $('#chequeNo').val(),
                     chequeDate: $('#chequeDate').val(),
                     bankName: $('#bankName').val(),
-                    transactionNo: $('#transactionNo').val()
+                    transactionNo: $('#transactionNo').val(),
+
+                    // All instalments in the same request
+                    paid_amount: instalmentAmounts,
+                    transaction_date: instalmentDates,
+                    transaction_id: instalmentTransactionIds,
+
+                    members: []
                 };
 
-                formData.members = [];
-
+                // Collect passenger/member details
                 $('.member_name').each(function (index) {
                     const name = $(this).val();
                     const age = $('.member_age').eq(index).val();
                     const gender = $('.member_gender').eq(index).val();
 
                     if (name && age && gender) {
-                        formData.members.push({ name, age, gender });
+                        formData.members.push({
+                            name: name,
+                            age: age,
+                            gender: gender
+                        });
                     }
                 });
 
-                console.log("Sending Data:", formData); // Debug
-
-                // Validations
-                if (!formData.customerId || formData.customerId.toString().trim() === '') {
-                    alert('Please select customer ID');
+                // Basic validation
+                if (!formData.customerId) {
+                    alert('Please select customer');
                     return;
                 }
 
-                if (!formData.customer_name || formData.customer_name.toString().trim() === '') {
+                if (!formData.customer_name.trim()) {
                     alert('Please enter customer name');
                     return;
                 }
 
-                if (!formData.email || formData.email.toString().trim() === '') {
-                    alert('Please enter email');
-                    return;
-                }
-
-                if (!formData.phone_no || formData.phone_no.toString().trim() === '') {
-                    alert('Please enter phone number');
-                    return;
-                }
-
-                if (!formData.package_id || formData.package_id.toString().trim() === '') {
+                if (!formData.package_id) {
                     alert('Please select package');
                     return;
                 }
 
-                if (!formData.date || formData.date.toString().trim() === '') {
+                if (!formData.date) {
                     alert('Please select travel date');
                     return;
                 }
 
-                if (!formData.payment || formData.payment.toString().trim() === '') {
-                    alert('Please select a payment mode');
+                if (!formData.payment) {
+                    alert('Please select payment mode');
                     return;
                 }
 
-                // Payment mode specific validations
-                if (formData.payment === 'cheque') {
-                    if (!formData.chequeNo || formData.chequeNo.trim() === '') {
-                        alert('Please enter cheque number');
-                        return;
-                    }
-                    if (!formData.chequeDate || formData.chequeDate.trim() === '') {
-                        alert('Please enter cheque date');
-                        return;
-                    }
-                    if (!formData.bankName || formData.bankName.trim() === '') {
-                        alert('Please enter bank name');
+                if (!formData.payment_id) {
+                    alert('Payment ID is missing. Please select the payment mode again.');
+                    return;
+                }
+
+                // Payment-mode validation
+                if (payment === 'cheque') {
+                    if (!formData.chequeNo || !formData.chequeDate || !formData.bankName) {
+                        alert('Please enter all cheque details');
                         return;
                     }
                 }
 
-                if (formData.payment === 'online') {
-                    if (!formData.transactionNo || formData.transactionNo.trim() === '') {
-                        alert('Please enter transaction ID');
+                if (payment === 'online' && !formData.transactionNo && pay_type === 1) {
+                    alert('Please enter transaction ID');
+                    return;
+                }
+
+                // Part-payment validation
+                if (pay_type === 0) {
+
+                    if (![2, 3].includes(part_type)) {
+                        alert('Please select 2 or 3 part payments');
+                        return;
+                    }
+
+                    const expectedParts = part_type;
+
+                    if (formData.paid_amount.length !== expectedParts ||
+                        formData.transaction_date.length !== expectedParts ) {
+                        alert('Instalment details are incomplete');
+                        return;
+                    }
+
+                    for (let i = 0; i < expectedParts; i++) {
+
+                        if (formData.paid_amount[i] === '' ||
+                            parseFloat(formData.paid_amount[i]) <= 0) {
+                            alert('Please enter a valid amount for Part ' + (i + 1));
+                            return;
+                        }
+
+                        if (!formData.transaction_date[i]) {
+                            alert('Please enter payment date for Part ' + (i + 1));
+                            return;
+                        }
+
+                        if (payment === 'online' && !formData.transaction_id[i].trim()) {
+                            alert('Please enter transaction ID for Part ' + (i + 1));
+                            return;
+                        }
+                    }
+
+                } else {
+                    if (!formData.total_amount || parseFloat(formData.total_amount) <= 0) {
+                        alert('Please enter a valid total amount');
                         return;
                     }
                 }
 
-                if (formData.pay_type ==0 && (formData.part_type === '' || formData.part_type === null)) {
-                    alert('Please select part payment type');
-                    return;
-                }
-
-                if ((formData.part_type == '2' || formData.part_type == '3') && (formData.transactionDate1 == '' || formData.payment_id == '')) {
-                    alert('Please enter part 1 payment Trasaction Id and Date');
-                    return;
-                }
-
-
-                if (!formData.payment_id || formData.payment_id.toString().trim() === '') {
-                    alert('Please enter payment ID');
-                    return;
-                }
-
-                if (!formData.paid_amount || formData.paid_amount.toString().trim() === '') {
-                    alert('Please enter paid amount');
-                    return;
-                }
-
-                if (!formData.payable_amount || formData.payable_amount.toString().trim() === '') {
-                    alert('Please enter payable amount');
-                    return;
-                }
-
-                if (!formData.apackage_price || formData.apackage_price.toString().trim() === '') {
-                    alert('Please enter adult package price');
-                    return;
-                }
-
-                if (!formData.cpackage_price || formData.cpackage_price.toString().trim() === '') {
-                    alert('Please enter child package price');
-                    return;
-                }
-
-
-                if (!formData.total_amount || formData.total_amount.toString().trim() === '') {
-                    alert('Please enter total amount');
-                    return;
-                }
-
-                // Email and phone format
+                // Email and phone validation
                 if (!/^[\w.-]+@[\w.-]+\.\w+$/.test(formData.email)) {
-                    alert("Please enter a valid email address.");
+                    alert('Please enter a valid email address');
                     return;
                 }
 
                 if (!/^\d{10}$/.test(formData.phone_no)) {
-                    alert("Please enter a valid 10-digit phone number.");
+                    alert('Please enter a valid 10-digit phone number');
                     return;
                 }
 
-                
-
-                // Optional: Warn if no members
-                if (formData.members.length === 0) {
-                    if (!confirm("No members added. Continue?")) {
-                        return;
-                    }
-                }
-
-                
-
-                // AJAX
+                // Submit everything in ONE AJAX request
                 $.ajax({
                     url: 'submit_booking_details.php',
                     type: 'POST',
                     data: formData,
                     dataType: 'json',
+
                     success: function (response) {
-                        if (response == 1) {
-                            alert('Order placed successfully!');
+
+                        if (response.status === true || response == 1) {
+
+                            // Values returned by PHP
+                            const bookingId = response.booking_id || response.order_id || 'N/A';
+
+                            const customerName = response.customer_name || formData.customer_name;
+
+                            const packageName = response.package_name || $('#packageList option:selected').text();
+
+                            const totalAmount = parseFloat(response.total_amount || formData.total_amount || 0);
+
+                            const amountPaid = parseFloat(response.amount_paid || (
+                                pay_type === 0
+                                    ? instalmentAmounts[0]
+                                    : formData.total_amount
+                            ) || 0);
+
+                            const paymentId = response.payment_id || formData.payment_id;
+
+                            const paymentType = pay_type === 0
+                                ? `Part Payment (${part_type} Instalments)`
+                                : 'Full Payment';
+
+                            const currency = amount =>
+                                '₹' + Number(amount).toLocaleString('en-IN', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Booking Confirmed!',
+                                html: `
+                                    <div class="text-center mb-3">
+                                        <div class="mb-2">
+                                            <span class="badge bg-success-subtle text-success px-3 py-2 fs-6">
+                                                Booking Successful
+                                            </span>
+                                        </div>
+
+                                        <p class="text-muted mb-0">
+                                            Your booking has been successfully submitted.
+                                            Thank you for choosing Bizzmirth Holidays!
+                                        </p>
+                                    </div>
+
+                                    <div class="border rounded-3 p-3 text-start bg-light">
+
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Booking ID</span>
+                                            <strong class="text-success">${bookingId}</strong>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Customer Name</span>
+                                            <strong>${customerName}</strong>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Package</span>
+                                            <strong class="text-end" style="max-width:60%">
+                                                ${packageName}
+                                            </strong>
+                                        </div>
+
+                                        <hr>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Total Booking Amount</span>
+                                            <strong>${currency(totalAmount)}</strong>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Amount Paid</span>
+                                            <strong class="text-success">${currency(amountPaid)}</strong>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Payment Type</span>
+                                            <strong>${paymentType}</strong>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Payment ID</span>
+                                            <strong class="text-break text-end" style="max-width:60%">
+                                                ${paymentId}
+                                            </strong>
+                                        </div>
+
+                                    </div>
+
+                                    <p class="text-muted small mt-3 mb-0">
+                                        Please keep your Booking ID and Payment ID for future reference.
+                                    </p>
+                                `,
+                                confirmButtonText: 'Done',
+                                confirmButtonColor: '#198754',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false,
+                                width: '550px'
+                            }).then(() => {
+                                window.location.reload();
+                            });
+
                         } else {
-                            alert('Failed to place order!');
+
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Booking Failed!',
+                                text: response.message || 'We could not complete your booking. Please try again.',
+                                confirmButtonText: 'OK',
+                                confirmButtonColor: '#dc3545'
+                            });
+
                         }
                     },
-                    error: function () {
-                        alert('Error sending request.');
+
+                    error: function (xhr) {
+                        console.log(xhr.responseText);
+                        alert('Error sending request. Please check the console.');
                     }
                 });
             });
-
-
-
+            // Prevent mouse wheel from changing number inputs
+            $(document).on("wheel", 'input[type="number"]', function (e) {
+                if ($(this).is(":focus")) {
+                    e.preventDefault();
+                    $(this).blur();
+                }
+            });
         </script>
         <script>
             var mybutton = document.getElementById("back-to-top");

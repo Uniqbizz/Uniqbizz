@@ -1537,7 +1537,13 @@ $(document).on('change', '#packageCouponSelect', function () {
 // =====================================================
 // ON PAGE LOAD
 // =====================================================
-
+// Prevent mouse wheel from changing number inputs
+$(document).on("wheel", 'input[type="number"]', function (e) {
+    if ($(this).is(":focus")) {
+        e.preventDefault();
+        $(this).blur();
+    }
+});
 $(document).ready(function () {
 
 
