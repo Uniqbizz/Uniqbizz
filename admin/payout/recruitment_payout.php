@@ -159,7 +159,7 @@
                                                     </p>
                                                 </div>
                                                 <?php 
-                                                    $totalPayout = "SELECT SUM(total_payable) as total_payable FROM ca_ta_payout_paid";
+                                                    $totalPayout = "SELECT SUM(commision_bm + commision_te) as total_payable FROM ca_ta_payout";
                                                     $Payout = $conn -> prepare($totalPayout);
                                                     $Payout -> execute();
                                                     $Payout -> setFetchMode(PDO::FETCH_ASSOC);
