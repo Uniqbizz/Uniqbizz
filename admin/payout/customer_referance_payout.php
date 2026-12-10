@@ -173,11 +173,11 @@
                                                 
                                                 <?php
                                                     $query = "
-                                                        SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE status = :status
+                                                        SELECT SUM(referral_amount) as payout FROM customer_reference_payout 
                                                     ";
 
                                                     $stmt = $conn->prepare($query);
-                                                    $stmt->execute(['status' => '1']);
+                                                    $stmt->execute();
                                                     $stmt->setFetchMode(PDO::FETCH_ASSOC);
 
                                                     $totalPayout = 0;
