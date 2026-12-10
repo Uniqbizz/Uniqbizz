@@ -1,5 +1,5 @@
 <?php
-require '../../connect.php';
+include_once(__DIR__ . '/../../../dashboard_user_details.php');
 date_default_timezone_set("Asia/Kolkata");
 // get Row data
 $getdata = stripslashes(file_get_contents("php://input"));

@@ -10,17 +10,17 @@
     $years_completed = $registeredDate->diff($currentDate)->y;
     //added on 05-10-2026 for premium customer by SV
     //coupons
-    $sqlCoupons = $conn->prepare("
-        SELECT 
-            COUNT(id) AS coupon_total,
-            SUM(CASE WHEN usage_status = 0 THEN 1 ELSE 0 END) AS active_coupon_total
-        FROM cu_coupons
-        WHERE user_id = ?
-    ");
+    // $sqlCoupons = $conn->prepare("
+    //     SELECT 
+    //         COUNT(id) AS coupon_total,
+    //         SUM(CASE WHEN usage_status = 0 THEN 1 ELSE 0 END) AS active_coupon_total
+    //     FROM cu_coupons
+    //     WHERE user_id = ?
+    // ");
 
-    $sqlCoupons->execute([$userId]);
+    // $sqlCoupons->execute([$userId]);
 
-    $couponData = $sqlCoupons->fetch(PDO::FETCH_ASSOC);
+    // $couponData = $sqlCoupons->fetch(PDO::FETCH_ASSOC);
     //coupons
     $sqlCoupons = $conn->prepare("
         SELECT 

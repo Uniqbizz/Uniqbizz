@@ -1052,3 +1052,9 @@
     });
 
 })(jQuery);
+$(document).on("wheel", 'input[type="number"]', function (e) {
+    if ($(this).is(":focus")) {
+        e.preventDefault();
+        $(this).blur();
+    }
+});
