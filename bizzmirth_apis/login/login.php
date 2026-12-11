@@ -107,8 +107,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             if($_SESSION["user_type_id_value"] == '10'){
                 $_SESSION["customer_type"]= $row['customer_type'] ?? '';
+                $_SESSION["ta_reference_no"]= $row['ta_reference_no'] ?? '';
+                $_SESSION["comp_check"] = ((int)($row['comp_chek'] ?? 2) === 1)
+                    ? 'Complimentary'
+                    : 'Non Complimentary';
             }else{
                 $_SESSION["customer_type"]= '';
+                $_SESSION["ta_reference_no"]= '';
+                $_SESSION["comp_check"] ='';
             }
         }
     } elseif ($_SESSION["user_type_id_value"] == '17') {
@@ -132,6 +138,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "message" => "Login successful",
         "user_type" => $_SESSION["user_type_name"],
         "customer_type" => $_SESSION["customer_type"]??'',
+        "ta_reference_no" => $_SESSION["ta_reference_no"]??'',
+        "comp_check" => $_SESSION["comp_check"]??'',
         "user_id" => $_SESSION["user_id"],
         "user_fname" => $_SESSION["username2"],
         "user_lname" => $_SESSION["lname"],
