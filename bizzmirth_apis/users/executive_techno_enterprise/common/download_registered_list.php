@@ -370,7 +370,7 @@
                         ta.institution_branch_manager_id AS id,
                         CONCAT(ta.firstname,' ',ta.lastname) AS full_name,
 
-                        CONCAT(sf.firstname,' ',sf.lastname) AS reference_name,
+                        CONCAT(sf.name) AS reference_name,
                         sf.institution_id AS reference_id,
 
                         ta.contact_no,
