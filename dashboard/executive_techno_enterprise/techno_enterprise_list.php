@@ -384,15 +384,30 @@
                 });
             }
             const teTable = $('#example-dataTable').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -521,7 +536,7 @@
                                     <input
                                         type="hidden"
                                         name="status"
-                                        value="${data.status}"
+                                        value="2"
                                     >
                                     <input
                                         type="hidden"
@@ -534,7 +549,7 @@
                                         class="border-0 bg-transparent p-0 w-100"
                                     >
                                         <p class="teViewBtn text-center fw-bold mb-0">
-                                            <i class="fa-solid fa-eye me-2 mt-1"></i>${data.status == 4 ? 'Edit' : 'View'}
+                                            <i class="fa-solid fa-eye me-2 mt-1"></i>View
                                         </p>
                                     </button>
                                 </form>
@@ -591,15 +606,30 @@
             }
             
             const teRegTable = $('#example-dataTable-2').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
