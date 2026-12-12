@@ -336,7 +336,7 @@
                         <?php
                         } ?>
                         <?php if ($customer['customer_type'] == 'Premium') {
-                            include 'premium_customer_dashboard\premium_membership_card.php';
+                            include 'premium_customer_dashboard/premium_membership_card.php';
                         } ?>
                         
                         <!-- card section 4 -->
