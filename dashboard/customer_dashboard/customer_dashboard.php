@@ -977,7 +977,7 @@
                                                 <p class="text-center textColor fw-bolder">Total Vouchers</p>
                                                 <div class="d-flex justify-content-center align-items-center mb-2">
                                                     <div class="membershipOverviewIcon1">
-                                                        <?= $couponData['coupon_total'] ?>
+                                                        <i class="ri-ticket-2-line"></i>
                                                     </div>
                                                 </div>
                                                 <p class="text-center textColor fw-bolder" id="totalVoucherCount">0</p>
