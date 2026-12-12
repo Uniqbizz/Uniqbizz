@@ -210,7 +210,14 @@ $sqlRefWallet = $conn->prepare("
             FROM customer_reference_payout
             WHERE referral_level = 'Level1'
             AND customer_id=:user_id
-        ) AS ref_total_earning
+        ) AS ref_total_earning,
+        (
+            SELECT COALESCE(SUM(referral_amount), 0)
+            FROM customer_reference_payout
+            WHERE referral_level = 'Level1'
+            AND customer_id=:user_id
+            AND status=2
+        ) AS ref_total_pending_earning
     FROM customer_reference_payout
     WHERE customer_id = :user_id
 ");
@@ -329,6 +336,34 @@ $refTotal = $sqlRefTotal->fetch(PDO::FETCH_ASSOC);
 
 // ACCESS VALUE
 $totalReferralAmount = $refTotal['total_referral_earning'];
+//sub title cards
+//upcoming trips and completed trips
+$sqlBooking = "
+    SELECT
+        COUNT(CASE
+            WHEN DATE(date) > CURDATE() THEN 1
+        END) AS upcoming_bookings,
+
+        COUNT(CASE
+            WHEN DATE(date) < CURDATE() THEN 1
+        END) AS past_bookings
+
+    FROM bookings
+    WHERE customer_id = :userId
+";
+
+$stmtBooking = $conn->prepare($sqlBooking);
+$stmtBooking->execute([
+    ':userId' => $userId
+]);
+
+$bookingCounts = $stmtBooking->fetch(PDO::FETCH_ASSOC);
+
+$upcomingBookings = $bookingCounts['upcoming_bookings'];
+$pastBookings = $bookingCounts['past_bookings'];
+//customer reeferece wallet balce
+//active coupons and total coupons
+// refereal earnigs
 
 $response = [
     "status" => true,
@@ -377,8 +412,18 @@ $response = [
         /* ================= REFERENCE WALLET ================= */
         "referral_card" => [
             "total_referrals"       => (int)($refWalletData['ref_count'] ?? 0),
-            "total_referral_earnings" => (float)($refWalletData['ref_total_earning'] ?? 0),
+            "ref_total_pending_earning" => (float)($refWalletData['ref_total_earning'] ?? 0),
         ],
+        //================== Subtitle data ==================
+        "sub_title"=>[
+            "upcoming_bookings" =>$upcomingBookings ?? 0,
+            "past_bookings" =>$pastBookings ?? 0,
+            "wallet_balance" => (float)($disWalletData['balance'] ?? 0) + (float)($refWalletCurBalData['ref_booking_total'] ?? 0) + (float)($refWalletData['ref_total_earning'] ?? 0),
+            "total_coupons"      => (int)($couponData['coupon_total'] ?? 0),
+            "active_coupons"     => (int)($couponData['active_coupon_total'] ?? 0),
+            "total_referral_earnings" => (float)($refWalletData['ref_total_earning'] ?? 0),
+            "ref_total_pending_earning" => (float)($refWalletData['ref_total_earning'] ?? 0)
+        ]
     ]
 ];
 
