@@ -985,38 +985,153 @@ $('#generate_coupons').on('click', function () {
         }
     });
 });
-$('#terms_condition_submit').on('click', function (e) {
-    e.preventDefault();
-    // console.log('terms_condition Clicked');
-    var termsAndConditionImg = $('#img_pathTerms').val();
-    var termsAndConditionSection = $('#t_c').val();
-    // console.log(termsAndConditionImg);
-    if (termsAndConditionImg) {
-        var data = {
-            cust_id: cust_id,
-            termsAndConditionImg: termsAndConditionImg
-        }
-        // console.log(data);
-        $.ajax({
-            url: 'forms/upload_terms_condition.php',
-            type: 'POST',
-            data: data,
-            // dataType: 'json',
-            success: function (response) {
-                if (response == 1) {
-                    alert('Terms And Condition Image updated successfully!');
-                    $('#terms_condition_submit').prop('disabled', true);
-                    $('#terms_condition').prop('disabled', true);
-                } else {
-                    alert('Failed: ' + response.message);
-                }
-            },
-            error: function (xhr, status, error) {
-                console.error(error);
-                alert('An error occurred. Check console.');
-            }
-        });
+// Upload file
+$('#terms_condition').on('change', function () {
+
+    var folder = 'terms_condition';
+    var file_data = $(this).prop('files')[0];
+
+    if (!file_data) return;
+
+    var fileType = '';
+
+    if (file_data.type === 'application/pdf') {
+        fileType = 'pdf';
+    } else if (file_data.type.indexOf('image/') === 0) {
+        fileType = 'image';
     } else {
-        alert("No Terms And Condition Image Found!")
+        Swal.fire('Invalid File', 'Only PDF and image files are allowed.', 'warning');
+        $(this).val('');
+        return;
     }
+
+    var form_data = new FormData();
+
+    form_data.append('file', file_data);
+    form_data.append('folder', folder);
+    form_data.append('file_type', fileType);
+
+    Swal.fire({
+        title: 'Uploading...',
+        allowOutsideClick: false,
+        didOpen: function () {
+            Swal.showLoading();
+        }
+    });
+
+    $.ajax({
+        url: uploadTermsUrl,
+        type: 'POST',
+        data: form_data,
+        contentType: false,
+        cache: false,
+        processData: false,
+
+        success: function (data) {
+
+            data = String(data).trim();
+
+            if (['1', '2', '3', '4'].includes(data)) {
+                Swal.fire('Upload Failed', 'Please check your file and try again.', 'error');
+                $('#terms_condition').val('');
+                return;
+            }
+
+            var fileUrl = '../../uploading/' + data;
+
+            $('#img_pathTerms').val(data);
+            $('#terms_file_type').val(fileType);
+
+            $('#newTermsPreview').show();
+
+            $('#viewTermsPdf').attr('href', fileUrl);
+
+            if (fileType === 'pdf') {
+                $('#pdf_preTerms').attr('src', fileUrl).show();
+                $('#img_preTerms').hide();
+            } else {
+                $('#img_preTerms').attr('src', fileUrl).show();
+                $('#pdf_preTerms').hide();
+            }
+
+            Swal.fire('Uploaded!', 'File uploaded successfully. Click Submit to save.', 'success');
+        },
+
+        error: function () {
+            Swal.fire('Error', 'Unable to upload the file.', 'error');
+        }
+    });
+});
+
+
+// Save Terms And Conditions
+$('#terms_condition_submit').on('click', function (e) {
+
+    e.preventDefault();
+
+    var termsAndConditionImg = $('#img_pathTerms').val();
+    var fileType = $('#terms_file_type').val();
+
+    if (!termsAndConditionImg) {
+        Swal.fire('Required', 'Please upload a PDF or image first.', 'warning');
+        return;
+    }
+
+    if (!fileType) {
+        Swal.fire('Required', 'File type is missing. Please upload again.', 'warning');
+        return;
+    }
+
+    var btn = $(this);
+    btn.prop('disabled', true);
+
+    $.ajax({
+        url: 'forms/upload_terms_condition.php',
+        type: 'POST',
+        dataType: 'json',
+
+        data: {
+            cust_id: cust_id,
+            termsAndConditionImg: termsAndConditionImg,
+            file_type: fileType
+        },
+
+        success: function (response) {
+
+            if (response.status === true) {
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Terms And Conditions saved successfully.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                }).then(function () {
+                    location.reload();
+                });
+
+            } else {
+
+                btn.prop('disabled', false);
+
+                Swal.fire(
+                    'Failed',
+                    response.message || 'Unable to save Terms And Conditions.',
+                    'error'
+                );
+            }
+        },
+
+        error: function (xhr) {
+
+            btn.prop('disabled', false);
+
+            console.log(xhr.responseText);
+
+            Swal.fire(
+                'Error',
+                'Something went wrong while saving the record.',
+                'error'
+            );
+        }
+    });
 });

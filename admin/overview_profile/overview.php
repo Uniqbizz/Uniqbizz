@@ -363,6 +363,13 @@ include 'config/overview.php';
                                     <li class="nav-item">
                                         <a class="nav-link" data-bs-toggle="tab" role="tab" href="#Coupon">Coupons</a>
                                     </li>
+                                    <?php }if (in_array($DBtable, [
+                                            'ca_customer',
+                                            'chief_techno_enterprise',
+                                            'executive_techno_enterprise',
+                                            'super_techno_enterprise'
+                                        ], true)) { 
+                                    ?>
                                     <li class="nav-item">
                                         <a class="nav-link" data-bs-toggle="tab" role="tab" href="#t_c">Terms And Conditions</a>
                                     </li>
@@ -995,29 +1002,7 @@ include 'config/overview.php';
                                                             </td>
                                                         </tr>
                                                     <?php endforeach; ?>
-                                                        <!-- Example rows, replace with PHP/JS data dynamically -->
-                                                        <!-- <tr>
-                                                            <td>WELCOME10</td>
-                                                            <td>Premium</td>
-                                                            <td>01-06-2025</td>
-                                                            <td>30-06-2025</td>
-                                                            <td><span class="badge bg-success">Unused</span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>SUMMER20</td>
-                                                            <td>Premium</td>
-                                                            <td>15-05-2025</td>
-                                                            <td>17-06-2025</td>
-                                                            <td><span class="badge bg-danger">Used</span> on 15-06-2025</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>SUMMER21</td>
-                                                            <td>Premium</td>
-                                                            <td>15-05-2025</td>
-                                                            <td>15-06-2025</td>
-                                                            <td><span class="badge bg-secondary">Expired</span> on 15-06-2025</td>
-                                                        </tr> -->
-                                                        <!-- Add more rows dynamically -->
+                                                        
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -1025,36 +1010,168 @@ include 'config/overview.php';
                                     </div>
                                 </div>
                                 <!-- coupons only for customers end -->
-
+                            <?php } if (in_array($DBtable, [
+                                        'ca_customer',
+                                        'chief_techno_enterprise',
+                                        'executive_techno_enterprise',
+                                        'super_techno_enterprise'
+                                    ], true)) { 
+                            ?>
                                 <div class="tab-pane fade show" id="t_c" role="tabpanel">
                                     <div class="card rounded-4">
                                         <div class="card-body">
+
+                                            <?php
+                                            $stmt = $conn->prepare("
+                                                SELECT id, name, file_type, created_date,status
+                                                FROM user_terms_condition
+                                                WHERE user_id = :user_id
+                                                ORDER BY id DESC
+                                            ");
+
+                                            $stmt->execute([
+                                                ':user_id' => $id
+                                            ]);
+
+                                            $termsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                            $hasTerms = !empty($termsData);
+                                            ?>
+
                                             <div class="row">
-                                                <div class="col-md-12 col-sm-12">
+
+                                                <div class="col-md-12">
+
                                                     <div class="input-block mb-3">
                                                         <label class="col-form-label">Terms And Conditions</label>
-                                                        <input class="form-control" type="file" name="fileTerms" id="terms_condition" <?php if($row['terms_condition']){echo 'disabled';} ?>>
+
+                                                        <input
+                                                            class="form-control"
+                                                            type="file"
+                                                            name="fileTerms"
+                                                            id="terms_condition"
+                                                            accept=".pdf,image/*"
+                                                        >
                                                     </div>
-                                                    <input type="hidden" id="img_pathTerms" value="<?php if($row['terms_condition']){echo $row['terms_condition'];} ?>">
-                                                    <?php if($row['terms_condition']){ ?>
-                                                        <div id="previewTerms">
-                                                            <div id="image_previewTerms">
-                                                                <img alt="Preview" class="imgSize" id="img_preTerms" width="150px" height="150px" src="../../uploading/<?php echo $row['terms_condition']; ?>">
-                                                            </div>
+
+                                                    <input type="hidden" id="img_pathTerms" value="">
+                                                    <input type="hidden" id="terms_file_type" value="">
+
+                                                    <div id="newTermsPreview" style="display:none;" class="mb-3">
+                                                        <strong>New File Preview</strong>
+
+                                                        <div class="mt-2">
+                                                            <a href="#" id="viewTermsPdf" target="_blank"
+                                                            class="btn btn-sm btn-outline-primary">
+                                                                <i class="ri-external-link-line"></i> Open File
+                                                            </a>
                                                         </div>
-                                                    <?php }else{ ?>
-                                                        <div id="previewTerms" style = "display:none;">
-                                                            <div id="image_previewTerms">
-                                                                <img alt="Preview" class="imgSize" id="img_preTerms" width="150px" height="150px">
-                                                            </div>
-                                                        </div>
-                                                    <?php } ?>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12">
+
+                                                        <img id="img_preTerms" src="" width="200"
+                                                            style="display:none; max-height:300px; object-fit:contain;">
+
+                                                        <iframe id="pdf_preTerms" src="" width="100%" height="450"
+                                                                style="display:none; border:1px solid #ddd;"></iframe>
+                                                    </div>
+
                                                     <div class="d-flex justify-content-center mb-4">
-                                                        <button type="submit" class="btn btn-primary px-5 py-2" id="terms_condition_submit" <?php if($row['terms_condition']){echo 'disabled';} ?>>Submit</button>
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-primary px-5 py-2"
+                                                            id="terms_condition_submit"
+                                                        >
+                                                            Submit
+                                                        </button>
                                                     </div>
+
+                                                    <?php if ($hasTerms) { ?>
+
+                                                        <?php foreach ($termsData as $index => $terms) {
+
+                                                            $termsPath = '../../uploading/' . $terms['name'];
+                                                            $fileType = strtolower(trim($terms['file_type'] ?? ''));
+                                                            $isActive = ((int)$terms['status'] === 1);
+
+                                                            $fileUrl = htmlspecialchars($termsPath, ENT_QUOTES, 'UTF-8');
+                                                            $fileName = htmlspecialchars(basename($terms['name']), ENT_QUOTES, 'UTF-8');
+                                                        ?>
+
+                                                            <div class="card border mb-3">
+                                                                <div class="card-body">
+
+                                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                                                        <div>
+                                                                            <strong>
+                                                                                Terms And Conditions #<?= $index + 1 ?>
+
+                                                                                <?php if ($isActive) { ?>
+                                                                                    <span class="badge bg-success">Cuurent</span>
+                                                                                <?php } else { ?>
+                                                                                    <span class="badge bg-danger">Previous</span>
+                                                                                <?php } ?>
+                                                                            </strong>
+
+                                                                            <div class="text-muted small">
+                                                                                <?= htmlspecialchars($terms['created_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <?php if (!$isActive) { ?>
+
+                                                                            <a href="<?= $fileUrl ?>"
+                                                                            target="_blank"
+                                                                            class="btn btn-sm btn-outline-primary">
+                                                                                <i class="ri-external-link-line"></i> Open / Download
+                                                                            </a>
+
+                                                                        <?php } ?>
+
+                                                                    </div>
+
+                                                                    <?php if ($isActive) { ?>
+
+                                                                        <?php if ($fileType === 'pdf') { ?>
+
+                                                                            <iframe
+                                                                                src="<?= $fileUrl ?>"
+                                                                                width="100%"
+                                                                                height="450"
+                                                                                style="border:1px solid #ddd; border-radius:6px;">
+                                                                            </iframe>
+
+                                                                        <?php } elseif ($fileType === 'image') { ?>
+
+                                                                            <img
+                                                                                src="<?= $fileUrl ?>"
+                                                                                class="img-fluid"
+                                                                                style="max-width:100%; max-height:400px; object-fit:contain;"
+                                                                                alt="Terms And Conditions">
+
+                                                                        <?php } else { ?>
+
+                                                                            <p class="text-danger">
+                                                                                Unsupported file type: <?= htmlspecialchars($fileType) ?>
+                                                                            </p>
+
+                                                                        <?php } ?>
+
+                                                                    <?php } ?>
+
+                                                                </div>
+                                                            </div>
+
+                                                        <?php } ?>
+
+                                                    <?php } else { ?>
+
+                                                        <div class="alert alert-info">
+                                                            No Terms And Conditions uploaded yet.
+                                                        </div>
+
+                                                    <?php } ?>
+
                                                 </div>
+
                                             </div>
                                         </div>
                                     </div>
