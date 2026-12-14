@@ -147,7 +147,7 @@
                                         </div>
                                     </div>
                                     <div class="d-flex justify-content-center mt-3 mb-4">
-                                        <a href="<?= $base_url_cust.$folder_map[$customer['customer_type']]?>customer_coupon_wallet_list.php">
+                                        <a href="<?= $base_url_cust . ($customer['customer_type'] === 'Premium'? 'profile.php': $folder_map[$customer['customer_type']].'customer_coupon_wallet_list.php') ?>">
                                             <div class="linkBtn p-2 px-3 border border-primary border-2">
                                                 <p class="fs-6 mb-0 fw-bolder"> View Coupons</p>
                                             </div>
@@ -230,7 +230,7 @@
                                                 </div>
                                                 <p class="mb-0 fw-bold text-black tripTitle">My Trips</p>
                                             </div>
-                                            <div class="tripBtn">
+                                            <div class="tripBtn" onclick="window.location.href='<?= $base_url_cust ?>order_history.php';" style="cursor: pointer;">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                             </div>
                                         </div>
@@ -258,7 +258,7 @@
                                                 </div>
                                                 <p class="mb-0 fw-bold text-black walletTitle">Wallet Balance</p>
                                             </div>
-                                            <div class="walletBtn">
+                                            <div class="walletBtn" onclick="window.location.href='<?= $base_url_cust ?>premium_customer_dashboard/customer_wallet.php';" style="cursor: pointer;">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                             </div>
                                         </div>
@@ -289,7 +289,7 @@
                                                 </div>
                                                 <p class="mb-0 fw-bold text-black couponTitle">Rewards & Coupons</p>
                                             </div>
-                                            <div class="couponBtn">
+                                            <div class="couponBtn" onclick="window.location.href='<?= $base_url_cust ?>profile.php';" style="cursor: pointer;">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                             </div>
                                         </div>
@@ -317,7 +317,7 @@
                                                 </div>
                                                 <p class="mb-0 fw-bold text-black referralTitle">Referrals & Earnings</p>
                                             </div>
-                                            <div class="referralBtn">
+                                            <div class="referralBtn" onclick="window.location.href='<?= $base_url_cust ?>premium_customer_dashboard/customer_wallet.php';" style="cursor: pointer;">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                             </div>
                                         </div>
