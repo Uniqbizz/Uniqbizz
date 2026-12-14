@@ -422,7 +422,7 @@
     <script src="<?= $base_url ?>assets/js/pages/remix-icons-listing.js"></script>
 
     <!-- App js -->
-    <script src="<?= $base_url ?>assets/js/app.js"></script>
+    <script src="<?= $base_url ?>assets/js/app1.js"></script>
 
     <script>
         
