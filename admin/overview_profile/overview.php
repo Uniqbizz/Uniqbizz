@@ -1049,7 +1049,7 @@ include 'config/overview.php';
                                                             type="file"
                                                             name="fileTerms"
                                                             id="terms_condition"
-                                                            accept=".pdf,image/*"
+                                                            accept=".pdf,.jpg,.jpeg,.png,.gif,.jfif"
                                                         >
                                                     </div>
 
@@ -1105,7 +1105,7 @@ include 'config/overview.php';
                                                                                 Terms And Conditions #<?= $index + 1 ?>
 
                                                                                 <?php if ($isActive) { ?>
-                                                                                    <span class="badge bg-success">Cuurent</span>
+                                                                                    <span class="badge bg-success">Current</span>
                                                                                 <?php } else { ?>
                                                                                     <span class="badge bg-danger">Previous</span>
                                                                                 <?php } ?>
