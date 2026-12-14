@@ -1,135 +1,209 @@
 <?php
 
-require '../../../../connect.php';
-header('Content-Type: application/json');
+include_once('../../../../connect.php');
 
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    echo json_encode([
-        "status" => false,
-        "message" => "Invalid request method.",
-        "data" => []
-    ]);
-    exit;
-}
+header('Content-Type: application/json');
 
 try {
 
-    $json = file_get_contents("php://input");
-    $data = json_decode($json, true);
+    /*
+    |--------------------------------------------------------------------------
+    | 1. INPUT VALIDATION
+    |--------------------------------------------------------------------------
+    */
 
-    if (!$data) {
-        throw new Exception("Invalid JSON data.");
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+        http_response_code(405);
+
+        echo json_encode([
+            'status' => false,
+            'message' => 'Method not allowed. Use POST.'
+        ]);
+
+        exit;
     }
 
-    if (!isset($data['userId']) || empty(trim($data['userId']))) {
-        throw new Exception("User ID is required.");
+    // Read JSON payload
+    $input = json_decode(file_get_contents('php://input'), true);
+
+    // Support both JSON and x-www-form-urlencoded
+    if (!is_array($input)) {
+        $input = $_POST;
     }
 
-    $userId = trim($data['userId']);
+    // User ID
+    $userId = isset($input['userId'])
+        ? trim($input['userId'])
+        : '';
+
+    // Selected year
+    $currentYear = (int)date('Y');
+
+    $selectedYear = isset($input['selectedYear'])
+        ? (int)$input['selectedYear']
+        : $currentYear;
+
+    // Validate User ID
+    if ($userId === '') {
+
+        http_response_code(400);
+
+        echo json_encode([
+            'status' => false,
+            'message' => 'User ID is required.'
+        ]);
+
+        exit;
+    }
+
+    // Validate Year
+    if ($selectedYear < 2000 || $selectedYear > 2100) {
+
+        http_response_code(400);
+
+        echo json_encode([
+            'status' => false,
+            'message' => 'Invalid selected year.'
+        ]);
+
+        exit;
+    }
+
 
     /*
     |--------------------------------------------------------------------------
-    | Current & Previous Month
+    | 4. YEAR DATE RANGES
     |--------------------------------------------------------------------------
     */
 
-    $currentMonth = date('m');
-    $currentYear  = date('Y');
+    $previousYear = $selectedYear - 1;
 
-    $previousMonth = date('m', strtotime('-1 month'));
-    $previousYear  = date('Y', strtotime('-1 month'));
+    $currentStart = $selectedYear . '-01-01 00:00:00';
+    $currentEnd   = ($selectedYear + 1) . '-01-01 00:00:00';
+
+    $previousStart = $previousYear . '-01-01 00:00:00';
+    $previousEnd   = $selectedYear . '-01-01 00:00:00';
+
 
     /*
     |--------------------------------------------------------------------------
-    | Current Month Earnings
+    | 5. FETCH YEARLY COMMISSION
     |--------------------------------------------------------------------------
     */
 
-    $sql = $conn->prepare("
-        SELECT
+    $getYearCommission = function (
+        $conn,
+        $userId,
+        $startDate,
+        $endDate
+    ) {
 
-            (
-                SELECT COALESCE(SUM(commision_te),0)
-                FROM ca_cu_payout
-                WHERE techno_enterprise = :user_id
-                AND MONTH(created_date) = :current_month
-                AND YEAR(created_date) = :current_year
-            ) AS neo_select,
+        $sql = $conn->prepare("
 
-            (
-                SELECT COALESCE(SUM(te_amt),0)
-                FROM product_payout
-                WHERE te_id = :user_id
-                AND MONTH(created_date) = :current_month
-                AND YEAR(created_date) = :current_year
-            ) AS booking
-    ");
+            SELECT
 
-    $sql->execute([
-        ':user_id'       => $userId,
-        ':current_month' => $currentMonth,
-        ':current_year'  => $currentYear
-    ]);
+                /* Neo Select Commission */
 
-    $current = $sql->fetch(PDO::FETCH_ASSOC);
+                (
+                    SELECT COALESCE(SUM(commision_te), 0)
+
+                    FROM ca_cu_payout
+
+                    WHERE techno_enterprise = :neo_user_id
+
+                    AND created_date >= :neo_start
+
+                    AND created_date < :neo_end
+
+                ) AS neo_select,
+
+
+                /* Booking Commission */
+
+                (
+                    SELECT COALESCE(SUM(te_amt), 0)
+
+                    FROM product_payout
+
+                    WHERE te_id = :booking_user_id
+
+                    AND created_date >= :booking_start
+
+                    AND created_date < :booking_end
+
+                ) AS booking
+
+        ");
+
+        $sql->execute([
+
+            ':neo_user_id' => $userId,
+            ':neo_start' => $startDate,
+            ':neo_end' => $endDate,
+
+            ':booking_user_id' => $userId,
+            ':booking_start' => $startDate,
+            ':booking_end' => $endDate
+
+        ]);
+
+        return $sql->fetch(PDO::FETCH_ASSOC);
+
+    };
+
 
     /*
     |--------------------------------------------------------------------------
-    | Previous Month Earnings
+    | 6. CURRENT YEAR COMMISSION
     |--------------------------------------------------------------------------
     */
 
-    $sqlPrev = $conn->prepare("
-        SELECT
+    $current = $getYearCommission(
+        $conn,
+        $userId,
+        $currentStart,
+        $currentEnd
+    );
 
-            (
-                SELECT COALESCE(SUM(commision_te),0)
-                FROM ca_cu_payout
-                WHERE techno_enterprise = :user_id
-                AND MONTH(created_date) = :prev_month
-                AND YEAR(created_date) = :prev_year
-            ) AS neo_select,
-
-            (
-                SELECT COALESCE(SUM(te_amt),0)
-                FROM product_payout
-                WHERE te_id = :user_id
-                AND MONTH(created_date) = :prev_month
-                AND YEAR(created_date) = :prev_year
-            ) AS booking
-    ");
-
-    $sqlPrev->execute([
-        ':user_id'    => $userId,
-        ':prev_month' => $previousMonth,
-        ':prev_year'  => $previousYear
-    ]);
-
-    $previous = $sqlPrev->fetch(PDO::FETCH_ASSOC);
 
     /*
     |--------------------------------------------------------------------------
-    | Totals
+    | 7. PREVIOUS YEAR COMMISSION
     |--------------------------------------------------------------------------
     */
 
-    $neoCurrent     = (float)$current['neo_select'];
+    $previous = $getYearCommission(
+        $conn,
+        $userId,
+        $previousStart,
+        $previousEnd
+    );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | 8. CALCULATE TOTALS
+    |--------------------------------------------------------------------------
+    */
+
+    $neoCurrent = (float)$current['neo_select'];
+
     $bookingCurrent = (float)$current['booking'];
 
-    $neoPrev        = (float)$previous['neo_select'];
-    $bookingPrev    = (float)$previous['booking'];
+    $neoPrev = (float)$previous['neo_select'];
 
-    $currentTotal =
-        $neoCurrent +
-        $bookingCurrent;
+    $bookingPrev = (float)$previous['booking'];
 
-    $previousTotal =
-        $neoPrev +
-        $bookingPrev;
+
+    $currentTotal = $neoCurrent + $bookingCurrent;
+
+    $previousTotal = $neoPrev + $bookingPrev;
+
 
     /*
     |--------------------------------------------------------------------------
-    | Donut Chart Percentages
+    | 9. DONUT CHART PERCENTAGES
     |--------------------------------------------------------------------------
     */
 
@@ -141,9 +215,10 @@ try {
         ? round(($bookingCurrent / $currentTotal) * 100, 1)
         : 0;
 
+
     /*
     |--------------------------------------------------------------------------
-    | Month-over-Month Growth
+    | 10. YEAR OVER YEAR GROWTH
     |--------------------------------------------------------------------------
     */
 
@@ -159,38 +234,88 @@ try {
     } elseif ($currentTotal > 0) {
 
         $growth = 100;
+
     }
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | 11. SUCCESS RESPONSE
+    |--------------------------------------------------------------------------
+    */
+
     echo json_encode([
-        "status" => true,
-        "message" => "Commission data fetched successfully.",
-        "data" => [
 
-            "neo_select" => [
-                "amount" => $neoCurrent,
-                "percentage" => $neoPercent
+        'status' => true,
+
+        'message' => 'Commission data fetched successfully',
+
+        'data' => [
+
+            'user_id' => $userId,
+
+            'neo_select' => [
+
+                'amount' => $neoCurrent,
+
+                'percentage' => $neoPercent
+
             ],
 
-            "booking" => [
-                "amount" => $bookingCurrent,
-                "percentage" => $bookingPercent
+            'booking' => [
+
+                'amount' => $bookingCurrent,
+
+                'percentage' => $bookingPercent
+
             ],
 
-            "total_earnings" => $currentTotal,
+            'total_earnings' => $currentTotal,
 
-            "month_comparison" => [
-                "current_month" => $currentTotal,
-                "previous_month" => $previousTotal,
-                "growth_percentage" => $growth
+            'month_comparison' => [
+
+                'current_month' => $currentTotal,
+
+                'previous_month' => $previousTotal,
+
+                'growth_percentage' => $growth,
+
+                'current_year' => $selectedYear,
+
+                'previous_year' => $previousYear
+
             ]
+
         ]
+
+    ]);
+
+} catch (PDOException $e) {
+
+    http_response_code(500);
+
+    echo json_encode([
+
+        'status' => false,
+
+        'message' => 'Database error occurred.',
+
+        'error' => $e->getMessage()
+
     ]);
 
 } catch (Exception $e) {
 
+    http_response_code(500);
+
     echo json_encode([
-        "status" => false,
-        "message" => $e->getMessage(),
-        "data" => []
+
+        'status' => false,
+
+        'message' => $e->getMessage()
+
     ]);
+
 }
+
+?>
