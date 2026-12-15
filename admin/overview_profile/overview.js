@@ -989,6 +989,7 @@ $('#generate_coupons').on('click', function () {
 
 
 // Save Terms And Conditions
+
 $('#terms_condition_submit').on('click', function (e) {
 
     e.preventDefault();
@@ -1006,56 +1007,190 @@ $('#terms_condition_submit').on('click', function (e) {
         return;
     }
 
-    var btn = $(this);
-    btn.prop('disabled', true);
+    Swal.fire({
+        title: 'Update Terms & Conditions',
+        text: 'Please explain why you are updating the Terms & Conditions.',
+        input: 'textarea',
+        inputPlaceholder: 'Enter reason for updating...',
+        inputAttributes: {
+            'maxlength': 200,
+            'aria-label': 'Reason for updating Terms and Conditions',
+            'rows': 4
+        },
+        showCancelButton: true,
+        confirmButtonText: 'Submit Update',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#0d6efd',
 
-    $.ajax({
-        url: 'forms/upload_terms_condition.php',
-        type: 'POST',
-        dataType: 'json',
+        didOpen: function () {
 
-        data: {
-            cust_id: cust_id,
-            termsAndConditionImg: termsAndConditionImg,
-            file_type: fileType
+            var textarea = Swal.getInput();
+
+            var counter = document.createElement('div');
+            counter.id = 'reasonCounter';
+            counter.style.textAlign = 'right';
+            counter.style.fontSize = '12px';
+            counter.style.marginTop = '5px';
+            counter.style.marginRight = '10px';
+            counter.textContent = '0 / 200 characters';
+
+            textarea.parentNode.appendChild(counter);
+
+            textarea.addEventListener('input', function () {
+                counter.textContent = this.value.length + ' / 200 characters';
+            });
         },
 
-        success: function (response) {
+        inputValidator: function (value) {
 
-            if (response.status === true) {
+            if (!value || !value.trim()) {
+                return 'Please provide a reason for updating Terms & Conditions.';
+            }
 
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Terms And Conditions saved successfully.',
-                    icon: 'success',
-                    confirmButtonText: 'OK'
-                }).then(function () {
-                    location.reload();
-                });
+            if (value.trim().length > 200) {
+                return 'Reason cannot exceed 200 characters.';
+            }
+        }
 
-            } else {
+    }).then(function (result) {
+
+        if (!result.isConfirmed) {
+            return;
+        }
+
+        var updateReason = result.value.trim();
+
+        var btn = $('#terms_condition_submit');
+        btn.prop('disabled', true);
+
+        $.ajax({
+            url: 'forms/upload_terms_condition.php',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                cust_id: cust_id,
+                termsAndConditionImg: termsAndConditionImg,
+                file_type: fileType,
+                update_reason: updateReason
+            },
+
+            success: function (response) {
+
+                if (response.status === true) {
+
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'Terms & Conditions updated successfully.',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(function () {
+                        location.reload();
+                    });
+
+                } else {
+
+                    btn.prop('disabled', false);
+
+                    Swal.fire(
+                        'Failed',
+                        response.message || 'Unable to update Terms & Conditions.',
+                        'error'
+                    );
+                }
+            },
+
+            error: function (xhr) {
 
                 btn.prop('disabled', false);
 
+                console.log(xhr.responseText);
+
                 Swal.fire(
-                    'Failed',
-                    response.message || 'Unable to save Terms And Conditions.',
+                    'Error',
+                    'Something went wrong while updating the record.',
                     'error'
                 );
             }
-        },
+        });
 
-        error: function (xhr) {
-
-            btn.prop('disabled', false);
-
-            console.log(xhr.responseText);
-
-            Swal.fire(
-                'Error',
-                'Something went wrong while saving the record.',
-                'error'
-            );
-        }
     });
+
+});
+
+$(document).on('click', '.openTermsDocument', function (e) {
+
+    var fileUrl = $(this).data('file');
+    var fileType = $(this).data('type');
+
+    if (fileType !== 'image') {
+        // PDF opens directly in a new tab
+        return;
+    }
+
+    e.preventDefault();
+
+    var newTab = window.open('', '_blank');
+
+    if (!newTab) {
+        Swal.fire('Popup Blocked', 'Please allow popups to open the image.', 'warning');
+        return;
+    }
+
+    var doc = newTab.document;
+
+    doc.open();
+    doc.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Terms And Conditions</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+                body {
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    background: #f5f5f5;
+                }
+                .toolbar {
+                    padding: 12px 20px;
+                    background: #fff;
+                    border-bottom: 1px solid #ddd;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                .download-btn {
+                    background: #0d6efd;
+                    color: white;
+                    padding: 9px 16px;
+                    border-radius: 5px;
+                    text-decoration: none;
+                }
+                .image-container {
+                    padding: 20px;
+                    text-align: center;
+                }
+                img {
+                    max-width: 100%;
+                    max-height: calc(100vh - 100px);
+                    object-fit: contain;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="toolbar">
+                <strong>Terms And Conditions</strong>
+                <a href="${fileUrl}" download class="download-btn">
+                    Download Image
+                </a>
+            </div>
+
+            <div class="image-container">
+                <img src="${fileUrl}" alt="Terms And Conditions">
+            </div>
+        </body>
+        </html>
+    `);
+    doc.close();
 });

@@ -1022,19 +1022,21 @@ include 'config/overview.php';
                                         <div class="card-body">
 
                                             <?php
-                                            $stmt = $conn->prepare("
-                                                SELECT id, name, file_type, created_date,status
-                                                FROM user_terms_condition
-                                                WHERE user_id = :user_id
-                                                ORDER BY id DESC
-                                            ");
+                                                $stmt = $conn->prepare("
+                                                    SELECT id, name, file_type, created_date, status,title
+                                                    FROM user_terms_condition
+                                                    WHERE user_id = :user_id
+                                                    ORDER BY created_date DESC, id DESC
+                                                ");
 
-                                            $stmt->execute([
-                                                ':user_id' => $id
-                                            ]);
+                                                $stmt->execute([
+                                                    ':user_id' => $id
+                                                ]);
 
-                                            $termsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                            $hasTerms = !empty($termsData);
+                                                $termsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                                $hasTerms = !empty($termsData);
+
+                                                $totalTerms = count($termsData);
                                             ?>
 
                                             <div class="row">
@@ -1085,86 +1087,98 @@ include 'config/overview.php';
 
                                                     <?php if ($hasTerms) { ?>
 
-                                                        <?php foreach ($termsData as $index => $terms) {
+                                                        <div class="mt-4">
 
-                                                            $termsPath = '../../uploading/' . $terms['name'];
-                                                            $fileType = strtolower(trim($terms['file_type'] ?? ''));
-                                                            $isActive = ((int)$terms['status'] === 1);
+                                                            <h5 class="mb-4 fw-bold">Terms And Condition</h5>
 
-                                                            $fileUrl = htmlspecialchars($termsPath, ENT_QUOTES, 'UTF-8');
-                                                            $fileName = htmlspecialchars(basename($terms['name']), ENT_QUOTES, 'UTF-8');
-                                                        ?>
+                                                            <?php foreach ($termsData as $index => $terms) {
 
-                                                            <div class="card border mb-3">
-                                                                <div class="card-body">
+                                                                // Reverse numbering: 05, 04, 03, 02, 01
+                                                                $revisionNumber = str_pad(
+                                                                    $totalTerms - $index,
+                                                                    2,
+                                                                    '0',
+                                                                    STR_PAD_LEFT
+                                                                );
 
-                                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                                $termsPath = '../../uploading/' . $terms['name'];
 
-                                                                        <div>
-                                                                            <strong>
-                                                                                Terms And Conditions #<?= $index + 1 ?>
+                                                                $fileUrl = htmlspecialchars(
+                                                                    $termsPath,
+                                                                    ENT_QUOTES,
+                                                                    'UTF-8'
+                                                                );
 
-                                                                                <?php if ($isActive) { ?>
-                                                                                    <span class="badge bg-success">Current</span>
-                                                                                <?php } else { ?>
-                                                                                    <span class="badge bg-danger">Previous</span>
-                                                                                <?php } ?>
-                                                                            </strong>
+                                                                $isActive = ((int)$terms['status'] === 1);
 
-                                                                            <div class="text-muted small">
-                                                                                <?= htmlspecialchars($terms['created_date'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                                                $createdDate = !empty($terms['created_date'])
+                                                                    ? date('M d, Y · H:i:s', strtotime($terms['created_date']))
+                                                                    : '';
+                                                            ?>
+
+                                                                <div class="d-flex align-items-center mb-4">
+
+                                                                    <!-- Revision Number -->
+                                                                    <div class="d-flex align-items-center justify-content-center rounded-4 me-3"
+                                                                        style="
+                                                                            min-width: 80px;
+                                                                            width: 80px;
+                                                                            height: 35px;
+                                                                            background: #34465f;
+                                                                            color: #fff;
+                                                                            font-size: 22px;
+                                                                            font-weight: 700;
+                                                                        ">
+                                                                        <?= $revisionNumber ?>
+                                                                    </div>
+
+                                                                    <!-- Revision Details -->
+                                                                    <div class="flex-grow-1">
+
+                                                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                                                                            <div>
+                                                                                <h5 class="mb-1 fw-bold">
+                                                                                    <?= $terms['title'] ?>
+                                                                                </h5>
+
+                                                                                <div class="text-muted">
+                                                                                    <?= htmlspecialchars($createdDate, ENT_QUOTES, 'UTF-8') ?>
+                                                                                </div>
                                                                             </div>
+
+                                                                            <div class="d-flex align-items-center gap-2">
+
+                                                                                <?php
+                                                                                $fileUrl = '../../uploading/' . $terms['name'];
+                                                                                $fileType = strtolower($terms['file_type']);
+                                                                                ?>
+
+                                                                                <a href="<?= htmlspecialchars($fileUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                                                                target="_blank"
+                                                                                rel="noopener noreferrer"
+                                                                                class="btn btn-sm btn-outline-primary openTermsDocument"
+                                                                                data-file="<?= htmlspecialchars($fileUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                                                                data-type="<?= htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8') ?>">
+                                                                                    <i class="ri-external-link-line"></i>
+                                                                                    Open / Download
+                                                                                </a>
+
+                                                                            </div>
+
                                                                         </div>
-
-                                                                        <?php if (!$isActive) { ?>
-
-                                                                            <a href="<?= $fileUrl ?>"
-                                                                            target="_blank"
-                                                                            class="btn btn-sm btn-outline-primary">
-                                                                                <i class="ri-external-link-line"></i> Open / Download
-                                                                            </a>
-
-                                                                        <?php } ?>
 
                                                                     </div>
 
-                                                                    <?php if ($isActive) { ?>
-
-                                                                        <?php if ($fileType === 'pdf') { ?>
-
-                                                                            <iframe
-                                                                                src="<?= $fileUrl ?>"
-                                                                                width="100%"
-                                                                                height="450"
-                                                                                style="border:1px solid #ddd; border-radius:6px;">
-                                                                            </iframe>
-
-                                                                        <?php } elseif ($fileType === 'image') { ?>
-
-                                                                            <img
-                                                                                src="<?= $fileUrl ?>"
-                                                                                class="img-fluid"
-                                                                                style="max-width:100%; max-height:400px; object-fit:contain;"
-                                                                                alt="Terms And Conditions">
-
-                                                                        <?php } else { ?>
-
-                                                                            <p class="text-danger">
-                                                                                Unsupported file type: <?= htmlspecialchars($fileType) ?>
-                                                                            </p>
-
-                                                                        <?php } ?>
-
-                                                                    <?php } ?>
-
                                                                 </div>
-                                                            </div>
 
-                                                        <?php } ?>
+                                                            <?php } ?>
+
+                                                        </div>
 
                                                     <?php } else { ?>
 
-                                                        <div class="alert alert-info">
+                                                        <div class="alert alert-info mt-3">
                                                             No Terms And Conditions uploaded yet.
                                                         </div>
 
