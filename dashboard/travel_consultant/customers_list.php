@@ -790,7 +790,7 @@
             });
             $('#exportcu').on('click', function(){
                 window.location.href =
-                'models/common/download_registered_list.php?' +
+                'ajax/common/download_registered_list.php?' +
                 'type=cu' +
                 '&start_date=' + startDate +
                 '&end_date=' + endDate;
