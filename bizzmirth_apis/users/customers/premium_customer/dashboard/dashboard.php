@@ -32,7 +32,7 @@ if (empty($userId)) {
 }
 
 // customer user id is taken from the input
-$sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customertype='Premium'");
+$sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Premium'");
 $sqlCust->execute([$userId]);
 $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
 
