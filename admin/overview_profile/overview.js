@@ -990,12 +990,18 @@ $('#generate_coupons').on('click', function () {
 
 // Save Terms And Conditions
 
+// Live character counter
+$('#terms_update_reason').on('input', function () {
+    $('#reasonCounter').text(this.value.length);
+});
+
 $('#terms_condition_submit').on('click', function (e) {
 
     e.preventDefault();
 
     var termsAndConditionImg = $('#img_pathTerms').val();
     var fileType = $('#terms_file_type').val();
+    var updateReason = $('#terms_update_reason').val().trim();
 
     if (!termsAndConditionImg) {
         Swal.fire('Required', 'Please upload a PDF or image first.', 'warning');
@@ -1007,113 +1013,71 @@ $('#terms_condition_submit').on('click', function (e) {
         return;
     }
 
-    Swal.fire({
-        title: 'Update Terms & Conditions',
-        text: 'Please explain why you are updating the Terms & Conditions.',
-        input: 'textarea',
-        inputPlaceholder: 'Enter reason for updating...',
-        inputAttributes: {
-            'maxlength': 200,
-            'aria-label': 'Reason for updating Terms and Conditions',
-            'rows': 4
-        },
-        showCancelButton: true,
-        confirmButtonText: 'Submit Update',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#0d6efd',
+    if (!updateReason) {
+        Swal.fire('Required', 'Please enter the reason for updating Terms & Conditions.', 'warning');
+        $('#terms_update_reason').focus();
+        return;
+    }
 
-        didOpen: function () {
+    if (updateReason.length > 200) {
+        Swal.fire('Invalid', 'Reason cannot exceed 200 characters.', 'warning');
+        $('#terms_update_reason').focus();
+        return;
+    }
 
-            var textarea = Swal.getInput();
+    var btn = $('#terms_condition_submit');
 
-            var counter = document.createElement('div');
-            counter.id = 'reasonCounter';
-            counter.style.textAlign = 'right';
-            counter.style.fontSize = '12px';
-            counter.style.marginTop = '5px';
-            counter.style.marginRight = '10px';
-            counter.textContent = '0 / 200 characters';
+    btn.prop('disabled', true);
 
-            textarea.parentNode.appendChild(counter);
+    $.ajax({
+        url: 'forms/upload_terms_condition.php',
+        type: 'POST',
+        dataType: 'json',
 
-            textarea.addEventListener('input', function () {
-                counter.textContent = this.value.length + ' / 200 characters';
-            });
+        data: {
+            cust_id: cust_id,
+            termsAndConditionImg: termsAndConditionImg,
+            file_type: fileType,
+            update_reason: updateReason
         },
 
-        inputValidator: function (value) {
+        success: function (response) {
 
-            if (!value || !value.trim()) {
-                return 'Please provide a reason for updating Terms & Conditions.';
-            }
+            if (response.status === true) {
 
-            if (value.trim().length > 200) {
-                return 'Reason cannot exceed 200 characters.';
-            }
-        }
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Terms & Conditions updated successfully.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                }).then(function () {
+                    location.reload();
+                });
 
-    }).then(function (result) {
-
-        if (!result.isConfirmed) {
-            return;
-        }
-
-        var updateReason = result.value.trim();
-
-        var btn = $('#terms_condition_submit');
-        btn.prop('disabled', true);
-
-        $.ajax({
-            url: 'forms/upload_terms_condition.php',
-            type: 'POST',
-            dataType: 'json',
-
-            data: {
-                cust_id: cust_id,
-                termsAndConditionImg: termsAndConditionImg,
-                file_type: fileType,
-                update_reason: updateReason
-            },
-
-            success: function (response) {
-
-                if (response.status === true) {
-
-                    Swal.fire({
-                        title: 'Success!',
-                        text: 'Terms & Conditions updated successfully.',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    }).then(function () {
-                        location.reload();
-                    });
-
-                } else {
-
-                    btn.prop('disabled', false);
-
-                    Swal.fire(
-                        'Failed',
-                        response.message || 'Unable to update Terms & Conditions.',
-                        'error'
-                    );
-                }
-            },
-
-            error: function (xhr) {
+            } else {
 
                 btn.prop('disabled', false);
 
-                console.log(xhr.responseText);
-
                 Swal.fire(
-                    'Error',
-                    'Something went wrong while updating the record.',
+                    'Failed',
+                    response.message || 'Unable to update Terms & Conditions.',
                     'error'
                 );
             }
-        });
+        },
 
+        error: function (xhr) {
+
+            btn.prop('disabled', false);
+
+            console.log(xhr.responseText);
+
+            Swal.fire(
+                'Error',
+                'Something went wrong while updating the record.',
+                'error'
+            );
+        }
     });
 
 });

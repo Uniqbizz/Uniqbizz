@@ -1042,7 +1042,23 @@ include 'config/overview.php';
                                             <div class="row">
 
                                                 <div class="col-md-12">
+                                                    <!-- <div class="mb-3">
+                                                        <label for="terms_update_reason" class="form-label">
+                                                            Title
+                                                            <span class="text-danger">*</span>
+                                                        </label>
 
+                                                        <input
+                                                            type="text"
+                                                            class="form-control"
+                                                            id="terms_update_reason"
+                                                            maxlength="200"
+                                                            placeholder="Enter reason for updating Terms & Conditions...">
+
+                                                        <div class="text-end text-muted small mt-1">
+                                                            <span id="reasonCounter">0</span> / 200 characters
+                                                        </div>
+                                                    </div>
                                                     <div class="input-block mb-3">
                                                         <label class="col-form-label">Terms And Conditions</label>
 
@@ -1053,11 +1069,54 @@ include 'config/overview.php';
                                                             id="terms_condition"
                                                             accept=".pdf,.jpg,.jpeg,.png,.gif,.jfif"
                                                         >
+                                                    </div> -->
+                                                    
+                                                    <div class="row g-3 mt-2">
+
+                                                        <!-- Title First -->
+                                                        <div class="col-md-6">
+                                                            <label for="terms_update_reason" class="form-label">
+                                                                Title <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <input
+                                                                type="text"
+                                                                class="form-control"
+                                                                id="terms_update_reason"
+                                                                maxlength="200"
+                                                                placeholder="Enter Terms & Conditions title...">
+
+                                                            <div class="text-end mt-1">
+                                                                <small class="text-muted">
+                                                                    <span id="reasonCounter">0</span> / 200 characters
+                                                                </small>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- File Upload Second -->
+                                                        <div class="col-md-6">
+                                                            <label for="terms_condition" class="form-label">
+                                                                Upload Document <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <input
+                                                                class="form-control"
+                                                                type="file"
+                                                                name="fileTerms"
+                                                                id="terms_condition"
+                                                                accept=".pdf,.jpg,.jpeg,.png,.gif,.jfif">
+
+                                                            <small class="text-muted d-block mt-2">
+                                                                Supported formats: PDF, JPG, JPEG, PNG and GIF.
+                                                            </small>
+                                                        </div>
+
                                                     </div>
 
                                                     <input type="hidden" id="img_pathTerms" value="">
                                                     <input type="hidden" id="terms_file_type" value="">
-
+                                                    
+                                                    <!-- preview -->
                                                     <div id="newTermsPreview" style="display:none;" class="mb-3">
                                                         <strong>New File Preview</strong>
 
@@ -1074,6 +1133,7 @@ include 'config/overview.php';
                                                         <iframe id="pdf_preTerms" src="" width="100%" height="450"
                                                                 style="display:none; border:1px solid #ddd;"></iframe>
                                                     </div>
+                                                    
 
                                                     <div class="d-flex justify-content-center mb-4">
                                                         <button
