@@ -29,16 +29,12 @@ $identifier_id = getData("id");
  
 $validate = substr($identifier_id ,0,2);
  
-if(!$validate != "CU"){
-    echo json_encode(["status" => "error", "message" => "Invalid Customer ID Provided "]);
-    exit;
-}
  
-if ($editfor === 'pending') {
+if ($editfor === '4') {
     $identifier_name = 'id=';
     $message = "Updated Customer details from $editfor list";
     $message2 = "Updated Customer details from $editfor list";
-} elseif ($editfor === 'registered') {
+} elseif ($editfor === '1') {
     $identifier_name = 'ca_customer_id=';
     $message = "$identifier_id Details has been updated from $editfor list";
     $message2 = "$identifier_id Details has been updated from $editfor list";
