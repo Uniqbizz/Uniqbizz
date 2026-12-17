@@ -82,7 +82,7 @@ if ($userType == '32') {
     <link href="assets/css/custom.min.css" rel="stylesheet" type="text/css" />
     <!-- custom Css developer-->
     <link rel="stylesheet" href="assets/css/custom.css" />
-
+    <link rel="stylesheet" href="assets/css/insta_icon.css" />
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
@@ -792,7 +792,12 @@ if ($userType == '32') {
                                                     </span>
                                                     <div class="ms-4">
                                                         <?php
-                                                        $stmt = $conn->prepare("SELECT COUNT(cu_id) as completedTour FROM product_payout WHERE cu_id = ? AND end_date < NOW()");
+                                                        $stmt = $conn->prepare("
+                                                            SELECT COUNT(b.customer_id) AS completedTour
+                                                            FROM bookings b
+                                                            INNER JOIN package p ON p.id = b.package_id
+                                                            WHERE b.customer_id = ?
+                                                            AND DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY) < CURDATE()");
                                                         $stmt->execute([$userId]);
                                                         $stmt->setFetchMode(PDO::FETCH_ASSOC);
                                                         if ($stmt->rowCount() > 0) {
@@ -808,8 +813,21 @@ if ($userType == '32') {
                                                 <div class="d-flex justify-content-between">
                                                     <p class="text-white">This Month</p>
                                                     <?php
-                                                    $stmt = $conn->prepare("SELECT COUNT(cu_id) as completedTourThisMonth FROM product_payout WHERE cu_id = ? AND end_date < NOW() AND  YEAR(end_date) = '" . $DateYear . "' AND MONTH(end_date) = '" . $DateMonth . "'");
-                                                    $stmt->execute([$userId]);
+                                                    $stmt = $conn->prepare("
+                                                        SELECT COUNT(b.customer_id) AS completedTourThisMonth
+                                                        FROM bookings b
+                                                        INNER JOIN package p ON p.id = b.package_id
+                                                        WHERE b.customer_id = ?
+                                                        AND DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY) < CURDATE()
+                                                        AND YEAR(DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY)) = ?
+                                                        AND MONTH(DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY)) = ?
+                                                    ");
+
+                                                    $stmt->execute([
+                                                        $userId,
+                                                        $DateYear,
+                                                        $DateMonth
+                                                    ]);
                                                     $stmt->setFetchMode(PDO::FETCH_ASSOC);
                                                     if ($stmt->rowCount() > 0) {
                                                         foreach (($stmt->fetchAll()) as $key => $row) {
@@ -833,7 +851,15 @@ if ($userType == '32') {
                                                     </span>
                                                     <div class="ms-4">
                                                         <?php
-                                                        $stmt = $conn->prepare("SELECT COUNT(cu_id) as upcomingTour FROM product_payout WHERE cu_id = ? AND start_date > NOW()");
+                                                        $stmt = $conn->prepare("
+                                                            SELECT COUNT(b.customer_id) AS upcomingTour
+                                                            FROM bookings b
+                                                            INNER JOIN package p ON p.id = b.package_id
+                                                            WHERE b.customer_id = ?
+                                                            AND DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY) >= CURDATE()
+                                                        ");
+
+                                                    $stmt->execute([$userId]);
                                                         $stmt->execute([$userId]);
                                                         $stmt->setFetchMode(PDO::FETCH_ASSOC);
                                                         if ($stmt->rowCount() > 0) {
@@ -848,8 +874,16 @@ if ($userType == '32') {
                                                 <div class="d-flex justify-content-between">
                                                     <p class="text-white">This Month</p>
                                                     <?php
-                                                    $stmt = $conn->prepare("SELECT COUNT(cu_id) as upcomingTourThisMonth FROM product_payout WHERE cu_id = ? AND start_date > NOW() AND  YEAR(start_date) = '" . $DateYear . "' AND MONTH(start_date) = '" . $DateMonth . "'");
-                                                    $stmt->execute([$userId]);
+                                                    $stmt = $conn->prepare("
+                                                        SELECT COUNT(b.customer_id) AS upcomingTourThisMonth
+                                                        FROM bookings b
+                                                        INNER JOIN package p ON p.id = b.package_id
+                                                        WHERE b.customer_id = ?
+                                                        AND DATE_ADD(b.date, INTERVAL (p.tour_days - 1) DAY) >= CURDATE()
+                                                        AND YEAR(b.date) = ?
+                                                        AND MONTH(b.date) = ?
+                                                    ");
+                                                    $stmt->execute([$userId, $DateYear, $DateMonth]);
                                                     $stmt->setFetchMode(PDO::FETCH_ASSOC);
                                                     if ($stmt->rowCount() > 0) {
                                                         foreach (($stmt->fetchAll()) as $key => $row) {

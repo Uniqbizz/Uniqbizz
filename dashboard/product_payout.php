@@ -55,7 +55,7 @@
         <link rel="stylesheet" href="assets/css/custom.css" />
 
         <link href="payout/payout.css" rel="stylesheet" type="text/css" /> 
-
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <!-- DataTables -->
         <link href="assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
         <!-- Responsive datatable examples -->

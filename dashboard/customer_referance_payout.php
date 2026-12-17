@@ -924,6 +924,7 @@
         <!-- Responsive examples -->
         <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
         <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <script>
             $(document).ready(function(){
                 $("#payoutDetailsTable").DataTable();

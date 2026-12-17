@@ -103,7 +103,7 @@ include_once 'dashboard_user_details.php';
 
 
                 </div>
-                <?php if ($userType == '10'){?>
+                <?php if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])){?>
                 <button type="button" class="btn shadow-none">
                     <a class="dropdown-item" href="view_cu_wallet.php">
                         <i class="bx bx-wallet font-size-16 align-middle me-1 shadow-none"></i> 

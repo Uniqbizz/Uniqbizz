@@ -45,8 +45,9 @@
         <link rel="stylesheet" href="assets/css/custom.css" />
         <!-- font-awesome -->
         <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <?php 
-         if ($userType == '10') {
+         if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         ?>
         <!-- Customer Dashboard CSS -->
         <link rel="stylesheet" href="assets/css/customer_dashboard.css" />

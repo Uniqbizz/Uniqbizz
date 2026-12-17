@@ -76,6 +76,7 @@ if ($stmt->rowCount() > 0) {
     <!-- custom Css developer-->
     <link rel="stylesheet" href="assets/css/custom.css" />
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/insta_icon.css" />
     <style>
         .upload-documents {
             display: flex !important;
