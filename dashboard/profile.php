@@ -765,7 +765,7 @@
         }
     ?>                                                                        
     <!-- App js -->
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/app1.js"></script>
     <!-- file upload code js file -->
     <script src="../uploading/upload.js"></script>
 

@@ -20,7 +20,7 @@
                 <li class="menu-title"><span data-key="t-menu">Menu</span></li>
                 <li class="nav-item <?php echo ($current_page == 'travel_consultant_dashboard.php') ? 'active' : ''; ?>">
                     <a class="nav-link menu-link" href="travel_consultant_dashboard.php">
-                        <i class="fa-regular fa-house d-flex"></i><span>Dashboards</span>
+                        <i class="fa-regular fa-house d-flex"></i><span>Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item <?php echo ($current_page == '../../tour-list.php') ? 'active' : ''; ?>">

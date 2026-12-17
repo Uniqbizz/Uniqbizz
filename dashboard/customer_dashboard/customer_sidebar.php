@@ -25,7 +25,7 @@
                 <li class="menu-title"><span data-key="t-menu">Menu</span></li>
                 <li class="nav-item <?= ($current_page == 'customer_dashboard.php') ? 'active' : ''; ?>">
                     <a class="nav-link menu-link" href="<?= $base_url_cust?>customer_dashboard.php" role="button" aria-expanded="false" aria-controls="sidebarDashboards">
-                        <i class="fa-regular fa-house d-flex"></i> <span data-key="t-dashboards">Dashboards</span>
+                        <i class="fa-regular fa-house d-flex"></i> <span data-key="t-dashboards">Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item <?= ($current_page == 'tour-list.php') ? 'active' : ''; ?>">

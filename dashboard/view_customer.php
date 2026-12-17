@@ -1,6 +1,6 @@
 <?php
     include_once 'dashboard_user_details.php';
-    if ($userType == '10') {
+    if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         $base_url_sidebar = "/ca.uniqbizz.com/dashboard/customer_dashboard/";
         $base_url_asset = "/ca.uniqbizz.com/dashboard/";
         $home_url = "/ca.uniqbizz.com/";
@@ -45,8 +45,9 @@
         <link rel="stylesheet" href="assets/css/custom.css" />
         <!-- font-awesome -->
         <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <?php 
-         if ($userType == '10') {
+         if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         ?>
         <!-- Customer Dashboard CSS -->
         <link rel="stylesheet" href="assets/css/customer_dashboard.css" />
@@ -64,7 +65,7 @@
         <div id="layout-wrapper">
 
             <?php 
-                if ($userType == 10) {
+                if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                     include_once(__DIR__ . '/customer_dashboard/customer_header.php');
                 }else{
 
@@ -98,7 +99,7 @@
             </div><!-- /.modal -->
             <!-- ========== App Menu ========== -->
             <?php 
-                if ($userType == 10) {
+                if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                     include_once(__DIR__ . '/customer_dashboard/customer_sidebar.php');
                 }else{
 
@@ -2277,7 +2278,7 @@
 
                 </div><!-- End Page-content -->
                 <?php 
-                    if ($userType == 10) {
+                    if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                         include_once(__DIR__ . '/customer_dashboard/customer_footer.php');
                     }else{
 
@@ -2325,7 +2326,7 @@
         ?>
 
         <!-- App js -->
-        <script src="assets/js/app.js"></script>
+        <script src="assets/js/app1.js"></script>
 
         <script>
             $(document).ready(function(){

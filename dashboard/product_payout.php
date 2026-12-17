@@ -55,7 +55,7 @@
         <link rel="stylesheet" href="assets/css/custom.css" />
 
         <link href="payout/payout.css" rel="stylesheet" type="text/css" /> 
-
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <!-- DataTables -->
         <link href="assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
         <!-- Responsive datatable examples -->
@@ -1278,7 +1278,7 @@
         <!-- <script src="assets/js/pages/dashboard-ecommerce.init.js"></script> -->
 
         <!-- App js -->
-        <script src="assets/js/app.js"></script>
+        <script src="assets/js/app1.js"></script>
 
         <!-- custom js  -->
         <script src="payout/payout_product.js"></script>

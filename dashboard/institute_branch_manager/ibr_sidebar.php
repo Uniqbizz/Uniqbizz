@@ -21,7 +21,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <li class="nav-item <?= ($currentPage === 'index.php') ? 'active' : '' ?>">
                     <a class="nav-link menu-link" href="index.php">
                         <i class="fa-regular fa-house d-flex"></i>
-                        <span>Dashboards</span>
+                        <span>Dashboard</span>
                     </a>
                 </li>
 
