@@ -24,6 +24,18 @@ function getData($key, $default = null)
 }
  
 $fid = getData("ref_id");
+// customer user id is taken from the input
+$sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+$sqlCust->execute([$fid]);
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Neo Select Customer not found"
+    ]);
+    exit;
+}
 $editfor = getData("editfor");
 $identifier_id = getData("id");
  
@@ -59,11 +71,11 @@ $aadhar_card = getData('aadhar_card');
 $voting_card = getData('voting_card');
 $bank_passbook = getData('passbook');
 $payment_proof = getData('payment_proof');
-$payment_mode = getData('paymentMode');
-$cheque_no = getData('chequeNo');
-$cheque_date = getData('chequeDate');
-$bank_name = getData('bankName');
-$transaction_no = getData('transactionNo');
+$payment_mode = getData('payment_mode');
+$cheque_no = getData('cheque_no');
+$cheque_date = getData('cheque_date');
+$bank_name = getData('bank_name');
+$transaction_no = getData('transaction_no');
 $address = getData('address');
 $pincode = getData('pincode');
 $country = getData('country');
@@ -80,7 +92,18 @@ $title = "Customer";
 $fromWhom = "10";
 $register_by = "10";
 $operation = "Edit";
- 
+// customer user id is taken from the input
+$sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+$sqlCust->execute([$userId]);
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Neo Select Customer not found"
+    ]);
+    exit;
+} 
 try {
     $sql1 = "UPDATE ca_customer
     SET firstname=:firstname, lastname=:lastname, nominee_name=:nominee_name,

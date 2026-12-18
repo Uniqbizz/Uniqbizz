@@ -121,14 +121,14 @@ try {
     $payment_label = getData('payment_label');
     $customer_type = getData('customer_type', $payment_label);
 
-    $paymentMode = getData('paymentMode');
-    $chequeNo = getData('chequeNo');
-    $chequeDate = getData('chequeDate');
-    $bankName = getData('bankName');
-    $transactionNo = getData('transactionNo');
+    $paymentMode = getData('payment_mode');
+    $chequeNo = getData('cheque_no');
+    $chequeDate = getData('cheque_date');
+    $bankName = getData('bank_name');
+    $transactionNo = getData('transaction_no');
 
     // Complementary
-    $comp_chek = getData('isComplementary', 0);
+    $comp_chek = getData('is_complementary', 0);
 
     // Address
     $country = getData('country');
@@ -148,7 +148,7 @@ try {
 
     // Registration
     $register_by = getData('register_by');
-    $user_type = getData('userType', '10');
+    $user_type = getData('user_type', '10');
     $registrant_id = getData('registrant_id');
 
     // ==========================================
@@ -201,7 +201,18 @@ try {
 
     // Empty cheque date should be stored as NULL
     $chequeDate = !empty($chequeDate) ? $chequeDate : null;
+    // customer user id is taken from the input
+    $sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+    $sqlCust->execute([$cu_user_id_name]);
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
 
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Neo Select Customer not found"
+        ]);
+        exit;
+    }
     // ==========================================
     // 6. START TRANSACTION
     // ==========================================

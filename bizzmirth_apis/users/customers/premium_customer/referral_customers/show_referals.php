@@ -29,6 +29,29 @@ if (!isset($data['customer_id']) || empty($data['customer_id'])) {
 }
 
 $customer_id = $data['customer_id'];
+// ==========================================
+// 2. CUSTOMER VALIDATION
+// Premium only
+// ==========================================
+
+$sqlCust = $conn->prepare("
+    SELECT *
+    FROM ca_customer
+    WHERE ca_customer_id = ?
+    AND customer_type IN ('Premium')
+");
+
+$sqlCust->execute([$customer_id]);
+
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Premium Customer not found"
+    ]);
+    exit;
+}
 
 $query = "
     SELECT 

@@ -8,8 +8,38 @@ try {
         ? json_decode(file_get_contents('php://input'), true)
         : $_GET;
 
-    $userId = $request['userId'] ?? null;
+    $userId = $request['user_id'] ?? null;
+    if (empty($userId)) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "User ID is required"
+        ]);
+        exit;
+    }
 
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Exclude Neo Select and Premium
+    // ==========================================
+
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type NOT IN ('Neo Select', 'Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Customer not found or customer type is Neo Select / Premium"
+        ]);
+        exit;
+    }
     // Prepare SQL query
     $sql = "SELECT * FROM cu_coupons WHERE user_id = :fid";
     $stmt = $conn->prepare($sql);

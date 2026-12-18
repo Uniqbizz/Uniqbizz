@@ -15,20 +15,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         if (
-            !isset($data['userId']) ||
-            !isset($data['userType']) ||
-            !isset($data['currentPassword']) ||
-            !isset($data['newPassword']) ||
-            !isset($data['confirmPassword'])
+            !isset($data['user_id']) ||
+            !isset($data['user_type']) ||
+            !isset($data['current_password']) ||
+            !isset($data['new_password']) ||
+            !isset($data['confirm_password'])
         ) {
             throw new Exception("Missing required parameters.");
         }
 
-        $userId = trim($data['userId']);
-        $userType = trim($data['userType']);
-        $currentPassword = trim($data['currentPassword']);
-        $newPassword = trim($data['newPassword']);
-        $confirmPassword = trim($data['confirmPassword']);
+        $userId = trim($data['user_id']);
+        // ==========================================
+        // 2. CUSTOMER VALIDATION
+        // Premium only
+        // ==========================================
+
+        $sqlCust = $conn->prepare("
+            SELECT *
+            FROM ca_customer
+            WHERE ca_customer_id = ?
+            AND customer_type IN ('Premium')
+        ");
+
+        $sqlCust->execute([$userId]);
+
+        $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+        if (!$customer) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "Premium Customer not found"
+            ]);
+            exit;
+        }
+        $userType = trim($data['user_type']);
+        $currentPassword = trim($data['current_password']);
+        $newPassword = trim($data['new_password']);
+        $confirmPassword = trim($data['confirm_password']);
 
         // Check confirm password
         if ($newPassword !== $confirmPassword) {

@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
-$userType = $input['userType'] ?? null;
-$userId = $input['userId'] ?? null;
+$userType = $input['user_type'] ?? null;
+$userId = $input['user_id'] ?? null;
 
 if (!$userType || !$userId) {
     echo json_encode([
@@ -21,7 +21,18 @@ if (!$userType || !$userId) {
     ]);
     exit;
 }
+// customer user id is taken from the input
+$sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+$sqlCust->execute([$userId]);
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
 
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Neo Select Customer not found"
+    ]);
+    exit;
+}
 if ($userType == "10") {
     $sql = "SELECT * FROM `ca_customer` WHERE reference_no = :userId AND (status = '1' OR status = '3')";
     $stmt = $conn->prepare($sql);

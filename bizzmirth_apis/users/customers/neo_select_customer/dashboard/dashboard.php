@@ -21,7 +21,7 @@ if (!$data) {
 }
 
 // Get user_id from input data
-$userId = isset($data['userId']) ? $data['userId'] : '';
+$userId = isset($data['user_id']) ? $data['user_id'] : '';
 
 if (empty($userId)) {
     echo json_encode([
@@ -39,7 +39,7 @@ $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
 if (!$customer) {
     echo json_encode([
         "status" => "error",
-        "message" => "Customer not found"
+        "message" => "Neo Select Customer not found"
     ]);
     exit;
 }

@@ -24,6 +24,29 @@ function getData($key, $default = null)
 }
  
 $fid = getData("ref_id");
+// ==========================================
+// 2. CUSTOMER VALIDATION
+// Exclude Neo Select and Premium
+// ==========================================
+
+$sqlCust = $conn->prepare("
+    SELECT *
+    FROM ca_customer
+    WHERE ca_customer_id = ?
+    AND customer_type NOT IN ('Neo Select', 'Premium')
+");
+
+$sqlCust->execute([$fid]);
+
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Customer not found or customer type is Neo Select / Premium"
+    ]);
+    exit;
+}
 $editfor = getData("editfor");
 $identifier_id = getData("id");
  

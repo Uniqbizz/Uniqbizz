@@ -13,18 +13,41 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
 
 // Get inputs
-$userType = $input['userType'] ?? null;
-$userId = $input['userId'] ?? null;
+$userType = $input['user_type'] ?? null;
+$userId = $input['user_id'] ?? null;
 
 // Check required inputs
 if (!$userType || !$userId) {
     echo json_encode(['error' => 'Both userType and userId are required']);
     exit;
 }
+// ==========================================
+// 2. CUSTOMER VALIDATION
+// Exclude Neo Select and Premium
+// ==========================================
+
+$sqlCust = $conn->prepare("
+    SELECT *
+    FROM ca_customer
+    WHERE ca_customer_id = ?
+    AND customer_type NOT IN ('Neo Select', 'Premium')
+");
+
+$sqlCust->execute([$userId]);
+
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Customer not found or customer type is Neo Select / Premium"
+    ]);
+    exit;
+}
 
 // Main logic - only for userType "10"
 if ($userType == "10") {
-    $sql = "SELECT * FROM `ca_customer` WHERE reference_no = :userId AND (status = '2' OR status = '0')";
+    $sql = "SELECT * FROM `ca_customer` WHERE reference_no = :userId AND status IN('2','0','4')";
     $stmt = $conn->prepare($sql);
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
     $stmt->execute();
@@ -50,6 +73,8 @@ if ($userType == "10") {
             $statusText = '';
             if ($row['status'] == '2') {
                 $statusText = 'Pending';
+            }else if ($row['status'] == '4') {
+                $statusText = 'Draft';
             } else {
                 $statusText = 'Deleted';
             }

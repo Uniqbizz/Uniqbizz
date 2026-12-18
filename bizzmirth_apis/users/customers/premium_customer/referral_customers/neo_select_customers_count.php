@@ -10,13 +10,36 @@ try {
     $input = json_decode(file_get_contents("php://input"), true);
 
     // Get userId from request
-    $userId = $input['userId'] ?? null;
+    $userId = $input['user_id'] ?? null;
 
     // Validate userId
     if (empty($userId)) {
         echo json_encode([
             "status" => false,
             "message" => "userId is required"
+        ]);
+        exit;
+    }
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Premium only
+    // ==========================================
+
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type IN ('Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Premium Customer not found"
         ]);
         exit;
     }

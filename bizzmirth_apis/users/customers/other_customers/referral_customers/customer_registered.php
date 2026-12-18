@@ -21,7 +21,29 @@ if (!$userType || !$userId) {
     ]);
     exit;
 }
+// ==========================================
+// 2. CUSTOMER VALIDATION
+// Exclude Neo Select and Premium
+// ==========================================
 
+$sqlCust = $conn->prepare("
+    SELECT *
+    FROM ca_customer
+    WHERE ca_customer_id = ?
+    AND customer_type NOT IN ('Neo Select', 'Premium')
+");
+
+$sqlCust->execute([$userId]);
+
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Customer not found or customer type is Neo Select / Premium"
+    ]);
+    exit;
+}
 if ($userType == "10") {
     $sql = "SELECT * FROM `ca_customer` WHERE reference_no = :userId AND (status = '1' OR status = '3')";
     $stmt = $conn->prepare($sql);

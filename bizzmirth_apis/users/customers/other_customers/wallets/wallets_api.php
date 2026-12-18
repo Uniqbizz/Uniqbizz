@@ -15,12 +15,34 @@ $response = [
 
 try {
     $data = json_decode(file_get_contents("php://input"), true);
-    $userId = isset($data['userId']) ? $data['userId'] : '';
+    $userId = isset($data['user_id']) ? $data['user_id'] : '';
 
     if (!$userId) {
         throw new Exception("Missing 'user_id' parameter.");
     }
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Exclude Neo Select and Premium
+    // ==========================================
 
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type NOT IN ('Neo Select', 'Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Customer not found or customer type is Neo Select / Premium"
+        ]);
+        exit;
+    }
     // Get current year and month
     $DateYear = date('Y');
     $DateMonth = date('m');

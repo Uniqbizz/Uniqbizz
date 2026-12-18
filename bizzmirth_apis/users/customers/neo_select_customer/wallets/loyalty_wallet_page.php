@@ -11,11 +11,23 @@ try {
 
     $data = json_decode(file_get_contents("php://input"), true);
 
-    $userId = $data['userId'] ?? '';
-
+    $userId = $data['user_id'] ?? '';
     if (empty($userId)) {
         throw new Exception("userId is required");
     }
+    // customer user id is taken from the input
+    $sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+    $sqlCust->execute([$userId]);
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Neo Select Customer not found"
+        ]);
+        exit;
+    }
+    
 
     $sqlAllCoupons = $conn->prepare("
 

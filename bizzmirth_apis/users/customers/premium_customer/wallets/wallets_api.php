@@ -15,10 +15,33 @@ $response = [
 
 try {
     $data = json_decode(file_get_contents("php://input"), true);
-    $userId = isset($data['userId']) ? $data['userId'] : '';
+    $userId = isset($data['user_id']) ? $data['user_id'] : '';
 
     if (!$userId) {
         throw new Exception("Missing 'user_id' parameter.");
+    }
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Premium only
+    // ==========================================
+
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type IN ('Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Premium Customer not found"
+        ]);
+        exit;
     }
 
     // Get current year and month

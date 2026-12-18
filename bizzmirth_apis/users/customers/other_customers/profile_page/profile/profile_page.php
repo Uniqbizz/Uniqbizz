@@ -16,11 +16,34 @@ try {
         ? json_decode(file_get_contents('php://input'), true)
         : $_GET;
 
-    $userId = $request['userId'] ?? null;
-    $userType = $request['userType'] ?? null;
+    $userId = $request['user_id'] ?? null;
+    $userType = $request['user_type'] ?? null;
 
     if (!$userId || !$userType) {
         throw new Exception("User ID and Type are required");
+    }
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Exclude Neo Select and Premium
+    // ==========================================
+
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type NOT IN ('Neo Select', 'Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Customer not found or customer type is Neo Select / Premium"
+        ]);
+        exit;
     }
 
     // Flexible name lookup function
@@ -34,8 +57,8 @@ try {
     }
 
     // Determine table based on user type
-    $table = ($userType == '25' || $userType == '24') ? 'partners' : 'ca_customer';
-    $idField = ($userType == '25' || $userType == '24') ? 'id' : 'ca_customer_id';
+    $table = 'ca_customer';
+    $idField = 'ca_customer_id';
 
     // Query for user details
     $sql = "SELECT * FROM {$table} WHERE {$idField} = :userId AND status = '1'";

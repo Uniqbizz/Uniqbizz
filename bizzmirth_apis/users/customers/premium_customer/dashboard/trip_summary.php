@@ -15,11 +15,34 @@ try {
         throw new Exception("Invalid JSON data");
     }
 
-    if (!isset($requestData['userId']) || empty(trim($requestData['userId']))) {
+    if (!isset($requestData['user_id']) || empty(trim($requestData['user_id']))) {
         throw new Exception("userId is required");
     }
 
-    $userId = trim($requestData['userId']);
+    $userId = trim($requestData['user_id']);
+    // ==========================================
+    // 2. CUSTOMER VALIDATION
+    // Premium only
+    // ==========================================
+
+    $sqlCust = $conn->prepare("
+        SELECT *
+        FROM ca_customer
+        WHERE ca_customer_id = ?
+        AND customer_type IN ('Premium')
+    ");
+
+    $sqlCust->execute([$userId]);
+
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Premium Customer not found"
+        ]);
+        exit;
+    }
 
     $sqlBooking = $conn->prepare("
         SELECT 

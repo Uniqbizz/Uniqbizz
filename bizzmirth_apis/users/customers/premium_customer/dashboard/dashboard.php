@@ -21,7 +21,30 @@ if (!$data) {
 }
 
 // Get user_id from input data
-$userId = isset($data['userId']) ? $data['userId'] : '';
+$userId = isset($data['user_id']) ? $data['user_id'] : '';
+// ==========================================
+// 2. CUSTOMER VALIDATION
+// Premium only
+// ==========================================
+
+$sqlCust = $conn->prepare("
+    SELECT *
+    FROM ca_customer
+    WHERE ca_customer_id = ?
+    AND customer_type IN ('Premium')
+");
+
+$sqlCust->execute([$userId]);
+
+$customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+if (!$customer) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Premium Customer not found"
+    ]);
+    exit;
+}
 
 if (empty($userId)) {
     echo json_encode([

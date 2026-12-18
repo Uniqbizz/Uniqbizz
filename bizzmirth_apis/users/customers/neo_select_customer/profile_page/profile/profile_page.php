@@ -16,12 +16,25 @@ try {
         ? json_decode(file_get_contents('php://input'), true)
         : $_GET;
 
-    $userId = $request['userId'] ?? null;
-    $userType = $request['userType'] ?? null;
+    $userId = $request['user_id'] ?? null;
+    $userType = $request['user_type'] ?? null;
 
     if (!$userId || !$userType) {
         throw new Exception("User ID and Type are required");
     }
+    // customer user id is taken from the input
+    $sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+    $sqlCust->execute([$userId]);
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Neo Select Customer not found"
+        ]);
+        exit;
+    }
+    
 
     // Flexible name lookup function
     function getNameById($conn, $table, $column, $id)

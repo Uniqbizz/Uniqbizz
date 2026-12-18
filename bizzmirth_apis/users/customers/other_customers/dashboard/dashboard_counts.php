@@ -11,13 +11,31 @@ $response = array("status" => false, "message" => "Something went wrong");
 
 // Get inputs
 $data = json_decode(file_get_contents("php://input"), true);
-$userId = isset($data['userId']) ? $data['userId'] : '';
+$userId = isset($data['user_id']) ? $data['user_id'] : '';
 $dateYear = date('Y');
 $dateMonth = date('m');
 $tdsPercentage = 0.02;
 
 if ($userId != '') {
     try {
+        // Customer user ID is taken from the input
+        $sqlCust = $conn->prepare("
+            SELECT *
+            FROM ca_customer
+            WHERE ca_customer_id = ?
+            AND customer_type NOT IN ('Neo Select', 'Premium')
+        ");
+
+        $sqlCust->execute([$userId]);
+        $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+        if (!$customer) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "Customer not found or customer type is Neo Select / Premium"
+            ]);
+            exit;
+        }
         // 1. Registered Customers
         $stmt = $conn->prepare("SELECT COUNT(*) AS total FROM ca_customer WHERE reference_no = ? AND status = 1");
         $stmt->execute([$userId]);

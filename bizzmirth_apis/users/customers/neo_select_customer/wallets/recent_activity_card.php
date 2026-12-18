@@ -36,7 +36,7 @@ try {
     |--------------------------------------------------------------------------
     */
 
-    if (!isset($data['userId']) || empty(trim($data['userId']))) {
+    if (!isset($data['user_id']) || empty(trim($data['user_id']))) {
 
         throw new Exception("userId is required.");
     }
@@ -47,13 +47,26 @@ try {
     |--------------------------------------------------------------------------
     */
 
-    if (!isset($data['walletType']) || empty(trim($data['walletType']))) {
+    if (!isset($data['wallet_type']) || empty(trim($data['wallet_type']))) {
 
         throw new Exception("walletType is required.");
     }
 
-    $userId = trim($data['userId']);
-    $coupon_card_type = trim($data['walletType']);
+    $userId = trim($data['user_id']);
+
+    // customer user id is taken from the input
+    $sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+    $sqlCust->execute([$userId]);
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Neo Select Customer not found"
+        ]);
+        exit;
+    }
+    $coupon_card_type = trim($data['wallet_type']);
 
 
     /*

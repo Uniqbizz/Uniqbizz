@@ -15,11 +15,24 @@ try {
         throw new Exception("Invalid JSON data");
     }
 
-    if (!isset($requestData['userId']) || empty(trim($requestData['userId']))) {
+    if (!isset($requestData['user_id']) || empty(trim($requestData['user_id']))) {
         throw new Exception("userId is required");
     }
 
-    $userId = trim($requestData['userId']);
+    $userId = trim($requestData['user_id']);
+
+    // customer user id is taken from the input
+    $sqlCust = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = ? AND customer_type='Neo Select'");
+    $sqlCust->execute([$userId]);
+    $customer = $sqlCust->fetch(PDO::FETCH_ASSOC);
+
+    if (!$customer) {
+        echo json_encode([
+            "status" => "error",
+            "message" => "Neo Select Customer not found"
+        ]);
+        exit;
+    }
 
     $sqlMemOver = $conn->prepare("
 
