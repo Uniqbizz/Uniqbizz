@@ -3,9 +3,6 @@
 ?>
 <!DOCTYPE html>
 <html lang="zxx" dir="lrt">
-
-<!-- Mirrored from Bizzmirth Holidayso.vercel.app/template/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 12 Jul 2024 06:52:28 GMT -->
-<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
     <head>
         <script>
             const setTheme = (theme) => {
@@ -21,18 +18,18 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <meta name="description" content="Bizzmirth Holidays - Multipurpose travel and tour booking.These template is suitable for  travel agency , tour, travel website , tour operator , tourism , booking  trip or adventure website. ">
+        <meta name="description" content="Bizzmirth Holidays - travel and tour booking.">
         <meta name="keywords" content="travel, trip booking,tour, hotel, tour guide, tourism, blog, flight, travel agency, tourism agency, accommodation, tour website">
         <meta name="author" content="inittheme">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta property="og:type" content="website">
-        <meta property="og:title" content="Multipurpose travel and tour booking">
+        <meta property="og:title" content="travel and tour booking">
         <meta property="og:site_name" content="Bizzmirth Holidays">
         <meta property="og:url" content="https://inittheme.com">
         <meta property="og:image" content="https://inittheme.com/images/selfie.jpg">
-        <meta property="og:description" content="Multipurpose travel and tour booking, multipurpose template">
-        <meta name="twitter:title" content="Multipurpose travel and tour booking">
-        <meta name="twitter:description" content="Multipurpose travel and tour booking, multipurpose template">
+        <meta property="og:description" content="travel and tour booking">
+        <meta name="twitter:title" content="travel and tour booking">
+        <meta name="twitter:description" content="travel and tour booking">
         <meta name="twitter:image" content="https://twitter.com/inittheme/photo">
         <meta name="twitter:card" content="summary">
         <!-- Google site verification -->
@@ -271,6 +268,11 @@
                 height: 180px;
                 width: 100%;
                 object-fit: fill;
+            }
+            /*Our Activities & Experiences section "view More" Button*/
+            #viewMoreWrapper {
+                display: none;
+                justify-content: center;
             }
             /* <!-- End of Activity & Experiences --> */
             @media screen and (max-width: 1184px) {
@@ -609,7 +611,7 @@
                                                         <h5 class="wow fadeInUp mb-0 fontFamily text-white text-start fw-bolder" data-wow-delay="0.1s">
                                                             Varanasi
                                                         </h5>
-                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 13754/</span>person</h5>
+                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 15,031/</span>person</h5>
                                                         <div class="wow fadeInUp mt-2 text-start" data-wow-delay="0.4s">
                                                             <a href="#" class="btn rounded-2 fontFamily fw-bolder capitalText packageBtn" onclick = viewPackage(195);>Take a Tour <i class="fa-solid fa-arrow-right fa-lg"></i></a>
                                                         </div>
@@ -629,7 +631,7 @@
                                                         <h5 class="wow fadeInUp mb-0 fontFamily text-white text-start fw-bolder" data-wow-delay="0.1s">
                                                             Rajasthan Royal Tour
                                                         </h5>
-                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 12190/</span>person</h5>
+                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 11,580/</span>person</h5>
                                                         <div class="wow fadeInUp mt-2 text-start" data-wow-delay="0.4s">
                                                             <a href="#" class="btn rounded-2 fontFamily fw-bolder capitalText packageBtn" onclick = viewPackage(238);>Take a Tour <i class="fa-solid fa-arrow-right fa-lg"></i></a>
                                                         </div>
@@ -649,7 +651,7 @@
                                                         <h5 class="wow fadeInUp mb-0 fontFamily text-white text-start fw-bolder" data-wow-delay="0.1s">
                                                             Golden Triangle (Delhi–Agra–Jaipur)
                                                         </h5>
-                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"> <span class="fw-bolder">&#8377; 14,000/</span>person</h5>
+                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"> <span class="fw-bolder">&#8377; 15,898/</span>person</h5>
                                                         <div class="wow fadeInUp mt-2 text-start" data-wow-delay="0.4s">
                                                             <a href="#" class="btn rounded-2 fontFamily fw-bolder capitalText packageBtn" onclick = viewPackage(199);>Take a Tour <i class="fa-solid fa-arrow-right fa-lg"></i></a>
                                                         </div>
@@ -669,7 +671,7 @@
                                                         <h5 class="wow fadeInUp mb-0 fontFamily text-white text-start fw-bolder" data-wow-delay="0.1s">
                                                             Kerala Backwaters & Hills
                                                         </h5>
-                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 12345/</span>person</h5>
+                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 13,470/</span>person</h5>
                                                         <div class="wow fadeInUp mt-2 text-start" data-wow-delay="0.4s">
                                                             <a href="#" class="btn rounded-2 fontFamily fw-bolder capitalText packageBtn" onclick = viewPackage(209);>Take a Tour <i class="fa-solid fa-arrow-right fa-lg"></i></a>
                                                         </div>
@@ -689,7 +691,7 @@
                                                         <h5 class="wow fadeInUp mb-0 fontFamily text-white text-start fw-bolder" data-wow-delay="0.1s">
                                                             Shimla–Manali Escape
                                                         </h5>
-                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 16,649/</span>person</h5>
+                                                        <h5 class="fontFamily text-white wow fadeInUp mt-2 text-start" data-wow-delay="0.3s"><span class="fw-bolder">&#8377; 34,737/</span>person</h5>
                                                         <div class="wow fadeInUp mt-2 text-start" data-wow-delay="0.4s">
                                                             <a href="#" class="btn rounded-2 fontFamily fw-bolder capitalText packageBtn" onclick = viewPackage(202);>Take a Tour <i class="fa-solid fa-arrow-right fa-lg"></i></a>
                                                         </div>
@@ -1050,7 +1052,7 @@
                                     </a>
                                 </div>
                                 <div class="col-lg-3 col-md-6 col-sm-6">
-                                    <a href="#" class="destination-banner">
+                                    <a href="destination-details/destination-details-dubai.php" class="destination-banner">
                                         <img src="assets/images/destination/Dubai.jpg" alt="Bizzmirth Holidays" style="  object-fit: cover;">
                                         <div class="destination-content">
                                         
@@ -1069,7 +1071,7 @@
                                     </a>
                                 </div>
                                 <div class="col-lg-3 col-md-6 col-sm-6">
-                                    <a href="#" class="destination-banner">
+                                    <a href="destination-details/destination-details-thailand.php" class="destination-banner">
                                             <img src="assets/images/destination/Thailand.jpg" alt="Bizzmirth Holidays" style="  object-fit: cover;">
                                         <div class="destination-content">
                                             
@@ -1163,7 +1165,7 @@
                     </div>
                     <!-- Cards -->
                     <div class="row g-4" id="galleryContainer"></div>
-                    <div class="d-flex justify-content-center mt-4" id="viewMoreWrapper">
+                    <div class="mt-4" id="viewMoreWrapper">
                         <div class="viewBtn rounded-2 py-2">
                             <p class="text-white mb-0">View More</p>
                         </div>
@@ -3483,5 +3485,4 @@
         </script>
         <!-- End of Activity & Experiences -->
     </body>
-<!-- Mirrored from Bizzmirth Holidayso.vercel.app/template/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 12 Jul 2024 06:52:47 GMT -->
 </html>

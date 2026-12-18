@@ -1308,7 +1308,7 @@
                                             </td>
 
                                             <td>
-                                                <a href="booking-details.php?order_id=${booking.order_id}">
+                                                <a href="order_details.php?id=${booking.id}">
                                                     <p class="fw-bolder teViewBtn text-center mb-0">
                                                         <i class="fa-solid fa-eye me-2 mt-1"></i>View
                                                     </p>
