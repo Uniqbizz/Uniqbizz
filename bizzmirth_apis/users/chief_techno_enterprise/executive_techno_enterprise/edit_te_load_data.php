@@ -1,18 +1,39 @@
 <?php
-    include_once(__DIR__ . '/../../../dashboard_user_details.php');
 
-    header('Content-Type: application/json');
+include_once(__DIR__ . '/../../../dashboard_user_details.php');
 
-    $id = $_POST['id'] ?? '';
-    $edittype = $_POST['edittype'] ?? '';
+header('Content-Type: application/json; charset=UTF-8');
 
-    if (empty($id) || empty($edittype)) {
-        echo json_encode([
-            'status' => false,
-            'message' => 'Missing parameters'
-        ]);
-        exit;
+try {
+
+    // ==========================================
+    // 1. REQUEST METHOD VALIDATION
+    // ==========================================
+
+    if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+        throw new Exception("Invalid request method.");
     }
+
+    // ==========================================
+    // 2. GET JSON PARAMETERS
+    // ==========================================
+
+    $postData = json_decode(file_get_contents('php://input'), true);
+
+    if (!is_array($postData)) {
+        throw new Exception("Invalid JSON data.");
+    }
+
+    $id = trim($postData['id'] ?? '');
+    $edittype = trim((string)($postData['edit_type'] ?? ''));
+
+    if ($id === '' || $edittype === '') {
+        throw new Exception("Missing parameters.");
+    }
+
+    // ==========================================
+    // 3. TABLE SELECTION
+    // ==========================================
 
     switch ($edittype) {
 
@@ -21,16 +42,15 @@
             $customField = 'executive_techno_enterprise_id';
             break;
 
-
         default:
-            echo json_encode([
-                'status' => false,
-                'message' => 'Invalid edit type'
-            ]);
-            exit;
+            throw new Exception("Invalid edit type.");
     }
 
-    $field = preg_match('/^(ET)/i', $id)
+    // ==========================================
+    // 4. FETCH MAIN RECORD
+    // ==========================================
+
+    $field = preg_match('/^ET/i', $id)
         ? $customField
         : 'id';
 
@@ -42,225 +62,390 @@
     ");
 
     $stmt->execute([$id]);
+
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$row) {
-        echo json_encode([
-            'status' => false,
-            'message' => 'Record not found'
-        ]);
-        exit;
-    }else{
-        $application_id =$row['application_id'];
+        throw new Exception("Record not found.");
     }
 
-    /* Country */
+    $application_id = $row['application_id'] ?? '';
+
+    // ==========================================
+    // 5. DEFAULT VALUES
+    // ==========================================
+
     $countryname = '';
+    $statename = '';
+    $cityname = '';
+
+    $current_occupation = '';
+    $current_experience = '';
+    $current_income = '';
+    $managed_team = '';
+    $team_description = '';
+    $leadership_experience = '';
+    $leadership_experience_other = '';
+    $educational_qualification = '';
+
+    $career_objective = '';
+    $team_expected = '';
+    $operating_region = '';
+    $statenameLeader = '';
+
+    $nominee_name = '';
+    $nominee_relation = '';
+    $nominee_contact_cd = '';
+    $nominee_contact_no = '';
+    $nominee_date_of_birth = '';
+    $nominee_address = '';
+
+    $account_holder_name = '';
+    $bank_name = '';
+    $account_number = '';
+    $ifsc_code = '';
+    $branch_name = '';
+
+    $profile_pic = '';
+    $aadhar_card = '';
+    $pan_card = '';
+    $cancelled_cheque_bank_passbook = '';
+    $resume_cv = '';
+    $address_proof = '';
+    $professional_profile = '';
+    $business_profile = '';
+    $income_proof = '';
+    $other_document = '';
+    $nominee_profile = '';
+
+    $payload = [];
+    $rejection_reason = '';
+
+    $selectedLeadership = [];
+
+    // ==========================================
+    // 6. COUNTRY
+    // ==========================================
+
     if (!empty($row['country'])) {
+
         $countryStmt = $conn->prepare("
             SELECT country_name
             FROM countries
             WHERE id = ?
             AND status = '1'
+            LIMIT 1
         ");
+
         $countryStmt->execute([$row['country']]);
 
-        if ($country = $countryStmt->fetch(PDO::FETCH_ASSOC)) {
+        $country = $countryStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($country) {
             $countryname = $country['country_name'];
         }
     }
 
-    /* State */
-    $statename = '';
+    // ==========================================
+    // 7. STATE
+    // ==========================================
+
     if (!empty($row['state'])) {
+
         $stateStmt = $conn->prepare("
             SELECT state_name
             FROM states
             WHERE id = ?
             AND status = '1'
+            LIMIT 1
         ");
+
         $stateStmt->execute([$row['state']]);
 
-        if ($state = $stateStmt->fetch(PDO::FETCH_ASSOC)) {
+        $state = $stateStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($state) {
             $statename = $state['state_name'];
         }
     }
 
-    /* City */
-    $cityname = '';
+    // ==========================================
+    // 8. CITY
+    // ==========================================
+
     if (!empty($row['city'])) {
+
         $cityStmt = $conn->prepare("
             SELECT city_name
             FROM cities
             WHERE id = ?
             AND status = '1'
+            LIMIT 1
         ");
+
         $cityStmt->execute([$row['city']]);
 
-        if ($city = $cityStmt->fetch(PDO::FETCH_ASSOC)) {
+        $city = $cityStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($city) {
             $cityname = $city['city_name'];
         }
     }
-    
-    // professional_and_educational
-    $stmt2 = $conn->prepare("SELECT * FROM `professional_and_educational` WHERE application_id= :application_id");
-    $stmt2->execute([':application_id' => $application_id]);
-    $stmt2->setFetchMode(PDO::FETCH_ASSOC);
 
-    if ($stmt2->rowCount() > 0) {
-        foreach (($stmt2->fetchAll()) as $row2) {
-            $current_occupation = $row2['current_occupation'];
-            $current_experience = $row2['current_experience'];
-            $current_income = $row2['current_income'];
-            $managed_team = $row2['managed_team'];
-            $team_description = $row2['team_description'];
-            $leadership_experience = $row2['leadership_experience'];
-            $leadership_experience_other = $row2['leadership_experience_other'];
-            $educational_qualification = $row2['educational_qualification'];
-        }
+    // ==========================================
+    // 9. PROFESSIONAL AND EDUCATIONAL
+    // ==========================================
+
+    $stmt2 = $conn->prepare("
+        SELECT *
+        FROM professional_and_educational
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt2->execute([$application_id]);
+
+    $row2 = $stmt2->fetch(PDO::FETCH_ASSOC);
+
+    if ($row2) {
+
+        $current_occupation = $row2['current_occupation'] ?? '';
+        $current_experience = $row2['current_experience'] ?? '';
+        $current_income = $row2['current_income'] ?? '';
+        $managed_team = $row2['managed_team'] ?? '';
+        $team_description = $row2['team_description'] ?? '';
+        $leadership_experience = $row2['leadership_experience'] ?? '';
+        $leadership_experience_other = $row2['leadership_experience_other'] ?? '';
+        $educational_qualification = $row2['educational_qualification'] ?? '';
+
+        $decodedLeadership = json_decode($leadership_experience, true);
+
+        $selectedLeadership = is_array($decodedLeadership)
+            ? $decodedLeadership
+            : [];
     }
-    $selectedLeadership = json_decode($leadership_experience, true);
-            
-    // leadership_assessment
-    $stmt3 = $conn->prepare("SELECT * FROM `leadership_assessment` WHERE application_id= :application_id");
-    $stmt3->execute([':application_id' => $application_id]);
-    $stmt3->setFetchMode(PDO::FETCH_ASSOC);
 
-    if ($stmt3->rowCount() > 0) {
-        foreach (($stmt3->fetchAll()) as $row3) {
-            $career_objective = $row3['career_objective'];
-            $team_expected = $row3['team_expected'];
-            $operating_region = $row3['operating_region'];
+    // ==========================================
+    // 10. LEADERSHIP ASSESSMENT
+    // ==========================================
 
-            // Get state name
-            $statesLeader = $conn->prepare("SELECT state_name FROM states WHERE id='$operating_region' AND status='1'");
-            $statesLeader->execute();
-            if ($statesLeader->rowCount() > 0) {
-                $statenameLeader = $statesLeader->fetch()['state_name'];
+    $stmt3 = $conn->prepare("
+        SELECT *
+        FROM leadership_assessment
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt3->execute([$application_id]);
+
+    $row3 = $stmt3->fetch(PDO::FETCH_ASSOC);
+
+    if ($row3) {
+
+        $career_objective = $row3['career_objective'] ?? '';
+        $team_expected = $row3['team_expected'] ?? '';
+        $operating_region = $row3['operating_region'] ?? '';
+
+        if (!empty($operating_region)) {
+
+            $statesLeader = $conn->prepare("
+                SELECT state_name
+                FROM states
+                WHERE id = ?
+                AND status = '1'
+                LIMIT 1
+            ");
+
+            $statesLeader->execute([$operating_region]);
+
+            $leaderState = $statesLeader->fetch(PDO::FETCH_ASSOC);
+
+            if ($leaderState) {
+                $statenameLeader = $leaderState['state_name'];
             }
         }
     }
 
-    // nominee_details
-    $stmt4 = $conn->prepare("SELECT * FROM `nominee_details` WHERE application_id= :application_id");
-    $stmt4->execute([':application_id' => $application_id]);
-    $stmt4->setFetchMode(PDO::FETCH_ASSOC);
+    // ==========================================
+    // 11. NOMINEE DETAILS
+    // ==========================================
 
-    if ($stmt4->rowCount() > 0) {
-        foreach (($stmt4->fetchAll()) as $row4) {
-            $nominee_name = $row4['nominee_name'];
-            $nominee_relation = $row4['nominee_relation'];
-            $nominee_contact_cd = $row4['nominee_contact_cd'];
-            $nominee_contact_no = $row4['nominee_contact_no'];
-            $nominee_date_of_birth = $row4['nominee_date_of_birth'];
-            $nominee_address = $row4['nominee_address'];
-        }
+    $stmt4 = $conn->prepare("
+        SELECT *
+        FROM nominee_details
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt4->execute([$application_id]);
+
+    $row4 = $stmt4->fetch(PDO::FETCH_ASSOC);
+
+    if ($row4) {
+
+        $nominee_name = $row4['nominee_name'] ?? '';
+        $nominee_relation = $row4['nominee_relation'] ?? '';
+        $nominee_contact_cd = $row4['nominee_contact_cd'] ?? '';
+        $nominee_contact_no = $row4['nominee_contact_no'] ?? '';
+        $nominee_date_of_birth = $row4['nominee_date_of_birth'] ?? '';
+        $nominee_address = $row4['nominee_address'] ?? '';
     }
 
-    // bank_details
-    $stmt5 = $conn->prepare("SELECT * FROM `bank_details` WHERE application_id= :application_id");
-    $stmt5->execute([':application_id' => $application_id]);
-    $stmt5->setFetchMode(PDO::FETCH_ASSOC);
+    // ==========================================
+    // 12. BANK DETAILS
+    // ==========================================
 
-    if ($stmt5->rowCount() > 0) {
-        foreach (($stmt5->fetchAll()) as $row5) {
-            $account_holder_name = $row5['account_holder_name'];
-            $bank_name = $row5['bank_name'];
-            $account_number = $row5['account_number'];
-            $ifsc_code = $row5['ifsc_code'];
-            $branch_name = $row5['branch_name'];
-        }
+    $stmt5 = $conn->prepare("
+        SELECT *
+        FROM bank_details
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt5->execute([$application_id]);
+
+    $row5 = $stmt5->fetch(PDO::FETCH_ASSOC);
+
+    if ($row5) {
+
+        $account_holder_name = $row5['account_holder_name'] ?? '';
+        $bank_name = $row5['bank_name'] ?? '';
+        $account_number = $row5['account_number'] ?? '';
+        $ifsc_code = $row5['ifsc_code'] ?? '';
+        $branch_name = $row5['branch_name'] ?? '';
     }
 
-    // documents
-    $stmt4 = $conn->prepare("SELECT * FROM `documents` WHERE application_id= :application_id");
-    $stmt4->execute([':application_id' => $application_id]);
-    $stmt4->setFetchMode(PDO::FETCH_ASSOC);
+    // ==========================================
+    // 13. DOCUMENTS
+    // ==========================================
 
-    if ($stmt4->rowCount() > 0) {
-        foreach (($stmt4->fetchAll()) as $row4) {
-            $profile_pic = $row4['profile_pic'];
-            $aadhar_card = $row4['aadhar_card'];
-            $pan_card = $row4['pan_card'];
-            $cancelled_cheque_bank_passbook = $row4['cancelled_cheque_bank_passbook'];
-            $resume_cv = $row4['resume_cv'];
-            $address_proof = $row4['address_proof'];
-            $professional_profile = $row4['professional_profile'];
-            $business_profile = $row4['business_profile'];
-            $income_proof = $row4['income_proof'];
-            $other_document = $row4['other_document'];
-            $nominee_profile = $row4['nominee_profile'];
-        }
+    $stmt6 = $conn->prepare("
+        SELECT *
+        FROM documents
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt6->execute([$application_id]);
+
+    $row6 = $stmt6->fetch(PDO::FETCH_ASSOC);
+
+    if ($row6) {
+
+        $profile_pic = $row6['profile_pic'] ?? '';
+        $aadhar_card = $row6['aadhar_card'] ?? '';
+        $pan_card = $row6['pan_card'] ?? '';
+        $cancelled_cheque_bank_passbook = $row6['cancelled_cheque_bank_passbook'] ?? '';
+        $resume_cv = $row6['resume_cv'] ?? '';
+        $address_proof = $row6['address_proof'] ?? '';
+        $professional_profile = $row6['professional_profile'] ?? '';
+        $business_profile = $row6['business_profile'] ?? '';
+        $income_proof = $row6['income_proof'] ?? '';
+        $other_document = $row6['other_document'] ?? '';
+        $nominee_profile = $row6['nominee_profile'] ?? '';
     }
 
-    // verification
-    $stmt5 = $conn->prepare("SELECT * FROM `user_verification` WHERE application_id= :application_id");
-    $stmt5->execute([':application_id' => $application_id]);
-    $stmt5->setFetchMode(PDO::FETCH_ASSOC);
+    // ==========================================
+    // 14. USER VERIFICATION
+    // ==========================================
 
-    if ($stmt5->rowCount() > 0) {
-        foreach (($stmt5->fetchAll()) as $row5) {
-            $payload = $row5['payload'];
-            $rejection_reason = $row5['rejection_reason'];
-        }
+    $stmt7 = $conn->prepare("
+        SELECT *
+        FROM user_verification
+        WHERE application_id = ?
+        LIMIT 1
+    ");
+
+    $stmt7->execute([$application_id]);
+
+    $row7 = $stmt7->fetch(PDO::FETCH_ASSOC);
+
+    if ($row7) {
+
+        $payload = $row7['payload'] ?? [];
+        $rejection_reason = $row7['rejection_reason'] ?? '';
     }
+
+    // ==========================================
+    // 15. DATE FORMATTING
+    // ==========================================
+
+    $date_of_birth = $row['date_of_birth'] ?? '';
+    $nominee_date_of_birth = $nominee_date_of_birth;
+
+    if ($date_of_birth === '0000-00-00') {
+        $date_of_birth = '';
+    }
+
+    if ($nominee_date_of_birth === '0000-00-00') {
+        $nominee_date_of_birth = '';
+    }
+
+    // ==========================================
+    // 16. FINAL JSON RESPONSE
+    // ==========================================
 
     $response = [
         'status' => true,
         'data' => [
 
             // Main Table
+
             'id' => $row['id'],
             'application_id' => $row['application_id'] ?? '',
             'executive_techno_enterprise_id' => $row['executive_techno_enterprise_id'] ?? '',
-            'firstname' => $row['firstname'],
-            'lastname' => $row['lastname'],
-            'father_spouse_name' => $row['father_spouse_name'],
-            'email' => $row['email'],
-            'contact_no' => $row['contact_no'],
-            'reference_no' => $row['reference_no'],
-            'registrant' => $row['registrant'],
-            'gst_no' => $row['gst_no'],
-            'date_of_birth' => ($row['date_of_birth'] == '0000-00-00') ? '' : $row['date_of_birth'],
-            'gender' => $row['gender'],
-            'country' => $row['country'],
+            'firstname' => $row['firstname'] ?? '',
+            'lastname' => $row['lastname'] ?? '',
+            'father_spouse_name' => $row['father_spouse_name'] ?? '',
+            'email' => $row['email'] ?? '',
+            'contact_no' => $row['contact_no'] ?? '',
+            'reference_no' => $row['reference_no'] ?? '',
+            'registrant' => $row['registrant'] ?? '',
+            'gst_no' => $row['gst_no'] ?? '',
+            'date_of_birth' => $date_of_birth,
+            'gender' => $row['gender'] ?? '',
+            'country' => $row['country'] ?? '',
             'country_name' => $countryname,
-            'state' => $row['state'],
+            'state' => $row['state'] ?? '',
             'state_name' => $statename,
-            'city' => $row['city'],
+            'city' => $row['city'] ?? '',
             'city_name' => $cityname,
-            'address' => $row['address'],
-            'pincode' => $row['pincode'],
-            'alternative_contact_no' => $row['alternative_contact_no'],
-            'alternative_country_code' => $row['alternative_country_code'],
-            'aadhar_no' => $row['aadhar_no'],
-            'pan_no' => $row['pan_no'],
+            'address' => $row['address'] ?? '',
+            'pincode' => $row['pincode'] ?? '',
+            'alternative_contact_no' => $row['alternative_contact_no'] ?? '',
+            'alternative_country_code' => $row['alternative_country_code'] ?? '',
+            'aadhar_no' => $row['aadhar_no'] ?? '',
+            'pan_no' => $row['pan_no'] ?? '',
 
             // Professional & Educational
-            'current_occupation' => $current_occupation??'',
-            'current_experience' => $current_experience??'',
-            'current_income' => $current_income??'',
-            'managed_team' => $managed_team??'',
-            'team_description' => $team_description??'',
-            'leadership_experience' => $selectedLeadership??'',
-            'leadership_experience_other' => $leadership_experience_other??'',
-            'educational_qualification' => $educational_qualification??'',
+
+            'current_occupation' => $current_occupation,
+            'current_experience' => $current_experience,
+            'current_income' => $current_income,
+            'managed_team' => $managed_team,
+            'team_description' => $team_description,
+            'leadership_experience' => $selectedLeadership,
+            'leadership_experience_other' => $leadership_experience_other,
+            'educational_qualification' => $educational_qualification,
 
             // Leadership Assessment
-            'career_objective' => $career_objective??'',
-            'team_expected' => $team_expected??'',
-            'operating_region' => $operating_region??'',
-            'operating_region_name' => $statenameLeader??'',
+
+            'career_objective' => $career_objective,
+            'team_expected' => $team_expected,
+            'operating_region' => $operating_region,
+            'operating_region_name' => $statenameLeader,
 
             // Nominee
+
             'nominee_name' => $nominee_name,
-            'nominee_relation' => $nominee_relation??'',
-            'nominee_contact_cd' => $nominee_contact_cd??'',
-            'nominee_contact_no' => $nominee_contact_no??'',
-            'nominee_date_of_birth' =>($nominee_date_of_birth == '0000-00-00') ? '' :  $nominee_date_of_birth,
-            'nominee_address' => $nominee_address??'',
+            'nominee_relation' => $nominee_relation,
+            'nominee_contact_cd' => $nominee_contact_cd,
+            'nominee_contact_no' => $nominee_contact_no,
+            'nominee_date_of_birth' => $nominee_date_of_birth,
+            'nominee_address' => $nominee_address,
 
             // Bank
+
             'account_holder_name' => $account_holder_name,
             'bank_name' => $bank_name,
             'account_number' => $account_number,
@@ -268,23 +453,47 @@
             'branch_name' => $branch_name,
 
             // Documents
-            'profile_pic' => $profile_pic,
-            'aadhar_card' => $aadhar_card??'',
-            'pan_card' => $pan_card??'',
-            'cancelled_cheque_bank_passbook' => $cancelled_cheque_bank_passbook??'',
-            'resume_cv' => $resume_cv??'',
-            'address_proof' => $address_proof??'',
-            'professional_profile' => $professional_profile??'',
-            'business_profile' => $business_profile??'',
-            'income_proof' => $income_proof??'',
-            'other_document' => $other_document??'',
-            'nominee_profile' => $nominee_profile??'',
 
-            //verification
-            'payload' => $payload ?? [],
-            'rejection_reason' => $rejection_reason ?? ''
+            'profile_pic' => $profile_pic,
+            'aadhar_card' => $aadhar_card,
+            'pan_card' => $pan_card,
+            'cancelled_cheque_bank_passbook' => $cancelled_cheque_bank_passbook,
+            'resume_cv' => $resume_cv,
+            'address_proof' => $address_proof,
+            'professional_profile' => $professional_profile,
+            'business_profile' => $business_profile,
+            'income_proof' => $income_proof,
+            'other_document' => $other_document,
+            'nominee_profile' => $nominee_profile,
+
+            // Verification
+
+            'payload' => $payload,
+            'rejection_reason' => $rejection_reason
         ]
     ];
 
     echo json_encode($response);
-    exit;
+
+} catch (PDOException $e) {
+
+    error_log("ETE Details API PDO Error: " . $e->getMessage());
+
+    echo json_encode([
+        'status' => false,
+        'message' => 'Database error occurred.',
+        'data' => []
+    ]);
+
+} catch (Exception $e) {
+
+    echo json_encode([
+        'status' => false,
+        'message' => $e->getMessage(),
+        'data' => []
+    ]);
+}
+
+exit;
+
+?>

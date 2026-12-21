@@ -1,300 +1,467 @@
 <?php
-    // session_start();
-    include_once(__DIR__.'/../../../dashboard_user_details.php');
-    date_default_timezone_set('Asia/Kolkata');
-    $current_year = date('Y'); 
 
-    //personal details - table "executive_techno_enterprise"
-    $reference_no         =$userId;
-    $registrant           =$userFname .' '.$userLname;
-    $firstname            = $_POST['firstname'] ?? '';
-    $lastname             = $_POST['lastname'] ?? '';
-    $father_spouse_name   = $_POST['father_spouse_name'] ?? '';
-    $email                = $_POST['email'] ?? '';
-    $bdate                = $_POST['dob'] ?? '';
-    $gender               = $_POST['gender'] ?? '';
-    $country_code         = $_POST['country_code'] ?? '';
-    $phone                = $_POST['phone'] ?? '';
-    $country_code_alt     = $_POST['country_code_alt'] ?? '';
-    $alt_phone            = $_POST['alt_phone'] ?? '';
-    $aadhar_no            = $_POST['aadhar_no'] ?? '';
-    $pan_no               = $_POST['pan_no'] ?? '';
-    $country              = $_POST['country'] ?? '';
-    $state                = $_POST['state'] ?? '';
-    $city                 = $_POST['city'] ?? '';
-    $pincode              = $_POST['pincode'] ?? '';
-    $address              = $_POST['address'] ?? '';
+include_once(__DIR__ . '/../../../dashboard_user_details.php');
 
-    // professional and educational details - table "professional_and_educational"
-    $current_occupation           = $_POST['occupation'] ?? '';
-    $current_experience           = $_POST['experience'] ?? '';
-    $current_income               = $_POST['annual_income'] ?? '';
-    $managed_team                 = $_POST['team_managed'] ?? '';
-    $team_description             = $_POST['team_size'] ?? '';
-    $leadership_experience        = $_POST['leadership_json'] ?? '[]';
-    $leadership_experience_other  = $_POST['other_lead'] ?? '';
-    $educational_qualification    = $_POST['qualification'] ?? '';
+header('Content-Type: application/json; charset=UTF-8');
 
-    // Leadership assessment - table "leadership_assessment"
-    $career_objective     = $_POST['career_objective'] ?? '';
-    $team_expected        = $_POST['team_expected'] ?? '';
-    $operating_region     = $_POST['operating_state'] ?? '0';
+date_default_timezone_set('Asia/Kolkata');
 
-    // Nominee Details - table "nominee_details"
-    $nominee_name         = $_POST['nominee_name'] ?? '';
-    $nominee_relation     = $_POST['nominee_relation'] ?? '';
-    $nominee_contact_cd   = $_POST['country_cd_nominee'] ?? '';
-    $nominee_contact_no   = $_POST['nominee_phone'] ?? '';
-    $nominee_date_of_birth= $_POST['nominee_dob'] ?? '';
-    $nominee_address      = $_POST['nominee_address'] ?? '';
+try {
 
-    // Bank Details - table "bank_details"
-    $account_holder_name  = $_POST['acc_holder_name'] ?? '';
-    $bank_name            = $_POST['bank_name'] ?? '';
-    $account_number       = $_POST['account_number'] ?? '';
-    $ifsc_code            = $_POST['ifsc_code'] ?? '';
-    $branch_name          = $_POST['branch_name'] ?? '';
+    // ==========================================
+    // 1. REQUEST VALIDATION
+    // ==========================================
 
-    // attachments - table "documents"
-    $profile_pic                    = $_POST['profile_pic'] ?? '';
-    $aadhar_card                    = $_POST['aadhar_card'] ?? '';
-    $pan_card                       = $_POST['pan_card'] ?? '';
-    $cancelled_cheque_bank_passbook = $_POST['passbook'] ?? '';
-    $resume_cv                      = $_POST['resume_cv'] ?? '';
-    $address_proof                  = $_POST['address_proof'] ?? '';
-    $professional_profile           = $_POST['professional_profile'] ?? '';
-    $business_profile               = $_POST['business_profile'] ?? '';
-    $income_proof                   = $_POST['income_proof'] ?? '';
-    $other_document                 = $_POST['other_document'] ?? '';
-    $nominee_profile                = $_POST['nominee_profile'] ?? '';
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        throw new Exception('Invalid request method.');
+    }
 
-    $user_type="34";
-    $register_by="1";
-	$action_type = $_POST['action_type'] ?? '';
+    $json = file_get_contents('php://input');
+    $request_data = json_decode($json, true);
 
-    if ($action_type == 'draft') {
+    if (!is_array($request_data)) {
+        throw new Exception('Invalid JSON data.');
+    }
+
+    // ==========================================
+    // 2. USER DETAILS (SESSION)
+    // ==========================================
+
+    $reference_no = $userId;
+    $registrant = trim($userFname . ' ' . $userLname);
+
+    if (empty($reference_no)) {
+        throw new Exception('User session not found.');
+    }
+
+    // ==========================================
+    // 3. PERSONAL DETAILS
+    // executive_techno_enterprise
+    // ==========================================
+
+    $firstname = $request_data['firstname'] ?? '';
+    $lastname = $request_data['lastname'] ?? '';
+    $father_spouse_name = $request_data['father_spouse_name'] ?? '';
+    $email = $request_data['email'] ?? '';
+
+    $bdate = $request_data['date_of_birth'] ?? '';
+    $gender = $request_data['gender'] ?? '';
+
+    $country_code = $request_data['country_code'] ?? '';
+    $phone = $request_data['contact_no'] ?? '';
+
+    $country_code_alt = $request_data['alternative_country_code'] ?? '';
+    $alt_phone = $request_data['alternative_contact_no'] ?? '';
+
+    $aadhar_no = $request_data['aadhar_no'] ?? '';
+    $pan_no = $request_data['pan_no'] ?? '';
+
+    $country = $request_data['country'] ?? '';
+    $state = $request_data['state'] ?? '';
+    $city = $request_data['city'] ?? '';
+
+    $pincode = $request_data['pincode'] ?? '';
+    $address = $request_data['address'] ?? '';
+
+    // ==========================================
+    // 4. PROFESSIONAL AND EDUCATIONAL DETAILS
+    // ==========================================
+
+    $current_occupation = $request_data['current_occupation'] ?? '';
+    $current_experience = $request_data['current_experience'] ?? '';
+    $current_income = $request_data['current_income'] ?? '';
+
+    $managed_team = $request_data['managed_team'] ?? '';
+    $team_description = $request_data['team_description'] ?? '';
+
+    $leadership_experience = $request_data['leadership_experience'] ?? [];
+
+    if (is_array($leadership_experience)) {
+        $leadership_experience = json_encode($leadership_experience);
+    }
+
+    $leadership_experience_other = $request_data['leadership_experience_other'] ?? '';
+    $educational_qualification = $request_data['educational_qualification'] ?? '';
+
+    // ==========================================
+    // 5. LEADERSHIP ASSESSMENT
+    // ==========================================
+
+    $career_objective = $request_data['career_objective'] ?? '';
+    $team_expected = $request_data['team_expected'] ?? '';
+    $operating_region = $request_data['operating_region'] ?? '0';
+
+    // ==========================================
+    // 6. NOMINEE DETAILS
+    // ==========================================
+
+    $nominee_name = $request_data['nominee_name'] ?? '';
+    $nominee_relation = $request_data['nominee_relation'] ?? '';
+
+    $nominee_contact_cd = $request_data['nominee_contact_cd'] ?? '';
+    $nominee_contact_no = $request_data['nominee_contact_no'] ?? '';
+
+    $nominee_date_of_birth = $request_data['nominee_date_of_birth'] ?? '';
+    $nominee_address = $request_data['nominee_address'] ?? '';
+
+    // ==========================================
+    // 7. BANK DETAILS
+    // ==========================================
+
+    $account_holder_name = $request_data['account_holder_name'] ?? '';
+    $bank_name = $request_data['bank_name'] ?? '';
+    $account_number = $request_data['account_number'] ?? '';
+    $ifsc_code = $request_data['ifsc_code'] ?? '';
+    $branch_name = $request_data['branch_name'] ?? '';
+
+    // ==========================================
+    // 8. DOCUMENT DETAILS
+    // ==========================================
+
+    $profile_pic = $request_data['profile_pic'] ?? '';
+    $aadhar_card = $request_data['aadhar_card'] ?? '';
+    $pan_card = $request_data['pan_card'] ?? '';
+
+    $cancelled_cheque_bank_passbook =
+        $request_data['cancelled_cheque_bank_passbook'] ?? '';
+
+    $resume_cv = $request_data['resume_cv'] ?? '';
+    $address_proof = $request_data['address_proof'] ?? '';
+
+    $professional_profile = $request_data['professional_profile'] ?? '';
+    $business_profile = $request_data['business_profile'] ?? '';
+
+    $income_proof = $request_data['income_proof'] ?? '';
+    $other_document = $request_data['other_document'] ?? '';
+    $nominee_profile = $request_data['nominee_profile'] ?? '';
+
+    // ==========================================
+    // 9. REGISTRATION STATUS
+    // ==========================================
+
+    $user_type = '34';
+    $register_by = '1';
+
+    $action_type = $request_data['action_type'] ?? '';
+
+    if ($action_type === 'draft') {
+
         $status = '4';
-    } elseif ($action_type == 'submit') {
+
+    } elseif ($action_type === 'submit') {
+
         $status = '2';
+
     } else {
-        $status = '0'; // Optional default
+
+        throw new Exception('Invalid action type.');
     }
+
+    // ==========================================
+    // 10. APPLICATION ID
+    // ==========================================
+
+    $application_id = 'ETEAPP' . strtoupper(bin2hex(random_bytes(4)));
+
+    // ==========================================
+    // 11. CALCULATE AGE
+    // ==========================================
+
     $age = '';
-    $application_id = '';
-    // genarate uniq application id 
-    function getApplication() {
-        return 'ETEAPP' . strtoupper(bin2hex(random_bytes(4)));
+
+    if (!empty($bdate)) {
+
+        $birth_date = DateTime::createFromFormat('Y-m-d', $bdate);
+
+        if (!$birth_date || $birth_date->format('Y-m-d') !== $bdate) {
+            throw new Exception('Invalid date of birth.');
+        }
+
+        $today = new DateTime();
+
+        $age = $birth_date->diff($today)->y;
     }
-    $application_id = getApplication();
 
-    // get age of the user
-    if($bdate){
-        $birthYear = str_split($bdate,4);
-        $birth_year = $birthYear[0];
-        $age = $current_year - $birth_year;
-    }
+    // ==========================================
+    // 12. LOG DETAILS
+    // ==========================================
 
-    // data insertion for logs tables 
-    $title="Executive Techo Enterprise";
-    $message="Added new Executive Techo Enterprise by admin";
-    $message2="Added new Executive Techo Enterprise by admin";
-    $fromWhom="1";
-	$operation="Add";
+    $title = 'Executive Techo Enterprise';
 
-    try {
+    $message = 'Added new Executive Techo Enterprise by admin';
+    $message2 = 'Added new Executive Techo Enterprise by admin';
 
-        $conn->beginTransaction();
+    $fromWhom = '1';
+    $operation = 'Add';
 
-        $sql1= "INSERT INTO `executive_techno_enterprise` ( 
+    // ==========================================
+    // 13. DATABASE TRANSACTION
+    // ==========================================
+
+    $conn->beginTransaction();
+
+    // ==========================================
+    // 14. INSERT PERSONAL DETAILS
+    // ==========================================
+
+    $sql1 = "
+        INSERT INTO executive_techno_enterprise (
+
             application_id,
-            firstname, 
-            lastname, 
+            firstname,
+            lastname,
             father_spouse_name,
-            email, 
-            country_code, 
-            contact_no, 
+            email,
+            country_code,
+            contact_no,
             alternative_country_code,
             alternative_contact_no,
             aadhar_no,
             pan_no,
-            date_of_birth, 
-            age, 
-            gender, 
-            country, 
-            state, 
-            city, 
-            pincode, 
-            address,  
+            date_of_birth,
+            age,
+            gender,
+            country,
+            state,
+            city,
+            pincode,
+            address,
             user_type,
             registrant,
             reference_no,
-            register_by, 
-            status)
-        VALUES ( 
+            register_by,
+            status
+
+        ) VALUES (
+
             :application_id,
             :firstname,
-            :lastname, 
+            :lastname,
             :father_spouse_name,
-            :email, 
-            :country_code, 
-            :contact_no, 
+            :email,
+            :country_code,
+            :contact_no,
             :alternative_country_code,
             :alternative_contact_no,
             :aadhar_no,
             :pan_no,
-            :bdate, 
-            :age, 
-            :gender, 
-            :country, 
-            :state, 
-            :city, 
+            :bdate,
+            :age,
+            :gender,
+            :country,
+            :state,
+            :city,
             :pincode,
             :address,
-            :user_type, 
+            :user_type,
             :registrant,
             :reference_no,
-            :register_by, 
-            :status)";
-        $stmt1 =$conn->prepare($sql1);
+            :register_by,
+            :status
+        )
+    ";
 
-        $stmt1->execute(array(
-            ':application_id' => $application_id,
-            ':firstname' => $firstname, 
-            ':lastname' => $lastname, 
-            ':father_spouse_name' => $father_spouse_name,
-            ':email' => $email,
-            ':country_code' => $country_code, 
-            ':contact_no' => $phone,
-            ':alternative_country_code' => $country_code_alt,
-            ':alternative_contact_no' => $alt_phone,
-            ':aadhar_no' => $aadhar_no,
-            ':pan_no' => $pan_no,
-            ':country' => $country,
-            ':state' => $state,
-            ':city' => $city,
-            ':pincode' => $pincode,
-            ':address' => $address,  
-            ':bdate' => $bdate,
-            ':age' => $age,  
-            ':gender' => $gender,
-            ':user_type' => $user_type,
-            ':register_by' => $register_by,
-            ':registrant' => $registrant,
-            ':reference_no' => $reference_no,
-            ':status' => $status
-        ));
+    $stmt1 = $conn->prepare($sql1);
 
-        $sql2= "INSERT INTO `professional_and_educational` ( 
+    $stmt1->execute([
+
+        ':application_id' => $application_id,
+        ':firstname' => $firstname,
+        ':lastname' => $lastname,
+        ':father_spouse_name' => $father_spouse_name,
+        ':email' => $email,
+
+        ':country_code' => $country_code,
+        ':contact_no' => $phone,
+
+        ':alternative_country_code' => $country_code_alt,
+        ':alternative_contact_no' => $alt_phone,
+
+        ':aadhar_no' => $aadhar_no,
+        ':pan_no' => $pan_no,
+
+        ':bdate' => $bdate,
+        ':age' => $age,
+        ':gender' => $gender,
+
+        ':country' => $country,
+        ':state' => $state,
+        ':city' => $city,
+
+        ':pincode' => $pincode,
+        ':address' => $address,
+
+        ':user_type' => $user_type,
+        ':registrant' => $registrant,
+        ':reference_no' => $reference_no,
+        ':register_by' => $register_by,
+        ':status' => $status
+    ]);
+
+    // ==========================================
+    // 15. INSERT PROFESSIONAL DETAILS
+    // ==========================================
+
+    $sql2 = "
+        INSERT INTO professional_and_educational (
+
             application_id,
-            current_occupation, 
-            current_experience, 
+            current_occupation,
+            current_experience,
             current_income,
-            managed_team, 
-            team_description, 
+            managed_team,
+            team_description,
             leadership_experience,
             leadership_experience_other,
-            educational_qualification)
-        VALUES ( 
+            educational_qualification
+
+        ) VALUES (
+
             :application_id,
             :current_occupation,
-            :current_experience, 
+            :current_experience,
             :current_income,
-            :managed_team, 
-            :team_description, 
+            :managed_team,
+            :team_description,
             :leadership_experience,
             :leadership_experience_other,
-            :educational_qualification)";
-        $stmt2 =$conn->prepare($sql2);
+            :educational_qualification
+        )
+    ";
 
-        $stmt2->execute(array(
-            ':application_id' => $application_id,
-            ':current_occupation' => $current_occupation, 
-            ':current_experience' => $current_experience, 
-            ':current_income' => $current_income,
-            ':managed_team' => $managed_team,
-            ':team_description' => $team_description, 
-            ':leadership_experience' => $leadership_experience,
-            ':leadership_experience_other' => $leadership_experience_other,
-            ':educational_qualification' => $educational_qualification
-        ));
+    $stmt2 = $conn->prepare($sql2);
 
-        $sql3= "INSERT INTO `leadership_assessment` ( 
+    $stmt2->execute([
+
+        ':application_id' => $application_id,
+        ':current_occupation' => $current_occupation,
+        ':current_experience' => $current_experience,
+        ':current_income' => $current_income,
+        ':managed_team' => $managed_team,
+        ':team_description' => $team_description,
+        ':leadership_experience' => $leadership_experience,
+        ':leadership_experience_other' => $leadership_experience_other,
+        ':educational_qualification' => $educational_qualification
+    ]);
+
+    // ==========================================
+    // 16. INSERT LEADERSHIP ASSESSMENT
+    // ==========================================
+
+    $sql3 = "
+        INSERT INTO leadership_assessment (
+
             application_id,
-            career_objective, 
-            team_expected, 
-            operating_region)
-        VALUES ( 
+            career_objective,
+            team_expected,
+            operating_region
+
+        ) VALUES (
+
             :application_id,
-            :career_objective ,
-            :team_expected, 
-            :operating_region)";
-        $stmt3 =$conn->prepare($sql3);
+            :career_objective,
+            :team_expected,
+            :operating_region
+        )
+    ";
 
-        $stmt3->execute(array(
-            ':application_id' => $application_id,
-            ':career_objective' => $career_objective, 
-            ':team_expected' => $team_expected, 
-            ':operating_region' => $operating_region
-        ));
+    $stmt3 = $conn->prepare($sql3);
 
+    $stmt3->execute([
 
-        $sql4= "INSERT INTO `nominee_details` ( 
+        ':application_id' => $application_id,
+        ':career_objective' => $career_objective,
+        ':team_expected' => $team_expected,
+        ':operating_region' => $operating_region
+    ]);
+
+    // ==========================================
+    // 17. INSERT NOMINEE DETAILS
+    // ==========================================
+
+    $sql4 = "
+        INSERT INTO nominee_details (
+
             application_id,
-            nominee_name, 
-            nominee_relation, 
+            nominee_name,
+            nominee_relation,
             nominee_contact_cd,
             nominee_contact_no,
             nominee_date_of_birth,
-            nominee_address)
-        VALUES ( 
+            nominee_address
+
+        ) VALUES (
+
             :application_id,
-            :nominee_name ,
-            :nominee_relation, 
+            :nominee_name,
+            :nominee_relation,
             :nominee_contact_cd,
             :nominee_contact_no,
             :nominee_date_of_birth,
-            :nominee_address)";
-        $stmt4 =$conn->prepare($sql4);
+            :nominee_address
+        )
+    ";
 
-        $stmt4->execute(array(
-            ':application_id' => $application_id,
-            ':nominee_name' => $nominee_name, 
-            ':nominee_relation' => $nominee_relation, 
-            ':nominee_contact_cd' => $nominee_contact_cd,
-            ':nominee_contact_no' => $nominee_contact_no,
-            ':nominee_date_of_birth' => $nominee_date_of_birth,
-            ':nominee_address' => $nominee_address,
-        ));
+    $stmt4 = $conn->prepare($sql4);
 
-        $sql5= "INSERT INTO `bank_details` ( 
+    $stmt4->execute([
+
+        ':application_id' => $application_id,
+        ':nominee_name' => $nominee_name,
+        ':nominee_relation' => $nominee_relation,
+        ':nominee_contact_cd' => $nominee_contact_cd,
+        ':nominee_contact_no' => $nominee_contact_no,
+        ':nominee_date_of_birth' => $nominee_date_of_birth,
+        ':nominee_address' => $nominee_address
+    ]);
+
+    // ==========================================
+    // 18. INSERT BANK DETAILS
+    // ==========================================
+
+    $sql5 = "
+        INSERT INTO bank_details (
+
             application_id,
-            account_holder_name, 
-            bank_name, 
+            account_holder_name,
+            bank_name,
             account_number,
             ifsc_code,
-            branch_name)
-        VALUES ( 
+            branch_name
+
+        ) VALUES (
+
             :application_id,
-            :account_holder_name ,
-            :bank_name, 
+            :account_holder_name,
+            :bank_name,
             :account_number,
             :ifsc_code,
-            :branch_name)";
-        $stmt5 =$conn->prepare($sql5);
+            :branch_name
+        )
+    ";
 
-        $stmt5->execute(array(
-            ':application_id' => $application_id,
-            ':account_holder_name' => $account_holder_name, 
-            ':bank_name' => $bank_name, 
-            ':account_number' => $account_number,
-            ':ifsc_code' => $ifsc_code,
-            ':branch_name' => $branch_name
-        ));
+    $stmt5 = $conn->prepare($sql5);
 
-        $sql6= "INSERT INTO `documents` ( 
+    $stmt5->execute([
+
+        ':application_id' => $application_id,
+        ':account_holder_name' => $account_holder_name,
+        ':bank_name' => $bank_name,
+        ':account_number' => $account_number,
+        ':ifsc_code' => $ifsc_code,
+        ':branch_name' => $branch_name
+    ]);
+
+    // ==========================================
+    // 19. INSERT DOCUMENT DETAILS
+    // ==========================================
+
+    $sql6 = "
+        INSERT INTO documents (
+
             application_id,
-            profile_pic, 
-            aadhar_card, 
+            profile_pic,
+            aadhar_card,
             pan_card,
             cancelled_cheque_bank_passbook,
             resume_cv,
@@ -303,11 +470,13 @@
             business_profile,
             income_proof,
             other_document,
-            nominee_profile)
-        VALUES ( 
+            nominee_profile
+
+        ) VALUES (
+
             :application_id,
-            :profile_pic ,
-            :aadhar_card, 
+            :profile_pic,
+            :aadhar_card,
             :pan_card,
             :cancelled_cheque_bank_passbook,
             :resume_cv,
@@ -316,50 +485,109 @@
             :business_profile,
             :income_proof,
             :other_document,
-            :nominee_profile)";
-        $stmt6 =$conn->prepare($sql6);
+            :nominee_profile
+        )
+    ";
 
-        $stmt6->execute(array(
-            ':application_id' => $application_id,
-            ':profile_pic' => $profile_pic, 
-            ':aadhar_card' => $aadhar_card, 
-            ':pan_card' => $pan_card,
-            ':cancelled_cheque_bank_passbook' => $cancelled_cheque_bank_passbook,
-            ':resume_cv' => $resume_cv,
-            ':address_proof' => $address_proof,
-            ':professional_profile' => $professional_profile,
-            ':business_profile' => $business_profile,
-            ':income_proof' => $income_proof,
-            ':other_document' => $other_document,
-            ':nominee_profile' => $nominee_profile
-        ));
+    $stmt6 = $conn->prepare($sql6);
 
-        $sql7= "INSERT INTO logs ( title,message,message2,register_by, from_whom,operation) VALUES (:title ,:message, :message2, :register_by, :from_whom, :operation)";
-        $stmt7 =$conn->prepare($sql7);
+    $stmt6->execute([
 
-        $stmt7->execute(array(
-            ':title' => $title,
-            ':message' => $message,
-            ':message2' =>$message2,
-            ':register_by' => $register_by,
-            ':from_whom' => $fromWhom,
-            ':operation' => $operation
-        ));
+        ':application_id' => $application_id,
+        ':profile_pic' => $profile_pic,
+        ':aadhar_card' => $aadhar_card,
+        ':pan_card' => $pan_card,
+        ':cancelled_cheque_bank_passbook' => $cancelled_cheque_bank_passbook,
+        ':resume_cv' => $resume_cv,
+        ':address_proof' => $address_proof,
+        ':professional_profile' => $professional_profile,
+        ':business_profile' => $business_profile,
+        ':income_proof' => $income_proof,
+        ':other_document' => $other_document,
+        ':nominee_profile' => $nominee_profile
+    ]);
 
-        $conn->commit();
+    // ==========================================
+    // 20. INSERT LOGS
+    // ==========================================
 
-        echo $status;
+    $sql7 = "
+        INSERT INTO logs (
 
-    } catch (Exception $e) {
+            title,
+            message,
+            message2,
+            register_by,
+            from_whom,
+            operation
 
-        if ($conn->inTransaction()) {
-            $conn->rollBack();
-        }
+        ) VALUES (
 
-        // Uncomment for debugging
-        // echo $e->getMessage();
+            :title,
+            :message,
+            :message2,
+            :register_by,
+            :from_whom,
+            :operation
+        )
+    ";
 
-        echo 0;
+    $stmt7 = $conn->prepare($sql7);
+
+    $stmt7->execute([
+
+        ':title' => $title,
+        ':message' => $message,
+        ':message2' => $message2,
+        ':register_by' => $register_by,
+        ':from_whom' => $fromWhom,
+        ':operation' => $operation
+    ]);
+
+    // ==========================================
+    // 21. COMMIT TRANSACTION
+    // ==========================================
+
+    $conn->commit();
+
+    echo json_encode([
+        'status' => true,
+        'message' => 'ETE registration saved successfully.',
+        'data' => [
+            'application_id' => $application_id,
+            'registration_status' => (int)$status
+        ]
+    ]);
+
+} catch (PDOException $e) {
+
+    if (isset($conn) && $conn->inTransaction()) {
+        $conn->rollBack();
     }
+
+    error_log('ETE Registration PDO Error: ' . $e->getMessage());
+
+    http_response_code(500);
+
+    echo json_encode([
+        'status' => false,
+        'message' => 'Database error occurred.',
+        'data' => []
+    ]);
+
+} catch (Exception $e) {
+
+    if (isset($conn) && $conn->inTransaction()) {
+        $conn->rollBack();
+    }
+
+    echo json_encode([
+        'status' => false,
+        'message' => $e->getMessage(),
+        'data' => []
+    ]);
+}
+
+exit;
 
 ?>
