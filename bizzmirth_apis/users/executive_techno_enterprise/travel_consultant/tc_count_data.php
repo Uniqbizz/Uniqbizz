@@ -41,36 +41,89 @@ try {
     // ==========================================
 
     $sql = "
+
         SELECT
 
-            COUNT(
-                CASE
-                    WHEN ta.status IN (0, 2, 4) THEN 1
-                END
-            ) AS pending_count,
+            COALESCE(SUM(pending_count), 0) AS pending_count,
+            COALESCE(SUM(registered_count), 0) AS registered_count,
+            COALESCE(SUM(total_count), 0) AS total_count
 
-            COUNT(
-                CASE
-                    WHEN ta.status IN (1, 3) THEN 1
-                END
-            ) AS registered_count,
+        FROM (
 
-            COUNT(*) AS total_count
+            -- ==================================
+            -- TRAVEL AGENCY
+            -- ==================================
 
-        FROM ca_travelagency ta
+            SELECT
 
-        INNER JOIN corporate_agency ca
-            ON ta.reference_no = ca.corporate_agency_id
-        INNER JOIN super_techno_enterprise ste
-            ON ca.reference_no = ste.super_techno_enterprise_id
+                COUNT(
+                    CASE
+                        WHEN ta.status IN (0, 2, 4) THEN 1
+                    END
+                ) AS pending_count,
 
-        WHERE ste.reference_no = :user_id
+                COUNT(
+                    CASE
+                        WHEN ta.status IN (1, 3) THEN 1
+                    END
+                ) AS registered_count,
+
+                COUNT(*) AS total_count
+
+            FROM ca_travelagency ta
+
+            INNER JOIN corporate_agency ca
+                ON ta.reference_no = ca.corporate_agency_id
+
+            INNER JOIN super_techno_enterprise ste
+                ON ca.reference_no = ste.super_techno_enterprise_id
+
+            INNER JOIN executive_techno_enterprise ete
+                ON ste.reference_no = ete.executive_techno_enterprise_id
+
+            WHERE ste.reference_no = :user_id_1
+
+            UNION ALL
+
+            -- ==================================
+            -- INSTITUTION BRANCH MANAGER
+            -- ==================================
+
+            SELECT
+
+                COUNT(
+                    CASE
+                        WHEN ibm.status IN (0, 2, 4) THEN 1
+                    END
+                ) AS pending_count,
+
+                COUNT(
+                    CASE
+                        WHEN ibm.status IN (1, 3) THEN 1
+                    END
+                ) AS registered_count,
+
+                COUNT(*) AS total_count
+
+            FROM institution_branch_manager ibm
+
+            INNER JOIN institution i
+                ON ibm.reference_no = i.institution_id
+
+            INNER JOIN executive_techno_enterprise ete
+                ON i.reference_no = ete.executive_techno_enterprise_id
+
+            WHERE i.reference_no = :user_id_2
+
+        ) AS combined_counts
+
     ";
 
     $stmt = $conn->prepare($sql);
 
     $stmt->execute([
-        ':user_id' => $userId
+        ':user_id_1' => $userId,
+        ':user_id_2' => $userId
     ]);
 
     $data = $stmt->fetch(PDO::FETCH_ASSOC);
