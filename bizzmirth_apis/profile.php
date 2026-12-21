@@ -29,6 +29,8 @@
         '30' => ['table' => 'sponsor_franchisee', 'id' => 'sponsor_franchisee_id'],
         '31' => ['table' => 'relationship_manager', 'id' => 'relationship_manager_id'],
         '35' => ['table' => 'super_techno_enterprise', 'id' => 'super_techno_enterprise_id'],
+        '34' => ['table' => 'executive_techno_enterprise', 'id' => 'executive_techno_enterprise_id'],
+        '36' => ['table' => 'chief_techno_enterprise', 'id' => 'chief_techno_enterprise_id'],
     ];
 
     if (array_key_exists($userType, $tableMap)) {

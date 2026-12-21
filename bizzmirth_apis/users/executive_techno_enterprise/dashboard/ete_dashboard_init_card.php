@@ -46,6 +46,16 @@
                         AND ca.status IN (1,3)
                     )
                 ) AS te_count,
+                (    SELECT COUNT(*)
+                    FROM institution
+                    WHERE reference_no = :user_id
+                    AND status IN (1,3)
+                ) AS i_count,
+                (    SELECT COUNT(*)
+                    FROM super_techno_enterprise
+                    WHERE reference_no = :user_id
+                    AND status IN (1,3)
+                ) AS ste_count,
 
                 (
                     (
@@ -104,8 +114,14 @@
                 (
                     (
                         SELECT COALESCE(SUM(ete_amount),0)
-                        FROM techno_enterprise_payout
+                        FROM techno_enterprise_payout 
                         WHERE ete_id = :user_id
+                    )
+                    +
+                    (
+                        SELECT COALESCE(SUM(commission_bm_mf_sf),0)
+                        FROM institution_payout
+                        WHERE bm_mf_sf = :user_id
                     )
                     +
                     (
@@ -133,6 +149,13 @@
                         FROM techno_enterprise_payout
                         WHERE ete_id = :user_id AND ete_status=2
                     )
+
+                    +
+                    (
+                        SELECT COALESCE(SUM(commission_bm_mf_sf),0)
+                        FROM institution_payout
+                        WHERE bm_mf_sf = :user_id AND status_bm_mf_sf=2
+                    )
                     +
                     (
                         SELECT COALESCE(SUM(commission_zm),0)
@@ -158,6 +181,12 @@
                         SELECT COALESCE(SUM(ete_amount),0)
                         FROM techno_enterprise_payout
                         WHERE ete_id = :user_id AND ete_status=1
+                    )
+                    +
+                    (
+                        SELECT COALESCE(SUM(commission_bm_mf_sf),0)
+                        FROM institution_payout
+                        WHERE bm_mf_sf = :user_id AND status_bm_mf_sf=1
                     )
                     +
                     (
@@ -191,10 +220,12 @@
             'message' => 'Data fetched successfully',
             'data' => [
                 'te_count' => (int)$data['te_count'],
+                'i_count' => (int)$data['i_count'],
+                'ste_count' => (int)$data['ste_count'],
                 'tc_count' => (int)$data['tc_count'],
                 'cu_count' => (int)$data['cu_count'],
                 'all_earning' => (int)$data['all_earning'],
-                'all_paid_earning' => (int)$data['cu_count'],
+                'all_paid_earning' => (int)$data['all_paid_earning'],
                 'all_pending_earning' => (int)$data['all_pending_earning'],
             ]
         ], JSON_PRETTY_PRINT);
