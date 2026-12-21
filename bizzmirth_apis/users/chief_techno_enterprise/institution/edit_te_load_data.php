@@ -76,7 +76,7 @@ try {
 
     $id = trim((string)($input['id'] ?? ''));
 
-    $edittype = trim((string)($input['edittype'] ?? ''));
+    $edittype = trim((string)($input['edit_type'] ?? ''));
 
     /*
     |--------------------------------------------------------------------------

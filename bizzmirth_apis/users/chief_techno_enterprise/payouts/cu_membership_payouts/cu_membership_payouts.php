@@ -18,14 +18,14 @@ if (!isset($request['userId']) || !isset($request['type'])) {
     exit();
 }
 
-$userId = $request['userId'];
+$userId = $request['user_id'];
 $type = $request['type']; // 'previous', 'next', or 'total'
 
 // Use your fixed values
-$columnDesignation = 'business_development_manager';
-$columnMessage = 'message_bdm';
-$columnCommision = 'commision_bdm';
-$columnStatus = 'status_bdm';
+$columnDesignation = 'cte_id';
+$columnMessage = 'message_cte';
+$columnCommision = 'commision_cte';
+$columnStatus = 'status_cte';
 $tdsPercentage = 2/100; // Exactly as you have
 
 try {

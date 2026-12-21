@@ -12,16 +12,16 @@ $request = json_decode(file_get_contents('php://input'), true);
 
 $TotalYear = $request['year'] ?? null;
 $TotalMonth = $request['month'] ?? null;
-$user_id = $request['userId'] ?? null;
+$user_id = $request['user_id'] ?? null;
 
-$designation = 'business_mentor';
-$commision = 'commision_bdm';
+$designation = 'cte_id';
+$commision = 'commision_cte';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
 
 // Detect message column (same logic)
 
-$messageCol = "message_bdm";
+$messageCol = "message_cte";
 
 
 $response = [
@@ -81,10 +81,10 @@ try {
             ca.created_date,
             ca.status,
             ca.id,
-            ca.message_bdm,
-            ca.message_bdm,
-            ca.commision_bdm,
-            ca.commision_bdm,
+            ca.message_cte,
+            ca.message_cte,
+            ca.commision_cte,
+            ca.commision_cte,
             ca.travel_consultant,
             ca.message_tc,
             ca.commision_tc,

@@ -17,14 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $request = json_decode(file_get_contents('php://input'), true);
 
 // Check for userId
-if (!isset($request['userId'])) {
+if (!isset($request['user_id'])) {
     http_response_code(400);
     echo json_encode(['error' => 'userId is required']);
     exit();
 }
 
-$userId = $request['userId'];
-$columnDesignation = 'business_development_manager'; // Fixed as per your code
+$userId = $request['user_id'];
+$columnDesignation = 'cte_id'; // Fixed as per your code
 
 // Prepare SQL using your exact query
 $sql = "SELECT * FROM `ca_cu_payout` WHERE $columnDesignation = :userId ORDER BY `ca_cu_payout`.`id` DESC";
@@ -42,16 +42,16 @@ if ($stmt->rowCount() > 0) {
         $dt = $dt->format('Y-m-d');
         
         // Message - replace . with <br>
-    $message1 = str_replace('.', ' ', $row['message_bdm']);
+    $message1 = str_replace('.', ' ', $row['message_cte']);
     
     // Amount calculations
     $tdsPercentage = 0.02;
-    $CommAmt  = floatval($row['commision_bdm']);
+    $CommAmt  = floatval($row['commision_cte']);
     $tds = $CommAmt  * $tdsPercentage;
     $totalAmt  = $CommAmt  - $tds;
     
     // Status
-    $statusText  = ($row['status_bdm'] == '1') ? 'Paid' : 'Pending';
+    $statusText  = ($row['status_cte'] == '1') ? 'Paid' : 'Pending';
         
         $payouts[] = [
             'date' => $dt,
