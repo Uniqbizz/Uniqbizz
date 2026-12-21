@@ -54,7 +54,7 @@
             WHERE ste.reference_no = :user_id
             AND ca.status IN (1,3)
             ORDER BY ca.register_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlTE->execute([
@@ -86,7 +86,7 @@
             WHERE ste.reference_no = :user_id
             AND ca.status IN (1,3)
             ORDER BY ca.register_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlF->execute([
@@ -122,7 +122,7 @@
             WHERE ste.reference_no = :user_id
             AND cu.status IN (1,3)
             ORDER BY cu.register_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlCU->execute([
@@ -152,7 +152,7 @@
             FROM techno_enterprise_payout
             WHERE ete_id = :user_id
             ORDER BY created_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlRecruitment->execute([
@@ -182,7 +182,7 @@
             FROM sub_franchisee_payout
             WHERE zonal_manager = :user_id
             ORDER BY created_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlFRecruitment->execute([
@@ -212,7 +212,7 @@
             FROM ca_cu_payout
             WHERE business_development_manager = :user_id
             ORDER BY created_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlCRecruitment->execute([
@@ -242,7 +242,7 @@
             FROM product_payout
             WHERE bdm_id = :user_id
             ORDER BY created_date DESC
-            LIMIT 2
+            
         ");
 
         $sqlBooking->execute([
@@ -268,8 +268,6 @@
         usort($activities, function ($a, $b) {
             return strtotime($b['date']) <=> strtotime($a['date']);
         });
-
-        $activities = array_slice($activities, 0, 5);
 
         echo json_encode([
             'status' => true,
