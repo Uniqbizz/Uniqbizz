@@ -1,6 +1,6 @@
 <?php
 
-include_once(__DIR__ . '/../../../dashboard_user_details.php');
+require '../../../../connect.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 
