@@ -14,7 +14,7 @@ $TotalYear = $request['year'] ?? null;
 $TotalMonth = $request['month'] ?? null;
 $user_id = $request['userId'] ?? null;
 
-$designation = 'business_mentor';
+$designation = 'business_development_manager';
 $commision = 'commision_bdm';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
