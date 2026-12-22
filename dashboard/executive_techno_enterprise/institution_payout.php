@@ -247,7 +247,6 @@
                                                                                 SELECT amount AS payout_amount
                                                                                 FROM $tablename_paid[0]
                                                                                 WHERE user_id = :userId1
-                                                                                AND status = '1'
                                                                             ) AS payout_data
                                                                         ";
 
@@ -995,7 +994,6 @@
                                                             SELECT SUM(amount)
                                                             FROM $tablename_paid[0]
                                                             WHERE user_id = :userId1
-                                                            AND status = '1'
                                                         ), 0)
                                                     ) AS total_payable
                                             ";

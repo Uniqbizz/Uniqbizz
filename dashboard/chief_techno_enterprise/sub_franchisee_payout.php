@@ -198,7 +198,7 @@
                                                                         $amtCal = 'commission_mf';
                                                                         
 
-                                                                        $totalPayout = "SELECT SUM($amtCal) as total_payable FROM sub_franchisee_payout WHERE $userIdCommi = '".$userId."' AND status_mf=1 ";
+                                                                        $totalPayout = "SELECT SUM($amtCal) as total_payable FROM sub_franchisee_payout WHERE $userIdCommi = '".$userId."'";
                                                                         $Payout = $conn -> prepare($totalPayout);
                                                                         $Payout -> execute();
                                                                         $Payout -> setFetchMode(PDO::FETCH_ASSOC);
@@ -620,7 +620,7 @@
                                             $userIdCommi = 'master_franchisee';
                                             $amtCal = 'commission_mf';
                                             
-                                            $totalPayout = "SELECT SUM($amtCal) as total_payable FROM sub_franchisee_payout WHERE $userIdCommi = '".$userId."' AND status_mf=1 ";
+                                            $totalPayout = "SELECT SUM($amtCal) as total_payable FROM sub_franchisee_payout WHERE $userIdCommi = '".$userId."'";
                                             $Payout = $conn -> prepare($totalPayout);
                                             $Payout -> execute();
                                             $Payout -> setFetchMode(PDO::FETCH_ASSOC);

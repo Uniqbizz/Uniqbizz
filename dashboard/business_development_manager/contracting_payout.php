@@ -271,14 +271,12 @@
                                                                                 SELECT paid_amount AS payout_amount
                                                                                 FROM $tablename_paid[0]
                                                                                 WHERE $columnDesignation[0] = :userId1
-                                                                                AND status = '1'
 
                                                                                 UNION ALL
 
                                                                                 SELECT $columnCommision[1] AS payout_amount
                                                                                 FROM $tablename_paid[1]
                                                                                 WHERE $columnDesignation[1] = :userId2
-                                                                                AND $columnStatus[1] = '1'
                                                                             ) AS payout_data
                                                                         ";
 
@@ -1102,14 +1100,12 @@
                                                             SELECT SUM(paid_amount)
                                                             FROM $tablename_paid[0]
                                                             WHERE $columnDesignation[0] = :userId1
-                                                            AND status = '1'
                                                         ), 0)
                                                         +
                                                         COALESCE((
                                                             SELECT SUM($columnCommision[1])
                                                             FROM $tablename_paid[1]
                                                             WHERE $columnDesignation[1] = :userId2
-                                                            AND $columnStatus[1] = '1'
                                                         ), 0)
                                                     ) AS total_payable
                                             ";

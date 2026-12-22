@@ -290,28 +290,24 @@
                                                                                 SELECT SUM($columnCommision[0]) AS total_payable
                                                                                 FROM $tablename[0]
                                                                                 WHERE $columnDesignation[0] = :userId
-                                                                                AND $columnStatus[0] = '1'
 
                                                                                 UNION ALL
 
                                                                                 SELECT SUM($columnCommision[1]) AS total_payable
                                                                                 FROM $tablename[1]
                                                                                 WHERE $columnDesignation[1] = :userId
-                                                                                AND $columnStatus[1] = '1'
 
                                                                                 UNION ALL
 
                                                                                 SELECT SUM($columnCommision[2]) AS total_payable
                                                                                 FROM $tablename[2]
                                                                                 WHERE $columnDesignation[2] = :userId
-                                                                                AND $columnStatus[2] = '1'
 
                                                                                 UNION ALL
 
                                                                                 SELECT SUM($columnCommision[3]) AS total_payable
                                                                                 FROM $tablename[3]
                                                                                 WHERE $columnDesignation[3] = :userId
-                                                                                AND $columnStatus[3] = '1'
                                                                             ) AS payout_data
                                                                         ");
 
@@ -1213,28 +1209,28 @@
                                                     SELECT SUM($columnCommision[0]) AS total_payable
                                                     FROM $tablename[0]
                                                     WHERE $columnDesignation[0] = :userId0
-                                                    AND $columnStatus[0] = '1'
+                                                    
 
                                                     UNION ALL
 
                                                     SELECT SUM($columnCommision[1]) AS total_payable
                                                     FROM $tablename[1]
                                                     WHERE $columnDesignation[1] = :userId1
-                                                    AND $columnStatus[1] = '1'
+                                                    
 
                                                     UNION ALL
 
                                                     SELECT SUM($columnCommision[2]) AS total_payable
                                                     FROM $tablename[2]
                                                     WHERE $columnDesignation[2] = :userId2
-                                                    AND $columnStatus[2] = '1'
+                                                    
 
                                                     UNION ALL
 
                                                     SELECT SUM($columnCommision[3]) AS total_payable
                                                     FROM $tablename[3]
                                                     WHERE $columnDesignation[3] = :userId3
-                                                    AND $columnStatus[3] = '1'
+                                                    
                                                 ) AS payout_data
                                             ");
 

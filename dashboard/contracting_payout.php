@@ -186,7 +186,7 @@
                                                                             </p>
                                                                         </div>
                                                                         <?php 
-                                                                            $totalPayout = "SELECT SUM(comm_amt) as total_payable FROM ca_payout WHERE  business_consultant = '".$userId."' AND status = '1' ";
+                                                                            $totalPayout = "SELECT SUM(comm_amt) as total_payable FROM ca_payout WHERE  business_consultant = '".$userId."' ";
                                                                             $Payout = $conn -> prepare($totalPayout);
                                                                             $Payout -> execute();
                                                                             $Payout -> setFetchMode(PDO::FETCH_ASSOC);
@@ -643,7 +643,7 @@
                                         <p class="font-size-18 pt-3">Total Payout<span class="fw-bold font-size-12 date-layout layout-1"><?php echo "$date" ?></span></p>
                                         <div class="d-flex">
                                             <?php 
-                                                $totalPayout = "SELECT SUM(comm_amt) as total_payable FROM ca_payout WHERE business_consultant = '".$userId."' AND status='1'";
+                                                $totalPayout = "SELECT SUM(comm_amt) as total_payable FROM ca_payout WHERE business_consultant = '".$userId."'";
                                                 $Payout = $conn -> prepare($totalPayout);
                                                 $Payout -> execute();
                                                 $Payout -> setFetchMode(PDO::FETCH_ASSOC);

@@ -155,12 +155,10 @@ if($caNames -> rowCount()>0){
                                     <table class="orderTable text-center" style="padding-bottom:5px; margin:0px; border:1px solid #DDDDDD;">
                                         <thead>
                                             <tr class="tableHead" style="border-bottom: 1px solid #DDDDDD">
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Date</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px;" class="rowHeading">Payout Details</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Amount</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">TDS</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Total Payable</th>
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Status</th>
                                             </tr>
                                         </thead>
                                         <tbody>

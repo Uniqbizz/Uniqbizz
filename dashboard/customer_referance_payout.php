@@ -209,11 +209,11 @@
                                                                     </div>
                                                                     <?php 
                                                                          $query = "
-                                                                            SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' AND status = :status
+                                                                            SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."'
                                                                         ";
 
                                                                         $stmt = $conn->prepare($query);
-                                                                        $stmt->execute(['status' => '1']);
+                                                                        $stmt->execute();
                                                                         $stmt->setFetchMode(PDO::FETCH_ASSOC);
 
                                                                         $totalPayout = 0;
@@ -692,11 +692,11 @@
                                     <div class="d-flex">
                                         <?php
                                             $query = "
-                                                SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' AND status = :status
+                                                SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' 
                                             ";
 
                                             $stmt = $conn->prepare($query);
-                                            $stmt->execute(['status' => '1']);
+                                            $stmt->execute();
                                             $stmt->setFetchMode(PDO::FETCH_ASSOC);
 
                                             $totalPayout = 0;
