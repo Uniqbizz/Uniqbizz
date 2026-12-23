@@ -27,8 +27,32 @@ try {
     // 2. USER DETAILS (SESSION)
     // ==========================================
 
-    $reference_no = $userId;
-    $registrant = trim($userFname . ' ' . $userLname);
+    $reference_no = $request_data['user_id'];
+    // ==========================================
+    // CHECK CTE
+    // ==========================================
+
+    $checkStmt = $conn->prepare("
+        SELECT 1
+        FROM chief_techno_enterprise
+        WHERE chief_techno_enterprise_id = :cte_id
+        LIMIT 1
+    ");
+
+    $checkStmt->execute([
+        ':cte_id' => $reference_no
+    ]);
+
+    if (!$checkStmt->fetchColumn()) {
+        echo json_encode([
+            'status' => true,
+            'count' => 0,
+            'data' => [],
+            'message' => 'CTE not found'
+        ], JSON_PRETTY_PRINT);
+        exit;
+    }
+    $registrant = trim($request_data['user_fname'] . ' ' . $request_data['user_lname']);
 
     if (empty($reference_no)) {
         throw new Exception('User session not found.');
@@ -39,8 +63,8 @@ try {
     // executive_techno_enterprise
     // ==========================================
 
-    $firstname = $request_data['firstname'] ?? '';
-    $lastname = $request_data['lastname'] ?? '';
+    $firstname = $request_data['first_name'] ?? '';
+    $lastname = $request_data['last_name'] ?? '';
     $father_spouse_name = $request_data['father_spouse_name'] ?? '';
     $email = $request_data['email'] ?? '';
 
@@ -60,7 +84,7 @@ try {
     $state = $request_data['state'] ?? '';
     $city = $request_data['city'] ?? '';
 
-    $pincode = $request_data['pincode'] ?? '';
+    $pincode = $request_data['pin_code'] ?? '';
     $address = $request_data['address'] ?? '';
 
     // ==========================================

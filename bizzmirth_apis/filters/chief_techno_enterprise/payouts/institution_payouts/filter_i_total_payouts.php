@@ -50,7 +50,7 @@
         exit;
     }
 
-    $designation = 'employee';
+    $designation = 'employees';
     $commision = 'commission_emp';
 
     $response = [

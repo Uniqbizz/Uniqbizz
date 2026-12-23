@@ -54,7 +54,7 @@
         exit;
     }
 
-    $columnDesignation = 'employee'; // Fixed as per your code
+    $columnDesignation = 'employees'; // Fixed as per your code
 
     // Prepare SQL with date filtering
     $sql = "SELECT * FROM `institution_payout` WHERE $columnDesignation = :userId";

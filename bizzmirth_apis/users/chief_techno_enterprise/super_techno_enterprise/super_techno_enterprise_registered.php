@@ -68,8 +68,6 @@ try {
         WHERE ste.reference_no = :user_id
         AND ca.status IN (1,3)
 
-        $whereDateCA
-
         
         ORDER BY register_date DESC
     ";

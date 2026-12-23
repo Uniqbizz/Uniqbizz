@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $request = json_decode(file_get_contents('php://input'), true);
 
 // Validate required parameters
-if (!isset($request['userId']) || !isset($request['type'])) {
+if (!isset($request['user_id']) || !isset($request['type'])) {
     http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Missing required parameters']);
     exit();

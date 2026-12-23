@@ -37,9 +37,9 @@ try {
     }
 
     $id = trim($postData['id'] ?? '');
-    $edittype = trim($postData['tc_type'] ?? '');
+    $edittype = trim($postData['edit_type'] ?? '');
 
-    if ($id === '' || $edittype) {
+    if ($id == '' || $edittype == '') {
 
         echo json_encode([
             'status' => false,

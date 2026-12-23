@@ -11,7 +11,7 @@
 
     $request = json_decode(file_get_contents('php://input'), true);
 
-    if (!$request || !isset($request['userId'])) {
+    if (!$request || !isset($request['user_id'])) {
         echo json_encode([
             'status'=>'error',
             'message'=>'Missing userId'
@@ -19,7 +19,7 @@
         exit;
     }
 
-    $userId   = $request['userId'];
+    $userId   = $request['user_id'];
      // ==========================================
     // 5. CHECK cte ID
     // ==========================================

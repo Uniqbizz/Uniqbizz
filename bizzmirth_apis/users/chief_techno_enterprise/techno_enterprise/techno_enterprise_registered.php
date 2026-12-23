@@ -73,8 +73,6 @@ try {
             AND ca.status IN (1,3)
             AND ste.status IN (1,3)
             AND ete.status IN (1,3)
-
-            $whereDateCA
         )
 
         

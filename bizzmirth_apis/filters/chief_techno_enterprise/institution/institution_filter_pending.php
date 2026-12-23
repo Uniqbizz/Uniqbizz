@@ -121,19 +121,16 @@ try {
 
             te.deleted_date,
 
-            ste.firstname AS ref_firstname,
-            ste.lastname AS ref_lastname,
-            ste.executive_techno_enterprise_id,
+            ete.firstname AS ref_firstname,
+            ete.lastname AS ref_lastname,
+            ete.executive_techno_enterprise_id,
 
             'institution' AS source_table
 
         FROM executive_techno_enterprise ete
 
-        INNER JOIN super_techno_enterprise ste
-            ON ste.reference_no = ete.executive_techno_enterprise_id
-
         INNER JOIN institution te
-            ON te.reference_no = ste.super_techno_enterprise_id
+            ON te.reference_no = ete.executive_techno_enterprise_id
 
         WHERE ete.reference_no = :cte_id
 

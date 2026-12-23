@@ -52,7 +52,7 @@
     $year     = trim($request['year'] ?? '');
     $month    = trim($request['month'] ?? '');
 
-    $columnDesignation = 'employee';
+    $columnDesignation = 'employees';
     $columnMessage     = 'message_emp';
     $columnCommision   = 'commission_emp';
     $columnStatus      = 'status_emp';

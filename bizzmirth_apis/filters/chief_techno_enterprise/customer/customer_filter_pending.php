@@ -164,7 +164,7 @@ try {
             c.email,
             c.added_on,
             c.status,
-            c.delcted_date,
+            c.deleted_date,
 
             ibr.institution_branch_manager_id AS reference_id,
             ibr.firstname AS ref_firstname,
@@ -206,9 +206,9 @@ try {
             c.email,
             c.added_on,
             c.status,
-            c.delcted_date,
+            c.deleted_date,
 
-            tc.technological_consultant_id AS reference_id,
+            tc.ca_travelagency_id AS reference_id,
             tc.firstname AS ref_firstname,
             tc.lastname AS ref_lastname,
 
@@ -222,14 +222,14 @@ try {
         INNER JOIN super_techno_enterprise ste
             ON ste.reference_no = ete.executive_techno_enterprise_id
 
-        INNER JOIN techno_enterprise te
+        INNER JOIN corporate_agency te
             ON te.reference_no = ste.super_techno_enterprise_id
 
-        INNER JOIN techno_consultant tc
-            ON tc.reference_no = te.technological_enterprise_id
+        INNER JOIN ca_travelagency tc
+            ON tc.reference_no = te.corporate_agency_id
 
         INNER JOIN ca_customer c
-            ON c.ta_reference_no = tc.technological_consultant_id
+            ON c.ta_reference_no = tc.ca_travelagency_id
 
         WHERE cte.chief_techno_enterprise_id = :cte_id
 
