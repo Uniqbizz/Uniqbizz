@@ -54,7 +54,7 @@ try {
     // 3. VALIDATE USER ID
     // ==========================================
 
-    $userId = trim($postData['userId'] ?? '');
+    $userId = trim($postData['user_id'] ?? '');
 
     if ($userId === '') {
 

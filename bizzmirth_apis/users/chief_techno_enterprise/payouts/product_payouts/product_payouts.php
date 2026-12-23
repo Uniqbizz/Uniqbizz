@@ -6,7 +6,7 @@ header('Content-Type: application/json');
 
 // Get request parameters
 $request = json_decode(file_get_contents('php://input'), true);
-$userId = $request['userId'] ?? null;
+$userId = $request['user_id'] ?? null;
 $month = isset($request['month']) ? (int)$request['month'] : null; // force int
 $year = isset($request['year']) ? (int)$request['year'] : null;
 $action = $request['action'] ?? '';
@@ -30,8 +30,8 @@ function truncateToTwoDecimals($num)
 try {
     // Determine user type and corresponding fields (same logic as your original code)
     
-    $userIdCommi = 'bdm_id';
-    $amtCal = 'bdm_amt';
+    $userIdCommi = 'bch_id';
+    $amtCal = 'bch_amt';
     
     // Determine date ranges based on action
     if ($action === 'previous') {
@@ -109,9 +109,9 @@ try {
 
         // Determine payout details based on user type (same as original)
         
-        $message = $row['bdm' . '_mess'];
-        $amt = $row['bdm' . '_amt'];
-        $status = $row['bdm' . '_status'];
+        $message = $row['bch' . '_mess'];
+        $amt = $row['bch' . '_amt'];
+        $status = $row['bch' . '_status'];
 
         $tds = $amt * $tdsPercentage;
         $total = truncateToTwoDecimals($amt - $tds);

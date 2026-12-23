@@ -23,14 +23,14 @@ try {
     }
 
     if (
-        !isset($requestData['userId']) ||
-        !is_string($requestData['userId']) ||
-        trim($requestData['userId']) === ''
+        !isset($requestData['user_id']) ||
+        !is_string($requestData['user_id']) ||
+        trim($requestData['user_id']) === ''
     ) {
         throw new Exception("User ID is required.");
     }
 
-    $userId = trim($requestData['userId']);
+    $userId = trim($requestData['user_id']);
 
 $sql = $conn->prepare("
         SELECT

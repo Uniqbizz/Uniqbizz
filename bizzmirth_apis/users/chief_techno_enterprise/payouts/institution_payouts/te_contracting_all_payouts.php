@@ -17,14 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $request = json_decode(file_get_contents('php://input'), true);
 
 // Check for userId
-if (!isset($request['userId'])) {
+if (!isset($request['user_id'])) {
     http_response_code(400);
     echo json_encode(['error' => 'Missing params']);
     exit();
 }
 
-$userId = $request['userId'];
-$columnDesignation = 'bm_mf_sf'; // Fixed as per your code
+$userId = $request['user_id'];
+$columnDesignation = 'employees'; // Fixed as per your code
 
 // Prepare SQL using your exact query
 $sql = "SELECT * FROM `institution_payout` WHERE $columnDesignation = :userId ORDER BY `institution_payout`.`id` DESC";
@@ -42,16 +42,16 @@ if ($stmt->rowCount() > 0) {
         $dt = $dt->format('Y-m-d');
         
         // Message - replace . with <br>
-    $message1 = str_replace('.', ' ', $row['message_bm_mf_sf']);
+    $message1 = str_replace('.', ' ', $row['message_emp']);
     
     // Amount calculations
     $tdsPercentage = 0.02;
-    $CommAmt  = floatval($row['commission_bm_mf_sf']);
+    $CommAmt  = floatval($row['commission_emp']);
     $tds = $CommAmt  * $tdsPercentage;
     $totalAmt  = $CommAmt  - $tds;
     
     // Status
-    $statusText  = ($row['status_bm_mf_sf'] == '1') ? 'Paid' : 'Pending';
+    $statusText  = ($row['status_emp'] == '1') ? 'Paid' : 'Pending';
         
         $payouts[] = [
             'date' => $dt,

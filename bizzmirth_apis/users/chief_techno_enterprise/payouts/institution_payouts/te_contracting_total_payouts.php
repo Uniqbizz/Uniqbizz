@@ -12,14 +12,14 @@ $request = json_decode(file_get_contents('php://input'), true);
 
 $TotalYear = $request['year'] ?? null;
 $TotalMonth = $request['month'] ?? null;
-$user_id = $request['userId'] ?? null;
+$user_id = $request['user_id'] ?? null;
 
-$designation = 'bm_mf_sf';
-$commision = 'commission_bm_mf_sf';
+$designation = 'employees';
+$commision = 'commission_emp';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
 
-$messageCol = "message_bm_mf_sf";
+$messageCol = "message_emp";
 
 $response = [
     'success' => false,
@@ -79,10 +79,10 @@ try {
             ca.status,
             ca.id,
             ca.message_institution,
-            ca.message_bm_mf_sf,
+            ca.message_emp,
             ca.institution_amt_paid,
-            ca.commission_bm_mf_sf,
-            ca.status_bm_mf_sf,
+            ca.commission_emp,
+            ca.status_emp,
             cap.status AS paid_status,
             cap.created_date AS paydate
         FROM institution_payout ca

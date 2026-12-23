@@ -6,7 +6,7 @@ require '../../../../../connect.php';
 
 // Inputs (GET/POST)
 $request = json_decode(file_get_contents('php://input'), true);
-$userId = $request['userId'] ?? null;
+$userId = $request['user_id'] ?? null;
 $tdsPercentage = 0.02; // example: 5% TDS
 
 if (!$userId ) {
@@ -16,7 +16,7 @@ if (!$userId ) {
 
 // Build SQL based on user type
 
-$sql = "SELECT * FROM product_payout WHERE bdm_id = :uid";
+$sql = "SELECT * FROM product_payout WHERE bch_id = :uid";
 
 $stmt = $conn->prepare($sql);
 $stmt->execute([':uid' => $userId]);
@@ -45,9 +45,9 @@ if ($stmt->rowCount() > 0) {
 
         // Amount & message based on user type
         
-        $message = $row['bdm_mess'];
-        $amt = $row['bdm_amt'];
-        $status = $row['bdm_status'];
+        $message = $row['bch_mess'];
+        $amt = $row['bch_amt'];
+        $status = $row['bch_status'];
        
 
         $tds = $amt * $tdsPercentage;

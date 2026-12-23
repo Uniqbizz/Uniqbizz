@@ -5,8 +5,8 @@ header('Content-Type: application/json');
 
 $request = json_decode(file_get_contents('php://input'), true);
 
-$userId = $request['userId'] ?? null;
-$userType = $request['userType'] ?? null;
+$userId = $request['user_id'] ?? null;
+$userType = $request['user_type'] ?? null;
 $month = isset($request['month']) ? (int)$request['month'] : null;
 $year = isset($request['year']) ? (int)$request['year'] : null;
 
@@ -32,7 +32,7 @@ try {
     }
 
     $typeMap = [
-        '34' => ['col' => 'bdm', 'calc' => 'bdm_amt']
+        '36' => ['col' => 'bch', 'calc' => 'bch_amt']
     ];
 
     if (!isset($typeMap[$userType])) {

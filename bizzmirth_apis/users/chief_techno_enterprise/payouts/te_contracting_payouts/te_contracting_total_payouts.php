@@ -12,14 +12,14 @@ $request = json_decode(file_get_contents('php://input'), true);
 
 $TotalYear = $request['year'] ?? null;
 $TotalMonth = $request['month'] ?? null;
-$user_id = $request['userId'] ?? null;
+$user_id = $request['user_id'] ?? null;
 
-$designation = 'ete_id';
-$commision = 'ete_amount';
+$designation = 'cte_id';
+$commision = 'cte_amount';
 
 $isAllTime = empty($TotalYear) && empty($TotalMonth);
 
-$messageCol = "ete_message";
+$messageCol = "cte_message";
 
 $response = [
     'success' => false,
@@ -79,16 +79,16 @@ try {
             ca.status,
             ca.id,
             ca.te_message,
-            ca.ete_message,
+            ca.cte_message,
             ca.te_amount,
-            ca.ete_amount,
-            ca.ete_status,
+            ca.cte_amount,
+            ca.cte_status,
             cap.status AS paid_status,
             cap.date AS paydate
         FROM techno_enterprise_payout ca
         LEFT JOIN techno_enterprise_payout_paid cap 
             ON cap.$designation = ca.$designation 
-            AND cap.ete_id = ca.ete_id
+            AND cap.cte_id = ca.cte_id
         WHERE $where
         ORDER BY ca.created_date DESC
     ";

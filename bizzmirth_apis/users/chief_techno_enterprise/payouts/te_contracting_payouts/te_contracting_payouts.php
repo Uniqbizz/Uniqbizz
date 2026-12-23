@@ -8,24 +8,24 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-// Get request parameters
+// Get request paramcters
 $request = json_decode(file_get_contents('php://input'), true);
 
-// Validate required parameters
-if (!isset($request['userId']) || !isset($request['type'])) {
+// Validate required paramcters
+if (!isset($request['user_id']) || !isset($request['type'])) {
     http_response_code(400);
-    echo json_encode(['status' => 'error', 'message' => 'Missing required parameters']);
+    echo json_encode(['status' => 'error', 'message' => 'Missing required paramcters']);
     exit();
 }
 
-$userId = $request['userId'];
+$userId = $request['user_id'];
 $type = $request['type']; // 'previous', 'next', or 'total'
 
 // Use your fixed values
-$columnDesignation = 'ete_id';
-$columnMessage = 'ete_message';
-$columnCommision = 'ete_amount';
-$columnStatus = 'ete_status';
+$columnDesignation = 'cte_id';
+$columnMessage = 'cte_message';
+$columnCommision = 'cte_amount';
+$columnStatus = 'cte_status';
 $tdsPercentage = 2/100; // Exactly as you have
 
 try {
@@ -42,7 +42,7 @@ try {
         $year = $request['year'];
         $month = $request['month'];
 
-        // Determine period
+        // Dctermine period
         if ($type === 'previous') {
             $date = strtotime("-1 month", strtotime("$year-$month-01"));
             $month = (int)date('n', $date);
@@ -89,7 +89,7 @@ try {
                 FROM techno_enterprise_payout ca
                 LEFT JOIN techno_enterprise_payout_paid cap 
                     ON cap.$columnDesignation = ca.$columnDesignation
-                    AND cap.ete_id = ca.ete_id
+                    AND cap.cte_id = ca.cte_id
                     AND YEAR(cap.date) = ?
                     AND MONTH(cap.date) = ?
                 WHERE ca.$columnDesignation = ? 

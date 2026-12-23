@@ -38,7 +38,7 @@ try {
     }
 
     $id = trim((string)($input['id'] ?? ''));
-    $edittype = trim((string)($input['edittype'] ?? ''));
+    $edittype = trim((string)($input['edit_type'] ?? ''));
 
     if ($id === '' || $edittype === '') {
         http_response_code(400);

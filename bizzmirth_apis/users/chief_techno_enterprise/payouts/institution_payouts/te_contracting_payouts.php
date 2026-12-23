@@ -12,20 +12,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $request = json_decode(file_get_contents('php://input'), true);
 
 // Validate required parameters
-if (!isset($request['userId']) || !isset($request['type'])) {
+if (!isset($request['user_id']) || !isset($request['type'])) {
     http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Missing required parameters']);
     exit();
 }
 
-$userId = $request['userId'];
+$userId = $request['user_id'];
 $type = $request['type']; // 'previous', 'next', or 'total'
 
 // Use your fixed values
-$columnDesignation = 'bm_mf_sf';
-$columnMessage = 'message_bm_mf_sf';
-$columnCommision = 'commission_bm_mf_sf';
-$columnStatus = 'status_bm_mf_sf';
+$columnDesignation = 'employees';
+$columnMessage = 'message_emp';
+$columnCommision = 'commission_emp';
+$columnStatus = 'status_emp';
 $tdsPercentage = 2/100; // Exactly as you have
 
 try {
