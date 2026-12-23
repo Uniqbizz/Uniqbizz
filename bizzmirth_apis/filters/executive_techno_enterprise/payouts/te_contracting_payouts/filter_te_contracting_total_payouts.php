@@ -45,7 +45,7 @@
     if (!$checkStmt->fetchColumn()) {
         echo json_encode([
             "status" => false,
-            "message" => "STE id invalid"
+            "message" => "ETE id invalid"
         ]);
         exit;
     }

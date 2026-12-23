@@ -64,6 +64,22 @@ try {
 
         exit;
     }
+    // Validate user
+    $checkStmt = $conn->prepare("
+        SELECT 1 
+        FROM executive_techno_enterprise 
+        WHERE executive_techno_enterprise_id = :user_ref 
+        LIMIT 1
+    ");
+    $checkStmt->execute([':user_ref' => $eteId]);
+
+    if (!$checkStmt->fetchColumn()) {
+        echo json_encode([
+            "status" => false,
+            "message" => "ETE id invalid"
+        ]);
+        exit;
+    }
 
     // ==========================================
     // 5. SEARCH PARAMETERS
