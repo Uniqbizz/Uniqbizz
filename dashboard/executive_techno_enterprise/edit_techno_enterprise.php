@@ -206,10 +206,10 @@
                             </div>
                         </div>
                         <!-- Card Section 2 -->
-                         <div class="card rounded-4 p-3 border-1">
+                        <div class="card rounded-4 p-3 border-1">
                             <div class="row">
                                 <div class="d-flex gap-2">
-                                    <p class="fw-bolder addTENum">03</p>
+                                    <p class="fw-bolder addTENum">02</p>
                                     <h4 class="fw-bolder text-dark align-content-center">Address Information</h4>
                                 </div>
                                 <div class="col-lg-3 col-md-4 col-sm-6 col-12">
@@ -269,7 +269,7 @@
                         <div class="card rounded-4 p-3 border-1">
                             <div class="row">
                                 <div class="d-flex gap-2">
-                                    <p class="fw-bolder addTENum">02</p>
+                                    <p class="fw-bolder addTENum">03</p>
                                     <h4 class="fw-bolder text-dark align-content-center">Business Information</h4>
                                 </div>
                                 <div class="col-lg-3 col-md-4 col-sm-6 col-12">
