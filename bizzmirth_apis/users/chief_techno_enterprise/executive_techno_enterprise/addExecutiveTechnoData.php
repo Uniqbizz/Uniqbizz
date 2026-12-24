@@ -68,7 +68,7 @@ try {
     $father_spouse_name = $request_data['father_spouse_name'] ?? '';
     $email = $request_data['email'] ?? '';
 
-    $bdate = $request_data['date_of_birth'] ?? '';
+    $bdate = $request_data['dob'] ?? '';
     $gender = $request_data['gender'] ?? '';
 
     $country_code = $request_data['country_code'] ?? '';
@@ -125,7 +125,7 @@ try {
     $nominee_contact_cd = $request_data['nominee_contact_cd'] ?? '';
     $nominee_contact_no = $request_data['nominee_contact_no'] ?? '';
 
-    $nominee_date_of_birth = $request_data['nominee_date_of_birth'] ?? '';
+    $nominee_date_of_birth = $request_data['nominee_dob'] ?? '';
     $nominee_address = $request_data['nominee_address'] ?? '';
 
     // ==========================================
