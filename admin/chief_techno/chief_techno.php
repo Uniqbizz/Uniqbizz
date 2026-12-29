@@ -410,10 +410,10 @@
                                                     <tr>
                                                         <th>CTE Id</th>
                                                         <th>Full Name</th>
-                                                        <th>Reference ID / Name</th>
+                                                        <!-- <th>Reference ID / Name</th> -->
                                                         <th>Phone / Email</th>
                                                         <!-- <th>Branch</th> -->
-                                                        <th>Amt</th>
+                                                        <!-- <th>Amt</th> -->
                                                         <th>Joining Date</th>
                                                         <th>Status</th>
                                                         <th>Action</th>
@@ -455,14 +455,14 @@
                                                             echo '<tr>
                                                                     <td>' . $row['user_id'] . '</td>
                                                                     <td>' . $label . $row['firstname'] . ' ' . $row['lastname'] . '</td>
-                                                                    <td><p class="mb-1">' . $row['reference_no'] . '</p>
+                                                                    <!--<td><p class="mb-1">' . $row['reference_no'] . '</p>
                                                                         <p class="mb-0">' . $row['registrant'] . '</p>
-                                                                    </td>
+                                                                    </td>-->
                                                                     <td>
                                                                         <p class="mb-1">+' . $row['country_code'] . ' ' . $row['contact_no'] . '</p>
                                                                         <p class="mb-0">' . $row['email'] . '</p>
                                                                     </td>
-                                                                    <td>' . $row['paid_amount'] . '</td>
+                                                                    <!--<td>' . $row['paid_amount'] . '</td>-->
                                                                     <td>' . $rdate . '</td>';
 
                                                                 echo'<td><span class="badge text-bg-success">Active</span></td>
@@ -560,10 +560,10 @@
                                                     <tr>
                                                         <th>CTE Id</th>
                                                         <th>Full Name</th>
-                                                        <th>Reference ID / Name</th>
+                                                        <!-- <th>Reference ID / Name</th> -->
                                                         <th>Phone / Email</th>
                                                         <!-- <th>Branch</th> -->
-                                                        <th>Amt</th>
+                                                        <!-- <th>Amt</th> -->
                                                         <th>Joining Date</th>
                                                         <th>Status</th>
                                                         <th>Action</th>
@@ -604,14 +604,14 @@
                                                             echo '<tr>
                                                                     <td>' . $row['chief_techno_enterprise_id'] . '</td>
                                                                     <td>' . $label . $row['firstname'] . ' ' . $row['lastname'] . '</td>
-                                                                    <td><p class="mb-1">' . $row['reference_no'] . '</p>
+                                                                    <!--<td><p class="mb-1">' . $row['reference_no'] . '</p>
                                                                         <p class="mb-0">' . $row['registrant'] . '</p>
-                                                                    </td>
+                                                                    </td>-->
                                                                     <td>
                                                                         <p class="mb-1">+' . $row['country_code'] . ' ' . $row['contact_no'] . '</p>
                                                                         <p class="mb-0">' . $row['email'] . '</p>
                                                                     </td>
-                                                                    <td>' . $row['paid_amount'] . '</td>
+                                                                    <!--<td>' . $row['paid_amount'] . '</td>-->
                                                                     <td>' . $rdate . '</td>';
 
                                                                 echo'<td><span class="badge text-bg-danger">Deactive</span></td>
