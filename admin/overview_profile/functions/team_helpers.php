@@ -9,71 +9,45 @@
 
 function getMemberName($member, $type)
 {
-    //BDM
-    if ($type == 'business_development_manager') {
-
+    if ($type === 'business_development_manager') {
         return trim(
-            (isset($member['name']) ? $member['name'] : '') .
-            ' ' .
-            (isset($member['employee_id']) ? $member['employee_id'] : '')
-        );
-    }
-    //I
-    if ($type == 'institution') {
-
-        return trim(
-            (isset($member['name']) ? $member['name'] : '') .
-            ' ' .
-            (isset($member['institution_id']) ? $member['institution_id'] : '')
+            ($member['name'] ?? '') . ' ' .
+            ($member['employee_id'] ?? '')
         );
     }
 
+    if ($type === 'institution') {
+        return trim(
+            ($member['name'] ?? '') . ' ' .
+            ($member['institution_id'] ?? '')
+        );
+    }
 
-    $firstname = isset($member['firstname'])
-        ? $member['firstname']
+    $idColumns = [
+        'chief_techno_enterprise' => 'chief_techno_enterprise_id',
+        'executive_techno_enterprise' => 'executive_techno_enterprise_id',
+        'super_techno_enterprise' => 'super_techno_enterprise_id',
+        'business_mentor' => 'business_mentor_id',
+        'master_franchisee' => 'master_franchisee_id',
+        'sponsor_franchisee' => 'sponsor_franchisee_id',
+        'corporate_agency' => 'corporate_agency_id',
+        'sub_franchisee' => 'sub_franchisee_id',
+        'travel_consultant' => 'ca_travelagency_id',
+        'institution_branch_manager' => 'institution_branch_manager_id',
+        'customer' => 'ca_customer_id'
+    ];
+
+    $idColumn = $idColumns[$type] ?? '';
+
+    $memberId = $idColumn
+        ? ($member[$idColumn] ?? '')
         : '';
 
-    $lastname = isset($member['lastname'])
-        ? $member['lastname']
-        : '';
-
-
-    $memberId = '';
-    //BM
-    if (isset($member['business_mentor_id'])) {
-        $memberId = $member['business_mentor_id'];
-    }
-    //MF
-    elseif (isset($member['master_franchisee_id'])) {
-        $memberId = $member['master_franchisee_id'];
-    }
-    //SF
-    elseif (isset($member['sponsor_franchisee_id'])) {
-        $memberId = $member['sponsor_franchisee_id'];
-    }
-    //TE/CA
-    elseif (isset($member['corporate_agency_id'])) {
-        $memberId = $member['corporate_agency_id'];
-    }
-    //F
-    elseif (isset($member['sub_franchisee_id'])) {
-        $memberId = $member['sub_franchisee_id'];
-    }
-    //TC
-    elseif (isset($member['ca_travelagency_id'])) {
-        $memberId = $member['ca_travelagency_id'];
-    }
-    //IBR
-    elseif (isset($member['institution_branch_manager_id'])) {
-        $memberId = $member['institution_branch_manager_id'];
-    }
-    //CU
-    elseif (isset($member['ca_customer_id'])) {
-        $memberId = $member['ca_customer_id'];
-    }
-
-
-    return trim($firstname . ' ' . $lastname . ' ' . $memberId);
+    return trim(
+        ($member['firstname'] ?? '') . ' ' .
+        ($member['lastname'] ?? '') . ' ' .
+        $memberId
+    );
 }
 
 
@@ -105,10 +79,63 @@ function getMemberPhone($member)
 |--------------------------------------------------------------------------
 */
 
-function getProfileImage($member)
-{
-    if (!empty($member['profile_pic'])) {
+/*
+|--------------------------------------------------------------------------
+| Get Profile Image
+|--------------------------------------------------------------------------
+*/
 
+function getProfileImage($conn, $member, $type)
+{
+    /*
+    |--------------------------------------------------------------------------
+    | CTE, ETE, STE - Get Image From Documents Table
+    |--------------------------------------------------------------------------
+    */
+
+    $documentTypes = [
+        'chief_techno_enterprise' => 'chief_techno_enterprise_id',
+        'executive_techno_enterprise' => 'executive_techno_enterprise_id',
+        'super_techno_enterprise' => 'super_techno_enterprise_id'
+    ];
+
+    if (isset($documentTypes[$type])) {
+
+        $idColumn = $documentTypes[$type];
+
+        $userId = $member[$idColumn] ?? '';
+
+        if (!empty($userId)) {
+
+            $sql = "
+                SELECT profile_pic
+                FROM documents
+                WHERE user_id = ?
+                AND profile_pic IS NOT NULL
+                AND profile_pic != ''
+                LIMIT 1
+            ";
+
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([$userId]);
+
+            $profilePic = $stmt->fetchColumn();
+
+            if (!empty($profilePic)) {
+                return '../../uploading/' . $profilePic;
+            }
+        }
+
+        return '../../uploading/not_uploaded.png';
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Other Members - Get Image From Their Own Table
+    |--------------------------------------------------------------------------
+    */
+
+    if (!empty($member['profile_pic'])) {
         return '../../uploading/' . $member['profile_pic'];
     }
 
@@ -200,9 +227,15 @@ function getPackageCount(
     $memberType
 ) {
 
-    $packageColumns = array(
+    $packageColumns = [
+
+        'chief_techno_enterprise' => 'bch_id',
 
         'business_development_manager' => 'bdm_id',
+
+        'executive_techno_enterprise' => 'bdm_id',
+
+        'super_techno_enterprise' => 'bm_id',
 
         'business_mentor' => 'bm_id',
 
@@ -221,8 +254,7 @@ function getPackageCount(
         'institution_branch_manager' => 'ta_id',
 
         'customer' => 'cu_id'
-
-    );
+    ];
 
 
     if (!isset($packageColumns[$memberType])) {
