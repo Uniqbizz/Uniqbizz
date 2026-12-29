@@ -203,8 +203,7 @@ try {
             'bank_passbook' => $row['passbook'],
             'payment_proof' => $row['payment_proof'],
 
-            'customer_type' => $row['customer_type'],
-            'country_code' => $row['country_code']
+            'customer_type' => $row['customer_type']
         ]
     ];
 
