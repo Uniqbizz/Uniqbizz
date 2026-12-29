@@ -1,5 +1,48 @@
-
 <?php
+
+$designationMap = [
+
+    // Chief Techno Enterprise
+    'chief_techno_enterprise' => 'cte',
+    'cte' => 'cte',
+    '36' => 'cte',
+
+    // Executive Techno Enterprise
+    'executive_techno_enterprise' => 'ete',
+    'ete' => 'ete',
+    '34' => 'ete',
+
+    // Super Techno Enterprise
+    'super_techno_enterprise' => 'ste',
+    'ste' => 'ste',
+    '35' => 'ste',
+
+    // Techno Enterprise
+    'corporate_agency' => 'te',
+    'te' => 'te',
+    '16' => 'te',
+
+    // Techno Coordinator
+    'ca_travelagency' => 'tc',
+    'tc' => 'tc',
+    '11' => 'tc',
+
+    // Customer
+    'customer' => 'customer',
+    'ca_customer' => 'customer',
+    'cu' => 'customer',
+    '10' => 'customer',
+
+    // Institution
+    'institution' => 'institution',
+    '32' => 'institution',
+
+    // Independent Business Representative
+    'independent_business_representative' => 'ibr',
+    'ibr' => 'ibr',
+    '33' => 'ibr'
+];
+
 
 function renderTeamHierarchy(
     $conn,
@@ -9,23 +52,13 @@ function renderTeamHierarchy(
     $level = 0
 ) {
 
-    /*
-    |--------------------------------------------------------------------------
-    | Stop if hierarchy doesn't exist
-    |--------------------------------------------------------------------------
-    */
+    global $designationMap;
 
     if (!isset($hierarchyConfig[$parentType])) {
         return;
     }
 
     $hasMembers = false;
-
-    /*
-    |--------------------------------------------------------------------------
-    | Get all possible child types
-    |--------------------------------------------------------------------------
-    */
 
     foreach ($hierarchyConfig[$parentType] as $config) {
 
@@ -35,12 +68,7 @@ function renderTeamHierarchy(
         $childType    = $config['type'];
         $title        = $config['title'];
 
-        /*
-        |--------------------------------------------------------------------------
-        | Main Query
-        |--------------------------------------------------------------------------
-        */
-
+        // Main Query
         $sql = "
             SELECT *
             FROM `$table`
@@ -48,21 +76,14 @@ function renderTeamHierarchy(
             AND status = '1'
         ";
 
-        /*
-        |--------------------------------------------------------------------------
-        | Additional Conditions
-        |--------------------------------------------------------------------------
-        */
-
+        // Additional Conditions
         if (
             isset($config['conditions']) &&
             is_array($config['conditions'])
         ) {
-
             foreach ($config['conditions'] as $condition) {
                 $sql .= " AND " . $condition;
             }
-
         }
 
         $sql .= " ORDER BY `$idColumn` ASC";
@@ -72,23 +93,11 @@ function renderTeamHierarchy(
 
         $members = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        /*
-        |--------------------------------------------------------------------------
-        | No Members for this hierarchy type
-        |--------------------------------------------------------------------------
-        */
-
         if (empty($members)) {
             continue;
         }
 
         $hasMembers = true;
-
-        /*
-        |--------------------------------------------------------------------------
-        | Loop Through Members
-        |--------------------------------------------------------------------------
-        */
 
         foreach ($members as $member) {
 
@@ -96,21 +105,37 @@ function renderTeamHierarchy(
 
             /*
             |--------------------------------------------------------------------------
+            | IMPORTANT: Calculate designation colour for EACH member
+            |--------------------------------------------------------------------------
+            */
+
+            $typeKey = strtolower(trim((string)$childType));
+
+            $designationKey = isset($designationMap[$typeKey])
+                ? $designationMap[$typeKey]
+                : 'default';
+
+            $designationClass = 'team-designation-' . $designationKey;
+
+            /*
+            |--------------------------------------------------------------------------
             | Member Details
             |--------------------------------------------------------------------------
             */
 
-            $memberName   = getMemberName($member, $childType);
-            $memberPhone  = getMemberPhone($member);
+            $memberName = getMemberName($member, $childType);
+
+            $memberPhone = getMemberPhone($member);
+
             $profileImage = getProfileImage(
-                                $conn,
-                                $member,
-                                $childType
-                            );
+                $conn,
+                $member,
+                $childType
+            );
 
             /*
             |--------------------------------------------------------------------------
-            | Get Team Count
+            | Team Count
             |--------------------------------------------------------------------------
             */
 
@@ -123,7 +148,7 @@ function renderTeamHierarchy(
 
             /*
             |--------------------------------------------------------------------------
-            | Get Package Count
+            | Package Count
             |--------------------------------------------------------------------------
             */
 
@@ -201,12 +226,12 @@ function renderTeamHierarchy(
 
             <button
                 type="button"
-                class="accordion p-0 team-level-<?php echo (int)$level; ?>"
+                class="accordion p-0 team-member-accordion team-level-<?php echo (int)$level; ?>"
             >
 
-                <div class="card mb-0 rounded-0">
+                <div class="card team-member-card mb-0 <?php echo htmlspecialchars($designationClass, ENT_QUOTES, 'UTF-8'); ?>">
 
-                    <div class="card-body p-2">
+                    <div class="card-body team-member-card-body">
 
                         <div class="row align-items-center">
 
@@ -214,9 +239,9 @@ function renderTeamHierarchy(
 
                             <div class="col-lg-4 col-md-4 col-sm-12 col-12 py-2">
 
-                                <div class="team-profile-img d-flex align-items-center justify-content-around">
+                                <div class="team-profile-img d-flex align-items-center gap-3">
 
-                                    <div class="avatar-md img-thumbnail rounded float-start rounded-circle">
+                                    <div class="team-member-avatar rounded-circle overflow-hidden">
 
                                         <img
                                             src="<?php echo $safeImage; ?>"
@@ -228,24 +253,23 @@ function renderTeamHierarchy(
 
                                     <div>
 
-                                        <a href="#" class="d-block">
+                                        <a href="#" class="d-block text-decoration-none">
 
-                                            <h5 class="fs-5 mb-1">
+                                            <h5 class="team-member-name">
                                                 <?php echo $safeName; ?>
                                             </h5>
 
                                         </a>
 
-                                        <p class="text-muted mb-0">
+                                        <span class="team-member-designation">
                                             <?php echo $safeTitle; ?>
-                                        </p>
+                                        </span>
 
                                     </div>
 
                                 </div>
 
                             </div>
-
 
                             <!-- TEAM COUNT + PACKAGES -->
 
@@ -255,18 +279,20 @@ function renderTeamHierarchy(
 
                                     <div class="col-6 border-end">
 
-                                        <h5 class="mb-1">
+                                        <h5 class="team-member-stat mb-1">
                                             <?php echo (int)$teamCount; ?>
                                         </h5>
 
-                                        <p class="text-muted mb-0">
+                                        <p class="team-member-stat-label mb-0">
 
                                             <?php
-
-                                            echo $childType === 'customer'
+                                            echo in_array(
+                                                $typeKey,
+                                                ['customer', 'ca_customer', 'cu', '10'],
+                                                true
+                                            )
                                                 ? 'Total Referred Customers'
-                                                : 'Total Team Member';
-
+                                                : 'Total Team Members';
                                             ?>
 
                                         </p>
@@ -275,11 +301,11 @@ function renderTeamHierarchy(
 
                                     <div class="col-6">
 
-                                        <h5 class="mb-1">
+                                        <h5 class="team-member-stat mb-1">
                                             <?php echo (int)$packageCount; ?>
                                         </h5>
 
-                                        <p class="text-muted mb-0">
+                                        <p class="team-member-stat-label mb-0">
                                             Total Packages
                                         </p>
 
@@ -289,21 +315,26 @@ function renderTeamHierarchy(
 
                             </div>
 
-
                             <!-- PHONE -->
 
                             <div class="col-lg-2 col-md-2 col-sm-6 col-6 py-2">
 
-                                <h5 class="mb-1">
+                                <h5 class="mb-1" style="font-size:12px;font-weight:700;">
+
+                                    <i
+                                        class="fa fa-phone me-1"
+                                        style="color:var(--designation-color);"
+                                    ></i>
+
                                     Phone No
+
                                 </h5>
 
-                                <p class="text-muted mb-0">
+                                <p class="team-member-phone mb-0">
                                     <?php echo $safePhone; ?>
                                 </p>
 
                             </div>
-
 
                             <!-- VIEW PROFILE -->
 
@@ -314,9 +345,12 @@ function renderTeamHierarchy(
                                     <a
                                         href="#"
                                         onclick='overviewPage(<?php echo $overviewData; ?>); return false;'
-                                        class="btn btn-primary view-btn"
+                                        class="btn team-member-view-btn"
                                     >
+
+                                        <i class="fa fa-eye me-1"></i>
                                         View Profile
+
                                     </a>
 
                                 </div>
@@ -331,18 +365,14 @@ function renderTeamHierarchy(
 
             </button>
 
-
             <!-- CHILD PANEL -->
 
-            <div class="panel">
+            <div class="panel team-member-panel">
 
                 <?php
 
-                /*
-                |--------------------------------------------------------------------------
-                | Recursive Hierarchy
-                |--------------------------------------------------------------------------
-                */
+                // Recursively render children.
+                // Each child calculates its own designation colour.
 
                 renderTeamHierarchy(
                     $conn,
@@ -362,12 +392,9 @@ function renderTeamHierarchy(
 
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | No Members Found
-    |--------------------------------------------------------------------------
-    | Display only at root level.
     |--------------------------------------------------------------------------
     */
 
@@ -392,3 +419,5 @@ function renderTeamHierarchy(
     }
 
 }
+
+?>

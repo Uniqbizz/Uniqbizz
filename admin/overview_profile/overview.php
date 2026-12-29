@@ -443,6 +443,325 @@
                 height: 160px;
             }
         }
+        
+        /* ==========================================
+        TEAM HIERARCHY - DESIGNATION COLOURS
+        ========================================== */
+
+        .team-member-accordion {
+            display: block;
+            width: 100%;
+            padding: 0 !important;
+            margin: 0 0 10px;
+            border: none !important;
+            background: transparent !important;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .team-member-card {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e9edf4 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 3px 12px rgba(30, 45, 75, .045);
+            transition: all .25s ease;
+        }
+
+        /* Vertical gradient colour bar */
+        .team-member-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            border-radius: 12px 0 0 12px;
+            background: var(--designation-gradient);
+        }
+
+        /* Soft colour tint */
+        .team-member-card-body {
+            padding: 16px 16px 16px 22px !important;
+            background: var(--designation-bg);
+            transition: background .25s ease;
+        }
+
+        .team-member-accordion:hover .team-member-card {
+            transform: translateX(3px);
+            box-shadow: 0 7px 20px rgba(30, 45, 75, .10);
+            border-color: var(--designation-color) !important;
+        }
+
+        /* Designation title */
+        .team-member-designation {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            color: var(--designation-color);
+            background: var(--designation-badge-bg);
+            border-radius: 20px;
+            padding: 5px 11px;
+            margin-top: 3px;
+        }
+
+        /* Member name */
+        .team-member-name {
+            color: #25324b;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        /* Count details */
+        .team-member-stat {
+            color: #27344c;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .team-member-stat-label {
+            color: #8791a4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Phone details */
+        .team-member-phone {
+            color: #59657a;
+            font-size: 13px;
+        }
+
+        /* Profile image */
+        .team-member-avatar {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border: 2px solid var(--designation-color);
+            padding: 2px;
+            background: #fff;
+        }
+
+        .team-member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* View button */
+        .team-member-view-btn {
+            background: var(--designation-color) !important;
+            border-color: var(--designation-color) !important;
+            color: #fff !important;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .team-member-view-btn:hover {
+            filter: brightness(.9);
+            transform: translateY(-2px);
+        }
+
+        /* Hierarchy child connector */
+        .team-member-panel {
+            position: relative;
+            margin-left: 25px;
+            padding-left: 18px;
+            border-left: 2px dashed #dce2ed;
+        }
+
+        /* ==========================================
+        INDIVIDUAL DESIGNATION COLOURS
+        ========================================== */
+
+        /* CTE - Chief Techno Enterprise */
+        .team-designation-cte {
+            --designation-color: #7c3aed;
+            --designation-gradient: linear-gradient(180deg, #a78bfa, #6d28d9, #4c1d95);
+            --designation-bg: #faf7ff;
+            --designation-badge-bg: #eee7ff;
+        }
+
+        /* ETE - Executive Techno Enterprise */
+        .team-designation-ete {
+            --designation-color: #2563eb;
+            --designation-gradient: linear-gradient(180deg, #60a5fa, #2563eb, #1e40af);
+            --designation-bg: #f5f9ff;
+            --designation-badge-bg: #e5efff;
+        }
+
+        /* STE - Super Techno Enterprise */
+        .team-designation-ste {
+            --designation-color: #0891b2;
+            --designation-gradient: linear-gradient(180deg, #67e8f9, #0891b2, #155e75);
+            --designation-bg: #f1fcff;
+            --designation-badge-bg: #dff8fc;
+        }
+
+        /* TE - Techno Enterprise */
+        .team-designation-te {
+            --designation-color: #059669;
+            --designation-gradient: linear-gradient(180deg, #6ee7b7, #059669, #065f46);
+            --designation-bg: #f2fcf7;
+            --designation-badge-bg: #dcfce9;
+        }
+
+        /* TC - Techno Coordinator */
+        .team-designation-tc {
+            --designation-color: #d97706;
+            --designation-gradient: linear-gradient(180deg, #fcd34d, #d97706, #92400e);
+            --designation-bg: #fffbf2;
+            --designation-badge-bg: #fff0c9;
+        }
+
+        /* CU - Customer */
+        .team-designation-customer {
+            --designation-color: #db2777;
+            --designation-gradient: linear-gradient(180deg, #f9a8d4, #db2777, #9d174d);
+            --designation-bg: #fff6fa;
+            --designation-badge-bg: #fce7f3;
+        }
+
+        /* Institution */
+        .team-designation-institution {
+            --designation-color: #4f46e5;
+            --designation-gradient: linear-gradient(180deg, #a5b4fc, #4f46e5, #312e81);
+            --designation-bg: #f6f6ff;
+            --designation-badge-bg: #e8e9ff;
+        }
+
+        /* IBR */
+        .team-designation-ibr {
+            --designation-color: #0f766e;
+            --designation-gradient: linear-gradient(180deg, #5eead4, #0f766e, #134e4a);
+            --designation-bg: #f0fdfa;
+            --designation-badge-bg: #ccfbf1;
+        }
+
+        /* Other designation fallback */
+        .team-designation-default {
+            --designation-color: #64748b;
+            --designation-gradient: linear-gradient(180deg, #cbd5e1, #64748b, #334155);
+            --designation-bg: #f8fafc;
+            --designation-badge-bg: #e9eef5;
+        }
+        /* Each member card gets its own designation colour */
+        .team-member-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--designation-border, #e2e8f0) !important;
+            border-left: 4px solid var(--designation-color, #64748b) !important;
+            background: var(--designation-bg, #ffffff) !important;
+            border-radius: 10px !important;
+            transition: all 0.25s ease;
+        }
+
+        /* Vertical gradient bar */
+        .team-member-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(
+                180deg,
+                var(--designation-color),
+                var(--designation-gradient-end)
+            );
+        }
+
+        /* Designation colours */
+        .team-designation-cte {
+            --designation-color: #7c3aed;
+            --designation-gradient-end: #c084fc;
+            --designation-bg: #faf5ff;
+            --designation-border: #e9d5ff;
+        }
+
+        .team-designation-ete {
+            --designation-color: #2563eb;
+            --designation-gradient-end: #60a5fa;
+            --designation-bg: #eff6ff;
+            --designation-border: #bfdbfe;
+        }
+
+        .team-designation-ste {
+            --designation-color: #0891b2;
+            --designation-gradient-end: #67e8f9;
+            --designation-bg: #ecfeff;
+            --designation-border: #a5f3fc;
+        }
+
+        .team-designation-te {
+            --designation-color: #16a34a;
+            --designation-gradient-end: #86efac;
+            --designation-bg: #f0fdf4;
+            --designation-border: #bbf7d0;
+        }
+
+        .team-designation-tc {
+            --designation-color: #d97706;
+            --designation-gradient-end: #fbbf24;
+            --designation-bg: #fffbeb;
+            --designation-border: #fde68a;
+        }
+
+        .team-designation-customer {
+            --designation-color: #db2777;
+            --designation-gradient-end: #f9a8d4;
+            --designation-bg: #fdf2f8;
+            --designation-border: #fbcfe8;
+        }
+
+        .team-designation-institution {
+            --designation-color: #4f46e5;
+            --designation-gradient-end: #a5b4fc;
+            --designation-bg: #eef2ff;
+            --designation-border: #c7d2fe;
+        }
+
+        .team-designation-ibr {
+            --designation-color: #0d9488;
+            --designation-gradient-end: #5eead4;
+            --designation-bg: #f0fdfa;
+            --designation-border: #99f6e4;
+        }
+
+        .team-designation-default {
+            --designation-color: #64748b;
+            --designation-gradient-end: #cbd5e1;
+            --designation-bg: #f8fafc;
+            --designation-border: #e2e8f0;
+        }
+
+        @media(max-width:767px) {
+
+            .team-member-card-body {
+                padding: 13px 12px 13px 17px !important;
+            }
+
+            .team-member-panel {
+                margin-left: 10px;
+                padding-left: 10px;
+            }
+
+            .team-member-avatar {
+                width: 45px;
+                height: 45px;
+                min-width: 45px;
+            }
+
+            .team-member-name {
+                font-size: 13px;
+            }
+        }
 
     </style>
 </head>
