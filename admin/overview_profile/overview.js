@@ -665,20 +665,46 @@ function upgradeHistoryPage(id, ref, userType) {
 
 //comemted for temp reason
 function overviewPage(id, ref, cut, st, ct, message) {
-    if (message == 'business_consultant') {
-        var designation = 'Business Consultant';
-    } else if (message == 'corporate_agency') {
-        var designation = 'Corporate Agency';
-    } else if (message == 'ca_travelagency') {
-        var designation = 'Travel Agency';
-    } else if (message == 'ca_customer') {
-        var designation = 'Customer';
-    } else if (message == 'employees') {
-        var designation = 'Employees';
-    } else if (message == 'business_mentor') {
-        var designation = 'Business Mentor';
-    }
-    window.location.href = 'overview.php?id=' + id + '&ref=' + ref + '&cut=' + cut + '&st=' + st + '&ct=' + ct + '&message=' + message + '&designation=' + designation;
+
+    const designationMap = {
+        business_consultant: 'Business Consultant',
+        business_development_manager: 'Business Development Manager',
+        employees: 'Employees',
+
+        chief_techno_enterprise: 'Chief Techno Enterprise',
+        executive_techno_enterprise: 'Executive Techno Enterprise',
+        super_techno_enterprise: 'Super Techno Enterprise',
+
+        business_mentor: 'Business Mentor',
+        master_franchisee: 'Master Franchisee',
+        sponsor_franchisee: 'Sponsor Franchisee',
+
+        corporate_agency: 'Corporate Agency',
+        sub_franchisee: 'Sub Franchisee',
+
+        institution: 'Institution',
+        institution_branch_manager: 'Institution Branch Manager',
+
+        ca_travelagency: 'Travel Agency',
+        travel_consultant: 'Travel Agency',
+
+        ca_customer: 'Customer',
+        customer: 'Customer'
+    };
+
+    const designation = designationMap[message] || 'User';
+
+    const params = new URLSearchParams({
+        id: id ?? '',
+        ref: ref ?? '',
+        cut: cut ?? '',
+        st: st ?? '',
+        ct: ct ?? '',
+        message: message ?? '',
+        designation: designation
+    });
+
+    window.location.href = 'overview.php?' + params.toString();
 }
 //payment type
 $('#payment_fee').on('change', function () {

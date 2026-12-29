@@ -572,7 +572,7 @@
                     </div>
                     <?php
                         }
-                        } else { ?>
+                        } else if ($DBtable != 'chief_techno_enterprise'){ ?>
                     <div class="row">
                         <div class="col-md-6 col-sm-12">
                             <div class="input-block mb-3">

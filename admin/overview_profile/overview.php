@@ -1,23 +1,65 @@
+
 <?php
 
-session_start();
+    session_start();
 
-if (!isset($_SESSION['username'])) {
-    echo '<script>location.href = "../login.php";</script>';
-}
+    if (!isset($_SESSION['username'])) {
+        echo '<script>location.href = "../login.php";</script>';
+        exit;
+    }
 
-require '../connect.php';
-$date = date('Y');
+    require '../connect.php';
 
-$id = $_GET['id'];
-$ref = $_GET['ref'];
-$tamount='';
-$initial_inv='';
-$DBtable = $_GET['message'];
-$designation = $_GET['designation'];
+    $date = date('Y');
 
-include 'config/overview.php';
+    $rawId = trim($_GET['id'] ?? '');
+
+    $ref = trim($_GET['ref'] ?? '');
+    $cut = trim($_GET['cut'] ?? '');
+    $st = trim($_GET['st'] ?? '');
+    $ct = trim($_GET['ct'] ?? '');
+
+    $DBtable = trim($_GET['message'] ?? '');
+    $designation = trim($_GET['designation'] ?? '');
+
+    $tamount = '';
+    $initial_inv = '';
+
+    // ==========================================
+    // HANDLE COMMA-SEPARATED ID FORMAT
+    // ==========================================
+
+    if ($DBtable === '' && strpos($rawId, ',') !== false) {
+
+        $idParts = explode(',', $rawId);
+
+        $id = trim($idParts[0] ?? '');
+
+        $ref = trim($idParts[1] ?? $ref);
+        $cut = trim($idParts[2] ?? $cut);
+        $st = trim($idParts[3] ?? $st);
+        $ct = trim($idParts[4] ?? $ct);
+
+        $DBtable = trim($idParts[5] ?? '');
+
+    } else {
+
+        $id = $rawId;
+
+    }
+
+    // ==========================================
+    // VALIDATE PROFILE TYPE
+    // ==========================================
+
+    if ($id === '' || $DBtable === '') {
+        die('Invalid or unsupported profile type. Profile ID or message parameter is missing.');
+    }
+
+    include 'config/overview.php';
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
