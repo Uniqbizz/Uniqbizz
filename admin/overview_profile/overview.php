@@ -292,6 +292,158 @@
         .position {
             position: relative;
         }
+        /* =========================================
+        PREMIUM DOCUMENT VERIFICATION SECTION
+        ========================================= */
+
+        .document-section {
+            padding: 24px;
+            background: #f6f8fc;
+            border: 1px solid #e9edf5;
+            border-radius: 18px;
+        }
+
+        .document-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .document-section-header h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #202b45;
+            margin: 0;
+        }
+
+        .document-section-header p {
+            color: #8993a8;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .document-card {
+            background: #fff;
+            border: 1px solid #e8ecf3;
+            border-radius: 15px;
+            padding: 16px;
+            height: 100%;
+            transition: all .25s ease;
+            box-shadow: 0 3px 12px rgba(30, 45, 75, .035);
+        }
+
+        .document-card:hover {
+            transform: translateY(-4px);
+            border-color: #b9c9f5;
+            box-shadow: 0 10px 25px rgba(30, 45, 75, .09);
+        }
+
+        .document-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            min-height: 35px;
+        }
+
+        .document-card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #34415c;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            margin: 0;
+        }
+
+        .document-card-title i {
+            color: #536de8;
+            font-size: 17px;
+        }
+
+        .document-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: #536de8;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        .document-download:hover {
+            background: #536de8;
+            color: #fff;
+        }
+
+        .document-preview {
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            background: #f7f8fc;
+            border: 1px solid #edf0f5;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .document-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+            transition: transform .3s ease;
+        }
+
+        .document-card:hover .document-preview img {
+            transform: scale(1.035);
+        }
+
+        .document-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            color: #16a36a;
+            background: #e9f9f1;
+            border-radius: 20px;
+            padding: 5px 9px;
+            margin-top: 12px;
+        }
+
+        .document-status.missing {
+            color: #8b93a5;
+            background: #f0f2f6;
+        }
+
+        @media (max-width: 576px) {
+            .document-section {
+                padding: 14px;
+            }
+
+            .document-card {
+                padding: 12px;
+            }
+
+            .document-preview {
+                height: 160px;
+            }
+        }
+
     </style>
 </head>
 

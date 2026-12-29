@@ -711,224 +711,402 @@
                     </div>
                 </div>
 
-                <?php if ($DBtable == 'corporate_agency' || $DBtable == 'ca_travelagency' || $DBtable == 'ca_customer') { ?>
-                    <div class="row py-3">
-                        <div class="col-lg-12" id="paymentMode">
-                            <label>Payment Mode: <span class="ms-2">
-                                    <?php
-                                    if ($payment_mode == "cash") {
-                                        echo 'Cash';
-                                    } else if ($payment_mode == "cheque") {
-                                        echo 'Cheque';
-                                    } else if ($payment_mode == "online") {
-                                        echo 'UPI/NEFT';
-                                    } else if ($payment_mode == "FOC") {
-                                        echo 'Free';
-                                    }
-                                    ?>
-                                </span></label>
-                            <div class='d-none'>
-                                <input type="radio" id="cashPayment" class="form-check-input payment" name="payment" value="cash" <?php if ($payment_mode == "cash") {
-                                                                                                                                        echo 'checked';
-                                                                                                                                    } ?> disabled>
-                                <label for="cashPayment">Cash</label>
-                                <input type="radio" id="chequePayment" class="form-check-input payment ms-2" name="payment" value="cheque" <?php if ($payment_mode == "cheque") {
-                                                                                                                                                echo 'checked';
-                                                                                                                                            } ?> disabled>
-                                <label for="chequePayment">Cheque</label>
-                                <input type="radio" id="onlinePayment" class="form-check-input payment ms-2" name="payment" value="online" <?php if ($payment_mode == "online") {
-                                                                                                                                                echo 'checked';
-                                                                                                                                            } ?> disabled>
-                                <label for="onlinePayment">UPI/NEFT</label>
+                
+                <?php
+                    $isNewUserType = in_array((string)$user_type, ['34', '35', '36'], true);
+                    $isPaymentTable = in_array($DBtable, [
+                        'corporate_agency',
+                        'ca_travelagency',
+                        'ca_customer'
+                    ], true);
+
+                    $uploadPath = '../../uploading/';
+                    $defaultPreview = $uploadPath . 'not_uploaded.png';
+                ?>
+
+                <!-- ==========================================
+                    PAYMENT DETAILS
+                ========================================== -->
+
+                <?php if ($isPaymentTable) { ?>
+
+                    <div class="document-section mt-4">
+
+                        <div class="document-section-header">
+                            <div>
+                                <h4><i class="fa fa-credit-card me-2" style="color:#536de8;"></i>Payment Information</h4>
+                                <p>Payment mode and transaction details.</p>
                             </div>
                         </div>
 
-                        <div class="col-lg-12 d-none" id="chequeOpt" style="display:flex; justify-content: space-between;">
-                            <div class="col-lg-3 ">
-                                <div class="input-block">
-                                    <label for="chequeNo">Cheque No: <span class="ms-2"><?php echo $cheque_no; ?></span></label>
-                                    <!-- <input type="text" class="form-control" id="chequeNo" placeholder="Enter Cheque Number" value="<?php echo $cheque_no; ?>" readonly> -->
+                        <div class="row g-4">
+
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="document-card">
+                                    <div class="document-card-header">
+                                        <div class="document-card-title">
+                                            <i class="fa fa-money"></i> Payment Mode
+                                        </div>
+                                    </div>
+                                    <h5 class="mb-0">
+                                        <?php
+                                        if ($payment_mode == "cash") {
+                                            echo 'Cash';
+                                        } elseif ($payment_mode == "cheque") {
+                                            echo 'Cheque';
+                                        } elseif ($payment_mode == "online") {
+                                            echo 'UPI/NEFT';
+                                        } elseif ($payment_mode == "FOC") {
+                                            echo 'Free';
+                                        } else {
+                                            echo '-';
+                                        }
+                                        ?>
+                                    </h5>
                                 </div>
                             </div>
 
-                            <div class="col-lg-3 ">
-                                <div class="input-block">
-                                    <label for="chequeDate">Cheque Date: <span class="ms-2"><?php echo $cheque_date; ?></span></label>
-                                    <!-- <input type="text" class="form-control" id="chequeDate" placeholder="Enter Date On Cheque" value="<?php echo $cheque_date; ?>" readonly> -->
-                                </div>
-                            </div>
+                            <?php if ($payment_mode == 'cheque') { ?>
 
-                            <div class="col-lg-3 ">
-                                <div class="input-block">
-                                    <label for="bankName">Bank Name: <span class="ms-2"><?php echo $bank_name; ?></span></label>
-                                    <!-- <input type="text" class="form-control" id="bankName" placeholder="Enter your Bank Name" value="<?php echo $bank_name; ?>" readonly> -->
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <div class="document-card">
+                                        <div class="document-card-title mb-3">
+                                            <i class="fa fa-file-text"></i> Cheque Number
+                                        </div>
+                                        <h5><?php echo htmlspecialchars($cheque_no ?? '', ENT_QUOTES, 'UTF-8'); ?></h5>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <div class="col-lg-12 d-none" id="onlineOpt" style="display:flex; justify-content: space-between;">
-                            <div class="col-lg-8">
-                                <div class="input-block">
-                                    <label for="transactionNo">Transaction No: <span class="ms-2"><?php echo $transaction_no; ?></span></label>
-                                    <!-- <input type="text" class="form-control" id="transactionNo" placeholder="Enter your Transaction No." value="<?php echo $transaction_no; ?>" readonly> -->
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <div class="document-card">
+                                        <div class="document-card-title mb-3">
+                                            <i class="fa fa-calendar"></i> Cheque Date
+                                        </div>
+                                        <h5><?php echo htmlspecialchars($cheque_date ?? '', ENT_QUOTES, 'UTF-8'); ?></h5>
+                                    </div>
                                 </div>
-                            </div>
+
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <div class="document-card">
+                                        <div class="document-card-title mb-3">
+                                            <i class="fa fa-university"></i> Bank Name
+                                        </div>
+                                        <h5><?php echo htmlspecialchars($bank_name ?? '', ENT_QUOTES, 'UTF-8'); ?></h5>
+                                    </div>
+                                </div>
+
+                            <?php } ?>
+
+                            <?php if ($payment_mode == 'online') { ?>
+
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <div class="document-card">
+                                        <div class="document-card-title mb-3">
+                                            <i class="fa fa-exchange"></i> Transaction Number
+                                        </div>
+                                        <h5><?php echo htmlspecialchars($transaction_no ?? '', ENT_QUOTES, 'UTF-8'); ?></h5>
+                                    </div>
+                                </div>
+
+                            <?php } ?>
+
                         </div>
                     </div>
+
                 <?php } ?>
 
-                <div class="row mt-3">
-                    <div class="col-md-6 col-sm-12">
-                        <div class="mb-0">
-                            <label for="file1">
-                                <b>PROFILE</b>
-                                <a href="<?php echo '../../uploading/' . $profile_pic; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                </a>
-                            </label><br />
-                        </div>
-                        <div id="preview1">
-                            <div id="image_preview1">
-                                <?php
-                                if ($profile_pic == '') {
-                                    echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre1">';
-                                } else {
-                                    echo '<img src="../../uploading/' . $profile_pic . '" alt="Preview" id="img_pre1">';
-                                }
-                                ?>
-                            </div>
-                        </div>
-                    </div>
-                    <?php if (!in_array($user_type, ['34', '35', '36'])) { ?>
-                    <div class="col-md-6 col-sm-12 ">
-                        <div class="mb-0">
-                            <label for="file2">
-                                <b>AADHAR CARD</b>
-                                <a href="<?php echo '../../uploading/' . $aadhar_card; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                </a>
-                            </label><br />
-                        </div>
-                        <div id="preview2">
-                            <div id="image_preview2">
-                                <?php
-                                if ($aadhar_card == '') {
-                                    echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre2">';
-                                } else {
-                                    echo '<img src="../../uploading/' . $aadhar_card . '" alt="Preview" id="img_pre2">';
-                                }
-                                ?>
-                            </div>
-                        </div>
-                    </div>
-                    <?php } ?>
-                </div>
-                <?php if (!in_array($user_type, ['34', '35', '36'])) { ?>
-                <div class="row mt-4">
-                    <div class="col-md-6 col-sm-12">
-                        <div class="mb-0">
-                            <label for="file3">
-                                <b>PAN CARD</b>
-                                <a href="<?php echo '../../uploading/' . $pan_card; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                </a>
-                            </label><br />
-                        </div>
-                        <div id="preview3">
-                            <div id="image_preview3">
-                                <?php
-                                if ($pan_card == '') {
-                                    echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre3">';
-                                } else {
-                                    echo '<img src="../../uploading/' . $pan_card . '" alt="Preview" id="img_pre3">';
-                                }
-                                ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <div class="mb-0">
-                            <label for="file4">
-                                <b>BANK PASSBOOK</b>
-                                <a href="<?php echo '../../uploading/' . $bank_passbook; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                </a>
-                            </label><br />
-                        </div>
-                        <div id="preview4">
-                            <div id="image_preview4">
-                                <?php
-                                if ($bank_passbook == '') {
-                                    echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre4">';
-                                } else {
-                                    echo '<img src="../../uploading/' . $bank_passbook . '" alt="Preview" id="img_pre4">';
-                                }
-                                ?>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="row mt-4 mb-2">
-                    <div class="col-md-6 col-sm-12">
-                        <div class="mb-0">
-                            <label for="file5">
-                                <b>VOTING CARD</b>
-                                <a href="<?php echo '../../uploading/' . $voting_card; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                </a>
-                            </label><br />
-                        </div>
-                        <div id="preview5">
-                            <div id="image_preview5">
-                                <?php
-                                if ($voting_card == '') {
-                                    echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre5">';
-                                } else {
-                                    echo '<img src="../../uploading/' . $voting_card . '" alt="Preview" id="img_pre5">';
-                                }
-                                ?>
+                <!-- ==========================================
+                    PROFILE DOCUMENTS
+                ========================================== -->
+
+                <?php
+
+                    $profileDocuments = [
+                        [
+                            'title' => 'Profile',
+                            'field' => 'profile_pic',
+                            'file_id' => 'file1',
+                            'preview_id' => 'preview1',
+                            'image_id' => 'img_pre1',
+                            'icon' => 'fa-user'
+                        ]
+                    ];
+
+                    if (!$isNewUserType) {
+
+                        $profileDocuments[] = [
+                            'title' => 'Aadhar Card',
+                            'field' => 'aadhar_card',
+                            'file_id' => 'file2',
+                            'preview_id' => 'preview2',
+                            'image_id' => 'img_pre2',
+                            'icon' => 'fa-id-card'
+                        ];
+
+                        $profileDocuments[] = [
+                            'title' => 'PAN Card',
+                            'field' => 'pan_card',
+                            'file_id' => 'file3',
+                            'preview_id' => 'preview3',
+                            'image_id' => 'img_pre3',
+                            'icon' => 'fa-credit-card'
+                        ];
+
+                        $profileDocuments[] = [
+                            'title' => 'Bank Passbook',
+                            'field' => 'bank_passbook',
+                            'file_id' => 'file4',
+                            'preview_id' => 'preview4',
+                            'image_id' => 'img_pre4',
+                            'icon' => 'fa-university'
+                        ];
+
+                        $profileDocuments[] = [
+                            'title' => 'Voting Card',
+                            'field' => 'voting_card',
+                            'file_id' => 'file5',
+                            'preview_id' => 'preview5',
+                            'image_id' => 'img_pre5',
+                            'icon' => 'fa-address-card'
+                        ];
+
+                        if ($isPaymentTable) {
+                            $profileDocuments[] = [
+                                'title' => 'Payment Proof',
+                                'field' => 'payment_proof',
+                                'file_id' => 'file6',
+                                'preview_id' => 'preview6',
+                                'image_id' => 'img_pre6',
+                                'icon' => 'fa-file-text'
+                            ];
+                        }
+                    }
+
+                ?>
+
+                    <div class="document-section mt-4">
+
+                        <div class="document-section-header">
+                            <div>
+                                <h4><i class="fa fa-folder-open me-2" style="color:#536de8;"></i>Profile Documents</h4>
+                                <p>View and download submitted profile documents.</p>
                             </div>
+
+                            <span class="badge rounded-pill px-3 py-2"
+                                style="background:#eef2ff;color:#536de8;">
+                                <i class="fa fa-shield me-1"></i> Document Records
+                            </span>
                         </div>
-                    </div>
-                    <?php if ($DBtable == 'corporate_agency' || $DBtable == 'ca_travelagency' || $DBtable == 'ca_customer') { ?>
-                        <div class="col-md-6 col-sm-12 <?=$payment_proof == 'none'?'d-none':''?>">
-                            <div class="mb-0">
-                                <label for="file6">
-                                    <b>PAYMENT PROOF</b>
-                                    <?php
-                                        if ($payment_proof != 'none') {
-                                    ?>
-                                    <a href="<?php echo '../../uploading/' . $payment_proof; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                    </a>
-                                    <?php
-                                        }
-                                        if ($payment_proof == 'none') {
-                                    ?>
-                                    <a href="<?php echo '../../uploading/' . $payment_proof; ?>" download class="ms-3" title="Download">
-                                        <i class="fa fa-download fa-1x" aria-hidden="true"></i>
-                                    <?php
-                                        }
-                                    ?>
-                                </a>
-                                </label><br />
-                            </div>
-                            <div id="preview6">
-                                <div id="image_preview6">
-                                    <?php
-                                    if ($payment_proof == 'none') {
-                                        echo '<img src="../../uploading/not_uploaded.png" alt="Preview" id="img_pre6">';
-                                    } else {
-                                        echo '<img src="../../uploading/' . $payment_proof . '" alt="Preview" id="img_pre6">';
-                                    }
-                                    ?>
+
+                        <div class="row g-4">
+
+                            <?php foreach ($profileDocuments as $document) {
+
+                                $field = $document['field'];
+                                $fileName = isset($$field) ? trim((string)$$field) : '';
+
+                                $hasFile = (
+                                    $fileName !== '' &&
+                                    strtolower($fileName) !== 'none'
+                                );
+
+                                $fileUrl = $uploadPath . implode(
+                                    '/',
+                                    array_map('rawurlencode', explode('/', $fileName))
+                                );
+
+                                $previewUrl = $hasFile ? $fileUrl : $defaultPreview;
+                            ?>
+
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+
+                                <div class="document-card">
+
+                                    <div class="document-card-header">
+
+                                        <div class="document-card-title">
+                                            <i class="fa <?php echo htmlspecialchars($document['icon']); ?>"></i>
+                                            <?php echo htmlspecialchars($document['title']); ?>
+                                        </div>
+
+                                        <?php if ($hasFile) { ?>
+                                            <a href="<?php echo htmlspecialchars($fileUrl); ?>"
+                                            download="<?php echo htmlspecialchars(basename($fileName)); ?>"
+                                            class="document-download"
+                                            title="Download Document">
+                                                <i class="fa fa-download"></i>
+                                            </a>
+                                        <?php } ?>
+
+                                    </div>
+
+                                    <div id="<?php echo $document['preview_id']; ?>" class="document-preview">
+
+                                        <div id="image_<?php echo $document['preview_id']; ?>"
+                                            style="width:100%;height:100%;">
+
+                                            <img src="<?php echo htmlspecialchars($previewUrl); ?>"
+                                                alt="<?php echo htmlspecialchars($document['title']); ?>"
+                                                id="<?php echo $document['image_id']; ?>"
+                                                onerror="this.onerror=null;this.src='<?php echo $defaultPreview; ?>';">
+
+                                        </div>
+
+                                    </div>
+
+                                    <?php if ($hasFile) { ?>
+                                        <span class="document-status">
+                                            <i class="fa fa-check-circle"></i> Uploaded
+                                        </span>
+                                    <?php } else { ?>
+                                        <span class="document-status missing">
+                                            <i class="fa fa-minus-circle"></i> Not Uploaded
+                                        </span>
+                                    <?php } ?>
+
                                 </div>
+
                             </div>
+
+                            <?php } ?>
+
                         </div>
-                    <?php } ?>
-                </div>
+
+                    </div>
+
+
+                    <!-- ==========================================
+                        ETE / STE / CTE DOCUMENTS
+                    ========================================== -->
+
+                <?php if ($isNewUserType) {
+
+                    $documents = [];
+
+                    $sql = "SELECT *
+                            FROM documents
+                            WHERE user_id = :user_id
+                            ORDER BY id DESC
+                            LIMIT 1";
+
+                    $stmt = $conn->prepare($sql);
+                    $stmt->execute([':user_id' => $id]);
+
+                    $documents = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+
+                    $documentItems = [
+                        ['title'=>'Nominee Profile', 'field'=>'nominee_profile', 'file_id'=>'file3', 'preview_id'=>'preview3', 'image_id'=>'img_pre3', 'icon'=>'fa-user'],
+                        ['title'=>'Aadhar Card', 'field'=>'aadhar_card', 'file_id'=>'file4', 'preview_id'=>'preview4', 'image_id'=>'img_pre4', 'icon'=>'fa-id-card'],
+                        ['title'=>'PAN Card', 'field'=>'pan_card', 'file_id'=>'file5', 'preview_id'=>'preview5', 'image_id'=>'img_pre5', 'icon'=>'fa-credit-card'],
+                        ['title'=>'Bank Passbook / Cancelled Cheque', 'field'=>'cancelled_cheque_bank_passbook', 'file_id'=>'file6', 'preview_id'=>'preview6', 'image_id'=>'img_pre6', 'icon'=>'fa-university'],
+                        ['title'=>'Resume / CV', 'field'=>'resume_cv', 'file_id'=>'file7', 'preview_id'=>'preview7', 'image_id'=>'img_pre7', 'icon'=>'fa-file-text'],
+                        ['title'=>'Address Proof', 'field'=>'address_proof', 'file_id'=>'file8', 'preview_id'=>'preview8', 'image_id'=>'img_pre8', 'icon'=>'fa-map-marker'],
+                        ['title'=>'Professional Profile', 'field'=>'professional_profile', 'file_id'=>'file9', 'preview_id'=>'preview9', 'image_id'=>'img_pre9', 'icon'=>'fa-briefcase'],
+                        ['title'=>'Business Profile', 'field'=>'business_profile', 'file_id'=>'file10', 'preview_id'=>'preview10', 'image_id'=>'img_pre10', 'icon'=>'fa-building'],
+                        ['title'=>'Income Proof', 'field'=>'income_proof', 'file_id'=>'file11', 'preview_id'=>'preview11', 'image_id'=>'img_pre11', 'icon'=>'fa-money'],
+                        ['title'=>'Payment Proof', 'field'=>'payment_proof', 'file_id'=>'file12', 'preview_id'=>'preview12', 'image_id'=>'img_pre12', 'icon'=>'fa-file-text'],
+                        ['title'=>'Other Document', 'field'=>'other_document', 'file_id'=>'file13', 'preview_id'=>'preview13', 'image_id'=>'img_pre13', 'icon'=>'fa-folder-open']
+                    ];
+
+                ?>
+
+                    <div class="document-section mt-4">
+
+                        <div class="document-section-header">
+                            <div>
+                                <h4><i class="fa fa-folder-open me-2" style="color:#536de8;"></i>Documents & Verification</h4>
+                                <p>View and download submitted verification documents.</p>
+                            </div>
+
+                            <span class="badge rounded-pill px-3 py-2"
+                                style="background:#eef2ff;color:#536de8;">
+                                <i class="fa fa-shield me-1"></i> Document Records
+                            </span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <?php foreach ($documentItems as $document) {
+
+                                $field = $document['field'];
+
+                                $fileName = isset($documents[$field])
+                                    ? trim((string)$documents[$field])
+                                    : '';
+
+                                $hasFile = (
+                                    $fileName !== '' &&
+                                    strtolower($fileName) !== 'none'
+                                );
+
+                                $fileUrl = $uploadPath . implode(
+                                    '/',
+                                    array_map('rawurlencode', explode('/', $fileName))
+                                );
+
+                                $previewUrl = $hasFile ? $fileUrl : $defaultPreview;
+
+                            ?>
+
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+
+                                <div class="document-card">
+
+                                    <div class="document-card-header">
+
+                                        <div class="document-card-title">
+                                            <i class="fa <?php echo htmlspecialchars($document['icon']); ?>"></i>
+                                            <?php echo htmlspecialchars($document['title']); ?>
+                                        </div>
+
+                                        <?php if ($hasFile) { ?>
+                                            <a href="<?php echo htmlspecialchars($fileUrl); ?>"
+                                            download="<?php echo htmlspecialchars(basename($fileName)); ?>"
+                                            class="document-download"
+                                            title="Download Document">
+                                                <i class="fa fa-download"></i>
+                                            </a>
+                                        <?php } ?>
+
+                                    </div>
+
+                                    <div id="<?php echo $document['preview_id']; ?>" class="document-preview">
+
+                                        <div id="image_<?php echo $document['preview_id']; ?>"
+                                            style="width:100%;height:100%;">
+
+                                            <img src="<?php echo htmlspecialchars($previewUrl); ?>"
+                                                alt="<?php echo htmlspecialchars($document['title']); ?>"
+                                                id="<?php echo $document['image_id']; ?>"
+                                                onerror="this.onerror=null;this.src='<?php echo $defaultPreview; ?>';">
+
+                                        </div>
+
+                                    </div>
+
+                                    <?php if ($hasFile) { ?>
+                                        <span class="document-status">
+                                            <i class="fa fa-check-circle"></i> Uploaded
+                                        </span>
+                                    <?php } else { ?>
+                                        <span class="document-status missing">
+                                            <i class="fa fa-minus-circle"></i> Not Uploaded
+                                        </span>
+                                    <?php } ?>
+
+                                </div>
+
+                            </div>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </div>
+
                 <?php } ?>
+
                 <!-- <div>
                         <button type="submit" class="btn btn-primary w-md mt-3" id="addBusinessConsultant">Submit</button>
                     </div> -->
