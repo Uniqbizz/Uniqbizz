@@ -1,23 +1,64 @@
 <?php
 
-session_start();
+    session_start();
 
-if (!isset($_SESSION['username'])) {
-    echo '<script>location.href = "../login.php";</script>';
-}
+    if (!isset($_SESSION['username'])) {
+        echo '<script>location.href = "../login.php";</script>';
+        exit;
+    }
 
-require '../connect.php';
-$date = date('Y');
+    require '../connect.php';
 
-$id = $_GET['id'];
-$ref = $_GET['ref'];
-$tamount='';
-$initial_inv='';
-$DBtable = $_GET['message'];
-$designation = $_GET['designation'];
+    $date = date('Y');
 
-include 'config/overview.php';
+    $rawId = trim($_GET['id'] ?? '');
+
+    $ref = trim($_GET['ref'] ?? '');
+    $cut = trim($_GET['cut'] ?? '');
+    $st = trim($_GET['st'] ?? '');
+    $ct = trim($_GET['ct'] ?? '');
+
+    $DBtable = trim($_GET['message'] ?? '');
+    $designation = trim($_GET['designation'] ?? '');
+
+    $tamount = '';
+    $initial_inv = '';
+
+    // ==========================================
+    // HANDLE COMMA-SEPARATED ID FORMAT
+    // ==========================================
+
+    if ($DBtable === '' && strpos($rawId, ',') !== false) {
+
+        $idParts = explode(',', $rawId);
+
+        $id = trim($idParts[0] ?? '');
+
+        $ref = trim($idParts[1] ?? $ref);
+        $cut = trim($idParts[2] ?? $cut);
+        $st = trim($idParts[3] ?? $st);
+        $ct = trim($idParts[4] ?? $ct);
+
+        $DBtable = trim($idParts[5] ?? '');
+
+    } else {
+
+        $id = $rawId;
+
+    }
+
+    // ==========================================
+    // VALIDATE PROFILE TYPE
+    // ==========================================
+
+    if ($id === '' || $DBtable === '') {
+        die('Invalid or unsupported profile type. Profile ID or message parameter is missing.');
+    }
+
+    include 'config/overview.php';
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -251,6 +292,477 @@ include 'config/overview.php';
         .position {
             position: relative;
         }
+        /* =========================================
+        PREMIUM DOCUMENT VERIFICATION SECTION
+        ========================================= */
+
+        .document-section {
+            padding: 24px;
+            background: #f6f8fc;
+            border: 1px solid #e9edf5;
+            border-radius: 18px;
+        }
+
+        .document-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .document-section-header h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #202b45;
+            margin: 0;
+        }
+
+        .document-section-header p {
+            color: #8993a8;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .document-card {
+            background: #fff;
+            border: 1px solid #e8ecf3;
+            border-radius: 15px;
+            padding: 16px;
+            height: 100%;
+            transition: all .25s ease;
+            box-shadow: 0 3px 12px rgba(30, 45, 75, .035);
+        }
+
+        .document-card:hover {
+            transform: translateY(-4px);
+            border-color: #b9c9f5;
+            box-shadow: 0 10px 25px rgba(30, 45, 75, .09);
+        }
+
+        .document-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            min-height: 35px;
+        }
+
+        .document-card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #34415c;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            margin: 0;
+        }
+
+        .document-card-title i {
+            color: #536de8;
+            font-size: 17px;
+        }
+
+        .document-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: #536de8;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        .document-download:hover {
+            background: #536de8;
+            color: #fff;
+        }
+
+        .document-preview {
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            background: #f7f8fc;
+            border: 1px solid #edf0f5;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .document-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+            transition: transform .3s ease;
+        }
+
+        .document-card:hover .document-preview img {
+            transform: scale(1.035);
+        }
+
+        .document-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            color: #16a36a;
+            background: #e9f9f1;
+            border-radius: 20px;
+            padding: 5px 9px;
+            margin-top: 12px;
+        }
+
+        .document-status.missing {
+            color: #8b93a5;
+            background: #f0f2f6;
+        }
+
+        @media (max-width: 576px) {
+            .document-section {
+                padding: 14px;
+            }
+
+            .document-card {
+                padding: 12px;
+            }
+
+            .document-preview {
+                height: 160px;
+            }
+        }
+        
+        /* ==========================================
+        TEAM HIERARCHY - DESIGNATION COLOURS
+        ========================================== */
+
+        .team-member-accordion {
+            display: block;
+            width: 100%;
+            padding: 0 !important;
+            margin: 0 0 10px;
+            border: none !important;
+            background: transparent !important;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .team-member-card {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e9edf4 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 3px 12px rgba(30, 45, 75, .045);
+            transition: all .25s ease;
+        }
+
+        /* Vertical gradient colour bar */
+        .team-member-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            border-radius: 12px 0 0 12px;
+            background: var(--designation-gradient);
+        }
+
+        /* Soft colour tint */
+        .team-member-card-body {
+            padding: 16px 16px 16px 22px !important;
+            background: var(--designation-bg);
+            transition: background .25s ease;
+        }
+
+        .team-member-accordion:hover .team-member-card {
+            transform: translateX(3px);
+            box-shadow: 0 7px 20px rgba(30, 45, 75, .10);
+            border-color: var(--designation-color) !important;
+        }
+
+        /* Designation title */
+        .team-member-designation {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            color: var(--designation-color);
+            background: var(--designation-badge-bg);
+            border-radius: 20px;
+            padding: 5px 11px;
+            margin-top: 3px;
+        }
+
+        /* Member name */
+        .team-member-name {
+            color: #25324b;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        /* Count details */
+        .team-member-stat {
+            color: #27344c;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .team-member-stat-label {
+            color: #8791a4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Phone details */
+        .team-member-phone {
+            color: #59657a;
+            font-size: 13px;
+        }
+
+        /* Profile image */
+        .team-member-avatar {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border: 2px solid var(--designation-color);
+            padding: 2px;
+            background: #fff;
+        }
+
+        .team-member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* View button */
+        .team-member-view-btn {
+            background: var(--designation-color) !important;
+            border-color: var(--designation-color) !important;
+            color: #fff !important;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .team-member-view-btn:hover {
+            filter: brightness(.9);
+            transform: translateY(-2px);
+        }
+
+        /* Hierarchy child connector */
+        .team-member-panel {
+            position: relative;
+            margin-left: 25px;
+            padding-left: 18px;
+            border-left: 2px dashed #dce2ed;
+        }
+
+        /* ==========================================
+        INDIVIDUAL DESIGNATION COLOURS
+        ========================================== */
+
+        /* CTE - Chief Techno Enterprise */
+        .team-designation-cte {
+            --designation-color: #7c3aed;
+            --designation-gradient: linear-gradient(180deg, #a78bfa, #6d28d9, #4c1d95);
+            --designation-bg: #faf7ff;
+            --designation-badge-bg: #eee7ff;
+        }
+
+        /* ETE - Executive Techno Enterprise */
+        .team-designation-ete {
+            --designation-color: #2563eb;
+            --designation-gradient: linear-gradient(180deg, #60a5fa, #2563eb, #1e40af);
+            --designation-bg: #f5f9ff;
+            --designation-badge-bg: #e5efff;
+        }
+
+        /* STE - Super Techno Enterprise */
+        .team-designation-ste {
+            --designation-color: #0891b2;
+            --designation-gradient: linear-gradient(180deg, #67e8f9, #0891b2, #155e75);
+            --designation-bg: #f1fcff;
+            --designation-badge-bg: #dff8fc;
+        }
+
+        /* TE - Techno Enterprise */
+        .team-designation-te {
+            --designation-color: #059669;
+            --designation-gradient: linear-gradient(180deg, #6ee7b7, #059669, #065f46);
+            --designation-bg: #f2fcf7;
+            --designation-badge-bg: #dcfce9;
+        }
+
+        /* TC - Techno Coordinator */
+        .team-designation-tc {
+            --designation-color: #d97706;
+            --designation-gradient: linear-gradient(180deg, #fcd34d, #d97706, #92400e);
+            --designation-bg: #fffbf2;
+            --designation-badge-bg: #fff0c9;
+        }
+
+        /* CU - Customer */
+        .team-designation-customer {
+            --designation-color: #db2777;
+            --designation-gradient: linear-gradient(180deg, #f9a8d4, #db2777, #9d174d);
+            --designation-bg: #fff6fa;
+            --designation-badge-bg: #fce7f3;
+        }
+
+        /* Institution */
+        .team-designation-institution {
+            --designation-color: #4f46e5;
+            --designation-gradient: linear-gradient(180deg, #a5b4fc, #4f46e5, #312e81);
+            --designation-bg: #f6f6ff;
+            --designation-badge-bg: #e8e9ff;
+        }
+
+        /* IBR */
+        .team-designation-ibr {
+            --designation-color: #0f766e;
+            --designation-gradient: linear-gradient(180deg, #5eead4, #0f766e, #134e4a);
+            --designation-bg: #f0fdfa;
+            --designation-badge-bg: #ccfbf1;
+        }
+
+        /* Other designation fallback */
+        .team-designation-default {
+            --designation-color: #64748b;
+            --designation-gradient: linear-gradient(180deg, #cbd5e1, #64748b, #334155);
+            --designation-bg: #f8fafc;
+            --designation-badge-bg: #e9eef5;
+        }
+        /* Each member card gets its own designation colour */
+        .team-member-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--designation-border, #e2e8f0) !important;
+            border-left: 4px solid var(--designation-color, #64748b) !important;
+            background: var(--designation-bg, #ffffff) !important;
+            border-radius: 10px !important;
+            transition: all 0.25s ease;
+        }
+
+        /* Vertical gradient bar */
+        .team-member-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(
+                180deg,
+                var(--designation-color),
+                var(--designation-gradient-end)
+            );
+        }
+
+        /* Designation colours */
+        .team-designation-cte {
+            --designation-color: #7c3aed;
+            --designation-gradient-end: #c084fc;
+            --designation-bg: #faf5ff;
+            --designation-border: #e9d5ff;
+        }
+
+        .team-designation-ete {
+            --designation-color: #2563eb;
+            --designation-gradient-end: #60a5fa;
+            --designation-bg: #eff6ff;
+            --designation-border: #bfdbfe;
+        }
+
+        .team-designation-ste {
+            --designation-color: #0891b2;
+            --designation-gradient-end: #67e8f9;
+            --designation-bg: #ecfeff;
+            --designation-border: #a5f3fc;
+        }
+
+        .team-designation-te {
+            --designation-color: #16a34a;
+            --designation-gradient-end: #86efac;
+            --designation-bg: #f0fdf4;
+            --designation-border: #bbf7d0;
+        }
+
+        .team-designation-tc {
+            --designation-color: #d97706;
+            --designation-gradient-end: #fbbf24;
+            --designation-bg: #fffbeb;
+            --designation-border: #fde68a;
+        }
+
+        .team-designation-customer {
+            --designation-color: #db2777;
+            --designation-gradient-end: #f9a8d4;
+            --designation-bg: #fdf2f8;
+            --designation-border: #fbcfe8;
+        }
+
+        .team-designation-institution {
+            --designation-color: #4f46e5;
+            --designation-gradient-end: #a5b4fc;
+            --designation-bg: #eef2ff;
+            --designation-border: #c7d2fe;
+        }
+
+        .team-designation-ibr {
+            --designation-color: #0d9488;
+            --designation-gradient-end: #5eead4;
+            --designation-bg: #f0fdfa;
+            --designation-border: #99f6e4;
+        }
+
+        .team-designation-default {
+            --designation-color: #64748b;
+            --designation-gradient-end: #cbd5e1;
+            --designation-bg: #f8fafc;
+            --designation-border: #e2e8f0;
+        }
+
+        @media(max-width:767px) {
+
+            .team-member-card-body {
+                padding: 13px 12px 13px 17px !important;
+            }
+
+            .team-member-panel {
+                margin-left: 10px;
+                padding-left: 10px;
+            }
+
+            .team-member-avatar {
+                width: 45px;
+                height: 45px;
+                min-width: 45px;
+            }
+
+            .team-member-name {
+                font-size: 13px;
+            }
+        }
+
     </style>
 </head>
 
@@ -363,6 +875,13 @@ include 'config/overview.php';
                                     <li class="nav-item">
                                         <a class="nav-link" data-bs-toggle="tab" role="tab" href="#Coupon">Coupons</a>
                                     </li>
+                                    <?php }if (in_array($DBtable, [
+                                            'ca_customer',
+                                            'chief_techno_enterprise',
+                                            'executive_techno_enterprise',
+                                            'super_techno_enterprise'
+                                        ], true)) { 
+                                    ?>
                                     <li class="nav-item">
                                         <a class="nav-link" data-bs-toggle="tab" role="tab" href="#t_c">Terms And Conditions</a>
                                     </li>
@@ -995,29 +1514,7 @@ include 'config/overview.php';
                                                             </td>
                                                         </tr>
                                                     <?php endforeach; ?>
-                                                        <!-- Example rows, replace with PHP/JS data dynamically -->
-                                                        <!-- <tr>
-                                                            <td>WELCOME10</td>
-                                                            <td>Premium</td>
-                                                            <td>01-06-2025</td>
-                                                            <td>30-06-2025</td>
-                                                            <td><span class="badge bg-success">Unused</span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>SUMMER20</td>
-                                                            <td>Premium</td>
-                                                            <td>15-05-2025</td>
-                                                            <td>17-06-2025</td>
-                                                            <td><span class="badge bg-danger">Used</span> on 15-06-2025</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>SUMMER21</td>
-                                                            <td>Premium</td>
-                                                            <td>15-05-2025</td>
-                                                            <td>15-06-2025</td>
-                                                            <td><span class="badge bg-secondary">Expired</span> on 15-06-2025</td>
-                                                        </tr> -->
-                                                        <!-- Add more rows dynamically -->
+                                                        
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -1025,36 +1522,242 @@ include 'config/overview.php';
                                     </div>
                                 </div>
                                 <!-- coupons only for customers end -->
-
+                            <?php } if (in_array($DBtable, [
+                                        'ca_customer',
+                                        'chief_techno_enterprise',
+                                        'executive_techno_enterprise',
+                                        'super_techno_enterprise'
+                                    ], true)) { 
+                            ?>
                                 <div class="tab-pane fade show" id="t_c" role="tabpanel">
                                     <div class="card rounded-4">
                                         <div class="card-body">
+
+                                            <?php
+                                                $stmt = $conn->prepare("
+                                                    SELECT id, name, file_type, created_date, status,title
+                                                    FROM user_terms_condition
+                                                    WHERE user_id = :user_id
+                                                    ORDER BY created_date DESC, id DESC
+                                                ");
+
+                                                $stmt->execute([
+                                                    ':user_id' => $id
+                                                ]);
+
+                                                $termsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                                $hasTerms = !empty($termsData);
+
+                                                $totalTerms = count($termsData);
+                                            ?>
+
                                             <div class="row">
-                                                <div class="col-md-12 col-sm-12">
+
+                                                <div class="col-md-12">
+                                                    <!-- <div class="mb-3">
+                                                        <label for="terms_update_reason" class="form-label">
+                                                            Title
+                                                            <span class="text-danger">*</span>
+                                                        </label>
+
+                                                        <input
+                                                            type="text"
+                                                            class="form-control"
+                                                            id="terms_update_reason"
+                                                            maxlength="200"
+                                                            placeholder="Enter reason for updating Terms & Conditions...">
+
+                                                        <div class="text-end text-muted small mt-1">
+                                                            <span id="reasonCounter">0</span> / 200 characters
+                                                        </div>
+                                                    </div>
                                                     <div class="input-block mb-3">
                                                         <label class="col-form-label">Terms And Conditions</label>
-                                                        <input class="form-control" type="file" name="fileTerms" id="terms_condition" <?php if($row['terms_condition']){echo 'disabled';} ?>>
+
+                                                        <input
+                                                            class="form-control"
+                                                            type="file"
+                                                            name="fileTerms"
+                                                            id="terms_condition"
+                                                            accept=".pdf,.jpg,.jpeg,.png,.gif,.jfif"
+                                                        >
+                                                    </div> -->
+                                                    
+                                                    <div class="row g-3 mt-2">
+
+                                                        <!-- Title First -->
+                                                        <div class="col-md-6">
+                                                            <label for="terms_update_reason" class="form-label">
+                                                                Title <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <input
+                                                                type="text"
+                                                                class="form-control"
+                                                                id="terms_update_reason"
+                                                                maxlength="200"
+                                                                placeholder="Enter Terms & Conditions title...">
+
+                                                            <div class="text-end mt-1">
+                                                                <small class="text-muted">
+                                                                    <span id="reasonCounter">0</span> / 200 characters
+                                                                </small>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- File Upload Second -->
+                                                        <div class="col-md-6">
+                                                            <label for="terms_condition" class="form-label">
+                                                                Upload Document <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <input
+                                                                class="form-control"
+                                                                type="file"
+                                                                name="fileTerms"
+                                                                id="terms_condition"
+                                                                accept=".pdf,.jpg,.jpeg,.png,.gif,.jfif">
+
+                                                            <small class="text-muted d-block mt-2">
+                                                                Supported formats: PDF, JPG, JPEG, PNG and GIF.
+                                                            </small>
+                                                        </div>
+
                                                     </div>
-                                                    <input type="hidden" id="img_pathTerms" value="<?php if($row['terms_condition']){echo $row['terms_condition'];} ?>">
-                                                    <?php if($row['terms_condition']){ ?>
-                                                        <div id="previewTerms">
-                                                            <div id="image_previewTerms">
-                                                                <img alt="Preview" class="imgSize" id="img_preTerms" width="150px" height="150px" src="../../uploading/<?php echo $row['terms_condition']; ?>">
-                                                            </div>
+
+                                                    <input type="hidden" id="img_pathTerms" value="">
+                                                    <input type="hidden" id="terms_file_type" value="">
+                                                    
+                                                    <!-- preview -->
+                                                    <div id="newTermsPreview" style="display:none;" class="mb-3">
+                                                        <strong>New File Preview</strong>
+
+                                                        <div class="mt-2">
+                                                            <a href="#" id="viewTermsPdf" target="_blank"
+                                                            class="btn btn-sm btn-outline-primary">
+                                                                <i class="ri-external-link-line"></i> Open File
+                                                            </a>
                                                         </div>
-                                                    <?php }else{ ?>
-                                                        <div id="previewTerms" style = "display:none;">
-                                                            <div id="image_previewTerms">
-                                                                <img alt="Preview" class="imgSize" id="img_preTerms" width="150px" height="150px">
-                                                            </div>
-                                                        </div>
-                                                    <?php } ?>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12">
+
+                                                        <img id="img_preTerms" src="" width="200"
+                                                            style="display:none; max-height:300px; object-fit:contain;">
+
+                                                        <iframe id="pdf_preTerms" src="" width="100%" height="450"
+                                                                style="display:none; border:1px solid #ddd;"></iframe>
+                                                    </div>
+                                                    
+
                                                     <div class="d-flex justify-content-center mb-4">
-                                                        <button type="submit" class="btn btn-primary px-5 py-2" id="terms_condition_submit" <?php if($row['terms_condition']){echo 'disabled';} ?>>Submit</button>
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-primary px-5 py-2"
+                                                            id="terms_condition_submit"
+                                                        >
+                                                            Submit
+                                                        </button>
                                                     </div>
+
+                                                    <?php if ($hasTerms) { ?>
+
+                                                        <div class="mt-4">
+
+                                                            <h5 class="mb-4 fw-bold">Terms And Condition</h5>
+
+                                                            <?php foreach ($termsData as $index => $terms) {
+
+                                                                // Reverse numbering: 05, 04, 03, 02, 01
+                                                                $revisionNumber = str_pad(
+                                                                    $totalTerms - $index,
+                                                                    2,
+                                                                    '0',
+                                                                    STR_PAD_LEFT
+                                                                );
+
+                                                                $termsPath = '../../uploading/' . $terms['name'];
+
+                                                                $fileUrl = htmlspecialchars(
+                                                                    $termsPath,
+                                                                    ENT_QUOTES,
+                                                                    'UTF-8'
+                                                                );
+
+                                                                $isActive = ((int)$terms['status'] === 1);
+
+                                                                $createdDate = !empty($terms['created_date'])
+                                                                    ? date('M d, Y · H:i:s', strtotime($terms['created_date']))
+                                                                    : '';
+                                                            ?>
+
+                                                                <div class="d-flex align-items-center mb-4">
+
+                                                                    <!-- Revision Number -->
+                                                                    <div class="d-flex align-items-center justify-content-center rounded-4 me-3"
+                                                                        style="
+                                                                            min-width: 80px;
+                                                                            width: 80px;
+                                                                            height: 35px;
+                                                                            background: #34465f;
+                                                                            color: #fff;
+                                                                            font-size: 22px;
+                                                                            font-weight: 700;
+                                                                        ">
+                                                                        <?= $revisionNumber ?>
+                                                                    </div>
+
+                                                                    <!-- Revision Details -->
+                                                                    <div class="flex-grow-1">
+
+                                                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                                                                            <div>
+                                                                                <h5 class="mb-1 fw-bold">
+                                                                                    <?= $terms['title'] ?>
+                                                                                </h5>
+
+                                                                                <div class="text-muted">
+                                                                                    <?= htmlspecialchars($createdDate, ENT_QUOTES, 'UTF-8') ?>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="d-flex align-items-center gap-2">
+
+                                                                                <?php
+                                                                                $fileUrl = '../../uploading/' . $terms['name'];
+                                                                                $fileType = strtolower($terms['file_type']);
+                                                                                ?>
+
+                                                                                <a href="<?= htmlspecialchars($fileUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                                                                target="_blank"
+                                                                                rel="noopener noreferrer"
+                                                                                class="btn btn-sm btn-outline-primary openTermsDocument"
+                                                                                data-file="<?= htmlspecialchars($fileUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                                                                data-type="<?= htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8') ?>">
+                                                                                    <i class="ri-external-link-line"></i>
+                                                                                    Open / Download
+                                                                                </a>
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                            <?php } ?>
+
+                                                        </div>
+
+                                                    <?php } else { ?>
+
+                                                        <div class="alert alert-info mt-3">
+                                                            No Terms And Conditions uploaded yet.
+                                                        </div>
+
+                                                    <?php } ?>
+
                                                 </div>
+
                                             </div>
                                         </div>
                                     </div>

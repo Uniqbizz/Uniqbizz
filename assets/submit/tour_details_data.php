@@ -244,6 +244,23 @@ $stmtPolicy = $conn->prepare("
 
 $stmtPolicy->execute([$id]);
 $policies = $stmtPolicy->fetchAll(PDO::FETCH_ASSOC);
+$stmtPolicy1 = $conn->prepare("
+    SELECT coupon_allowed
+    FROM package_policy
+    WHERE package_id = ?
+    ORDER BY id ASC
+    LIMIT 1
+");
+
+$stmtPolicy1->execute([$id]);
+
+// 1 = Yes, 2 = No
+$couponApplicable = (int) $stmtPolicy1->fetchColumn();
+
+// Default to 2 (No) if no record exists
+if ($couponApplicable === 0) {
+    $couponApplicable = 2;
+}
 //share model start 30-07-2026
 
 $title = "Bizzmirth Holidays Pvt Ltd";
@@ -375,32 +392,38 @@ $showGuestPrice = !empty($userType)
 
 $adultPrice = (float)$pricing['total_package_price_per_adult'];
 $childPrice = (float)$pricing['total_package_price_per_child'];
+$adultPriceRD = (float)$pricing['net_price_adult_with_GST'];
+$childPriceRD = (float)$pricing['net_price_child_with_GST'];
 
 $adultDisplayPrice = $adultPrice;
 $childDisplayPrice = $childPrice;
+$adultDisplayPriceRD = $adultPriceRD;
+$childDisplayPriceRD = $childPriceRD;
 
-if ($showGuestPrice) {
+$guestAmount = (float)($pricing['guest_amount'] ?? 0);
+$guestPercentage = (float)($pricing['guest_percentage'] ?? 0);
 
-    if (!empty($pricing['guest_amount'])) {
+if ($guestAmount > 0) {
 
-        $guestAmount = (float)$pricing['guest_amount'];
+    // Add fixed guest amount
+    $adultDisplayPrice = $adultPrice + $guestAmount;
+    $childDisplayPrice = $childPrice + $guestAmount;
 
-        // Remove guest fixed amount
-        $adultDisplayPrice = $adultPrice - $guestAmount;
-        $childDisplayPrice = $childPrice - $guestAmount;
+    $adultDisplayPriceRD = $adultPriceRD + $guestAmount;
+    $childDisplayPriceRD = $childPriceRD + $guestAmount;
 
-    } elseif (!empty($pricing['guest_percentage'])) {
+} elseif ($guestPercentage > 0) {
 
-        $percentage = (float)$pricing['guest_percentage'];
+    // Add guest percentage
+    $percentageMultiplier = 1 + ($guestPercentage / 100);
 
-        // Remove guest percentage
-        $adultDisplayPrice =
-            $adultPrice / (1 + ($percentage / 100));
+    $adultDisplayPrice = $adultPrice * $percentageMultiplier;
+    $childDisplayPrice = $childPrice * $percentageMultiplier;
 
-        $childDisplayPrice =
-            $childPrice / (1 + ($percentage / 100));
-    }
+    $adultDisplayPriceRD = $adultPriceRD * $percentageMultiplier;
+    $childDisplayPriceRD = $childPriceRD * $percentageMultiplier;
 }
+
 $stmt = $conn->prepare("
     SELECT image
     FROM package_pictures
@@ -432,5 +455,32 @@ $galleryData->execute([$id]);
 
 if ($galleryData->rowCount() > 0) {
     $galleryImages = $galleryData->fetchAll(PDO::FETCH_ASSOC);
+}
+$coverImage = '';
+
+$coverData = $conn->prepare("
+    SELECT image
+    FROM package_pictures
+    WHERE package_id = ?
+      AND type = 'cover_image'
+    LIMIT 1
+");
+$coverData->execute([$id]);
+
+$coverImage = $coverData->fetchColumn() ?: '';
+
+// If no cover image exists, use the first available image.
+if ($coverImage === '') {
+    $firstImageData = $conn->prepare("
+        SELECT image
+        FROM package_pictures
+        WHERE package_id = ?
+          AND (type NOT IN ('video') OR type IS NULL)
+        ORDER BY id ASC
+        LIMIT 1
+    ");
+
+    $firstImageData->execute([$id]);
+    $coverImage = $firstImageData->fetchColumn() ?: '';
 }
 ?>

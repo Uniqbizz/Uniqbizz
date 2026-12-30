@@ -212,7 +212,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                         <div class="col-lg-12 col-md-12 col-sm-12">
                                             <div class="row">
                                                 <div class="col-lg-12 col-md-12 col-sm-12 p-3 d-flex justify-content-between pt-5">
-                                                    <img src="../assets/images/bizz_logo.png" alt="uniqbizz logo" height="50px" width="100px">
+                                                    <img src="../assets/images/order_details_logo.png" alt="uniqbizz logo" height="50px" width="100px">
                                                     <div>
                                                         <p class="fw-bold pt-3 mb-0">Invoice No: <span class="fw-normal"> <?php echo $booking['invoice_no'] ?></span></p>
                                                         <p class="fw-bold pt-0 mb-0 text-end">Date: <span class="fw-normal"><?php echo $booked_on ?></span></p>
@@ -399,8 +399,8 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                                     <li class="text-center text-dark fw-bolder" style="font-size: 10px; list-style:none;">This invoice is computer-generated.</li>
                                                 </ol>
                                                 <ol class="d-flex justify-content-between contDetails">
-                                                    <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">www.uniqbizz.com</li>
-                                                    <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">support@uniqbizz.com</li>
+                                                    <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">ca.uniqbizz.com</li>
+                                                    <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">support@bizzmirth.com</li>
                                                     <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">8080785714 / 8010892265</li>
                                                 </ol>
                                             </div>
@@ -467,7 +467,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                             <hr class="borderAlign">
                                             <hr class="borderAlignLeft">
                                             <div class="card bg-light p-2 w-75">
-                                                <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">done first part payment of Rs.<?= $total_direct['part_pay_1'] ?> and pending second part payment</span> for the package of <span class="fw-bold"><?= $package['name'] ?></span> with <span class="fw-bold">Booking ID: <?= $booking['order_id'] ?></span></p>
+                                                <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">done first part payment of Rs.<?= $total_direct['part_pay_1'] ?></span> on <span class="fw-bold"><?= $total_direct['part_pay_1_date'] ?></span> for the package of <span class="fw-bold"><?= $package['name'] ?></span> (<span class="fw-bold">Booking ID: <?= $booking['order_id'] ?></span>).</p>
                                             </div>
                                         </div>
                                         <?php if ($total_direct['part_pay_2_status'] == 1) { ?>
@@ -475,7 +475,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                                 <hr class="borderAlign">
                                                 <hr class="borderAlignLeft">
                                                 <div class="card bg-light p-2 w-75">
-                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">done second part payment of Rs.<?= $total_direct['part_pay_2'] ?></span> for the package of <span class="fw-bold"><?= $package['name'] ?></span> with <span class="fw-bold">Booking ID: <?= $booking['order_id'] ?></span></p>
+                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">done second part payment of Rs.<?= $total_direct['part_pay_2'] ?></span> on <span class="fw-bold"><?= $total_direct['part_pay_2_date'] ?></span> for the package of <span class="fw-bold"><?= $package['name'] ?></span> (<span class="fw-bold">Booking ID: <?= $booking['order_id'] ?></span>).</p>
                                                 </div>
                                             </div>
                                         <?php } ?>
@@ -496,7 +496,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                             <hr class="borderAlign">
                                             <hr class="borderAlignLeft">
                                             <div class="card bg-light p-2 w-75">
-                                                <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the first payment of Rs.<?= $total_direct['part_pay_1'] ?> </span> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span> second and third payments are pending.</p>
+                                                <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the first payment of Rs.<?= $total_direct['part_pay_1'] ?> </span> on <span class="fw-bold"><?= $total_direct['part_pay_1_date'] ?></span> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span>.</p>
                                             </div>
                                         </div>
 
@@ -505,7 +505,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                                 <hr class="borderAlign">
                                                 <hr class="borderAlignLeft">
                                                 <div class="card bg-light p-2 w-75">
-                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the second payment of Rs.<?= $total_direct['part_pay_1'] ?> </span> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span> third payment is pending.</p>
+                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the second payment of Rs.<?= $total_direct['part_pay_2'] ?> </span> on <span class="fw-bold"><?= $total_direct['part_pay_2_date'] ?></span> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span>.</p>
                                                 </div>
                                             </div>
                                         <?php } ?>
@@ -514,7 +514,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                                 <hr class="borderAlign">
                                                 <hr class="borderAlignLeft">
                                                 <div class="card bg-light p-2 w-75">
-                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the third payment of Rs.<?= $total_direct['part_pay_1'] ?> </span> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span></p>
+                                                    <p class="mb-0 cardText"><span class="fw-bold"><?= $booking['name'] ?></span> has <span class="fw-bold">completed the third payment of Rs.<?= $total_direct['part_pay_3'] ?> </span> on <?= $total_direct['part_pay_3_date'] ?> for the <span class="fw-bold"><?= $package['name'] ?></span> package <span class="fw-bold">(Booking ID: <?= $booking['order_id'] ?>)</span>.</p>
                                                 </div>
                                             </div>
                                         <?php } ?>
@@ -524,7 +524,11 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
 
                                     <div class="col-md-8">
                                         <div class="d-flex align-items-center p-3 pt-0 position">
-                                            <p class="d-inline datePara"><?= $endDate->format('d/m/Y H:i') ?></p>
+                                            <?php
+                                                $endNextDate = clone $endDate;
+                                                $endNextDate->modify('+1 day');
+                                            ?>
+                                            <p class="d-inline datePara"><?= $endNextDate->format('d/m/Y H:i') ?></p>
                                             <p class="rounded-circle ms-2 bg-primary p-1 mb-0">
                                                 <i class="fa-brands fa-fly fa-xl d-flex align-items-center justify-content-center" style="color: #ffffff; width: 30px; height: 30px;"></i>
                                             </p>

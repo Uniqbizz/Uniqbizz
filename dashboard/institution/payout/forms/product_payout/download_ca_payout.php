@@ -42,8 +42,8 @@ $bcNames -> execute();
 $bcNames -> setFetchMode(PDO::FETCH_ASSOC);
 if($bcNames -> rowCount()>0){
     foreach(($bcNames -> fetchAll()) as $key => $row){
-        $firstname = $row['firstname'];
-        $lastname = $row['lastname'];
+        $firstname = $row['name'];
+        $lastname = '';
     }
 }
 
@@ -155,7 +155,7 @@ if($caNames -> rowCount()>0){
                                             <h6 style="padding:2px 10px; font-weight: 700;">Month : <?php echo $date; ?></h6>
                                         </td>
                                         <td class="col-md-5 col-sm-5 pt-3">
-                                            <h6 style="padding:2px 0; font-weight: 700;">Pay For : Techno Enterprise Payout </h6>
+                                            <h6 style="padding:2px 0; font-weight: 700;">Pay For : Institution Payout </h6>
                                             <h6 style="padding:2px 0; font-weight: 700;">Pay date : <?=$paydate?> </h6>
                                             <h6 style="padding:2px 0; font-weight: 700;">Payout status : <?=$message_status == 2 ? 'Pending' :($message_status == 1?'Paid':'')?></h6>
                                         </td>
@@ -168,22 +168,18 @@ if($caNames -> rowCount()>0){
                                     <table class="orderTable text-center" style="padding-bottom:5px; margin:0px; border:1px solid #DDDDDD;">
                                         <thead>
                                             <tr class="tableHead" style="border-bottom: 1px solid #DDDDDD">
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Date</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px;" class="rowHeading">Payout Details</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Amount</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">TDS</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Total Payable</th>
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Status</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr class="fw-normal">
-                                                <td class="ps-2 pe-2 pt-3 pb-3"><?php echo $date; ?></td></td>
                                                 <td class="ps-4 pe-4 text-start pt-3 pb-3"><?php echo $message; ?></td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $commission; ?>/-</td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $commissionTDS; ?>/-</td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $totalAmt; ?>/-</td>
-                                                <td class="ps-2 pe-2 pt-3 pb-3"><?php echo $message_status == 0 ? 'Pending' : 'Paid' ; ?></td>
                                             </tr>
                                         </tbody>
                                     </table>

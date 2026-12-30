@@ -108,14 +108,14 @@
                                 <div class="col-12"> <!-- Page title -->
                                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                                         <p class="mb-sm-0 head fw-bold text-uppercase">Product Payout</p>
-                                        <div class="page-title-right sub-title">
+                                        <!-- <div class="page-title-right sub-title">
                                             <ol class="breadcrumb m-0">
                                                 <li class="breadcrumb-item">
                                                     <a href="view_business_consultant.php">View</a>
                                                 </li>
                                                 <li class="breadcrumb-item active">Payout</li>
                                             </ol>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </div> <!-- page title end -->
                                 <div class="card">
@@ -209,11 +209,11 @@
                                                                     </div>
                                                                     <?php 
                                                                          $query = "
-                                                                            SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' AND status = :status
+                                                                            SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."'
                                                                         ";
 
                                                                         $stmt = $conn->prepare($query);
-                                                                        $stmt->execute(['status' => '1']);
+                                                                        $stmt->execute();
                                                                         $stmt->setFetchMode(PDO::FETCH_ASSOC);
 
                                                                         $totalPayout = 0;
@@ -692,11 +692,11 @@
                                     <div class="d-flex">
                                         <?php
                                             $query = "
-                                                SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' AND status = :status
+                                                SELECT SUM(referral_amount) as payout FROM customer_reference_payout WHERE customer_id='".$userId."' 
                                             ";
 
                                             $stmt = $conn->prepare($query);
-                                            $stmt->execute(['status' => '1']);
+                                            $stmt->execute();
                                             $stmt->setFetchMode(PDO::FETCH_ASSOC);
 
                                             $totalPayout = 0;
@@ -924,6 +924,7 @@
         <!-- Responsive examples -->
         <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
         <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+        <link rel="stylesheet" href="assets/css/insta_icon.css" />
         <script>
             $(document).ready(function(){
                 $("#payoutDetailsTable").DataTable();

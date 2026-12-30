@@ -58,14 +58,12 @@ $hierarchyConfig = array(
             'table'         => 'super_techno_enterprise',
             'id_column'     => 'super_techno_enterprise_id',
             'parent_column' => 'reference_no',
-
-            'conditions' => array(
-                "user_type = 34"
-            ),
+            'conditions'    => array(),
 
             'type'  => 'super_techno_enterprise',
             'title' => 'Super Techno Enterprise'
         ),
+
         array(
             'table'         => 'institution',
             'id_column'     => 'institution_id',
@@ -74,7 +72,7 @@ $hierarchyConfig = array(
 
             'type'  => 'institution',
             'title' => 'Institution'
-        ),
+        )
 
     ),
 
@@ -349,7 +347,7 @@ $hierarchyConfig = array(
     |--------------------------------------------------------------------------
     */
 
-    'institution_branch_maanger' => array(
+    'institution_branch_manager' => array(
 
         array(
             'table'         => 'ca_customer',

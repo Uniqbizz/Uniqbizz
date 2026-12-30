@@ -80,7 +80,7 @@
 
                         CASE
                             WHEN ca.status = 1 THEN 'Active'
-                            WHEN ca.status = 3 THEN 'Inactive'
+                            WHEN ca.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -135,7 +135,7 @@
 
                         CASE
                             WHEN ca.status = 1 THEN 'Active'
-                            WHEN ca.status = 3 THEN 'Inactive'
+                            WHEN ca.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -172,7 +172,7 @@
 
                         CASE
                             WHEN ca.status = 1 THEN 'Active'
-                            WHEN ca.status = 3 THEN 'Inactive'
+                            WHEN ca.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -226,7 +226,7 @@
 
                         CASE
                             WHEN ca.status = 1 THEN 'Active'
-                            WHEN ca.status = 3 THEN 'Inactive'
+                            WHEN ca.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -275,7 +275,7 @@
 
                         CASE
                             WHEN ta.status = 1 THEN 'Active'
-                            WHEN ta.status = 3 THEN 'Inactive'
+                            WHEN ta.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -308,7 +308,7 @@
 
                         CASE
                             WHEN ta.status = 1 THEN 'Active'
-                            WHEN ta.status = 3 THEN 'Inactive'
+                            WHEN ta.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -339,7 +339,7 @@
 
                         CASE
                             WHEN ta.status = 1 THEN 'Active'
-                            WHEN ta.status = 3 THEN 'Inactive'
+                            WHEN ta.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -389,7 +389,7 @@
 
                         CASE
                             WHEN cu.status = 1 THEN 'Active'
-                            WHEN cu.status = 3 THEN 'Inactive'
+                            WHEN cu.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -427,7 +427,7 @@
 
                         CASE
                             WHEN cu.status = 1 THEN 'Active'
-                            WHEN cu.status = 3 THEN 'Inactive'
+                            WHEN cu.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 
@@ -465,7 +465,7 @@
 
                         CASE
                             WHEN cu.status = 1 THEN 'Active'
-                            WHEN cu.status = 3 THEN 'Inactive'
+                            WHEN cu.status = 3 THEN 'Deactivated'
                             ELSE 'Rejected'
                         END AS status
 

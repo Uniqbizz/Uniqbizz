@@ -96,21 +96,89 @@
                         <!-- start page title -->
                         <div class="row">
                             <div class="col-12">
-                                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                    <h4 class="mb-sm-0">Franchisee </h4>
-
-                                    <div class="page-title-right">
-                                        <ol class="breadcrumb m-0">
-                                            <li class="breadcrumb-item"><a href="master_franchisee_dashboard.php">Dashboard</a></li>
-                                            <li class="breadcrumb-item active">View Franchisee </li>
-                                        </ol>
+                                <div class="lavenderBanner mb-3">
+                                    <div class="imageDisaplay">
+                                        <div class="iconBackgroundPurple">
+                                            <img src="../assets/images/technoEnterprise/HouseIconTransparent.png" alt="" class="iconPurpleImg">
+                                        </div>
+                                        <img src="../assets/images/technoEnterprise/MountainCloudsTransparent.png" alt="" class="lavenderImg">
                                     </div>
-
+                                    <div class="lavenderDetails">
+                                        <div class="lavenderText">
+                                            <h4 class="mb-0 fs-4 fw-bolder textPurpleTE">Franchisee </h4>
+                                            <p class="mb-0 textPurpleTE">Manage your Franchisee (F) - enroll new Franchisees, track their status, and view active, inactive, and deactivated Franchisees in your network.</p>
+                                        </div>
+                                        <div class="lavenderBreadcrumb">
+                                            <ol class="breadcrumb m-0">
+                                                <li class="breadcrumb-item fw-bolder"><a href="master_franchisee_dashboard.php"><i class="fa-solid fa-house me-2" style="color: #35239a;"></i>Dashboard</a></li>
+                                                <li class="breadcrumb-item active textPurpleTE">View Franchisee </li>
+                                            </ol>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <!-- end page title -->
-
+                        <!-- 4 cards for a Franchisee list start -->
+                        <div class="row">
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-6 mb-3 cardWidth">
+                                <div class="card rounded-4 mb-0 p-3 teCard teCard1">
+                                    <div class="d-flex gap-3">
+                                        <div class="teIcon teIcon1">
+                                            <i class="fa-solid fa-user-group fa-xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-6 fw-bolder">All Franchisee</p>
+                                            <h4 class="mb-1 teText1" id="allTeCount">0</h4>
+                                            <label class="mb-1 fs-6 fw-bold" style="color: #35239a;">All Records</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-6 mb-3 cardWidth">
+                                <div class="card rounded-4 mb-0 p-3 teCard teCard2">
+                                    <div class="d-flex gap-3">
+                                        <div class="teIcon teIcon2">
+                                            <i class="fa-solid fa-hourglass-half fa-xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-6 fw-bolder">Pending Registration</p>
+                                            <h4 class="mb-1 teText2" id="pendingTeCount">0</h4>
+                                            <label class="mb-1 fs-6 fw-bold" style="color: #35239a;">Awaiting Approval</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-6 mb-3 cardWidth">
+                                <div class="card rounded-4 mb-0 p-3 teCard teCard3">
+                                    <div class="d-flex gap-3">
+                                        <div class="teIcon teIcon3">
+                                            <i class="fa-solid fa-circle-check fa-xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-6 fw-bolder">Active Franchisees</p>
+                                            <h4 class="mb-1 teText3" id="activeTeCount">0</h4>
+                                            <label class="mb-1 fs-6 fw-bold" style="color: #35239a;">Currently Active</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-6 mb-3 cardWidth">
+                                <div class="card rounded-4 mb-0 p-3 teCard teCard4">
+                                    <div class="d-flex gap-3">
+                                        <div class="teIcon teIcon4">
+                                            <i class="fa-solid fa-user-xmark fa-xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-6 fw-bolder">Deactived Franchisees</p>
+                                            <h4 class="mb-1 teText4" id="deactiveTeCount">0</h4>
+                                            <label class="mb-1 fs-6 fw-bold" style="color: #35239a;">Access Disabled</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4 cards for a techno enterprise list end -->
                         <div class="row">
                             <div class="col">
 
@@ -268,16 +336,78 @@
          <!-- add on 10-06-2026 by SV END-->
 
         <script>
+            function loadTechnoEnterpriseData() {
+
+                $.ajax({
+                    url: 'models/techno_enterprise/te_count_card_data.php', // Update API path
+                    type: 'POST',
+                    dataType: 'json',
+
+                    beforeSend: function () {
+                        $('#allTeCount, #pendingTeCount, #activeTeCount, #deactiveTeCount')
+                            .text('...');
+                    },
+
+                    success: function (response) {
+
+                        if (response.status === true) {
+
+                            // Update dashboard counts
+                            $('#allTeCount').text(response.counts.total ?? 0);
+
+                            $('#pendingTeCount').text(response.counts.pending ?? 0);
+
+                            $('#activeTeCount').text(response.counts.active ?? 0);
+
+                            $('#deactiveTeCount').text(response.counts.deactivated ?? 0);
+
+                            // Store records for further use if required
+                            technoEnterpriseData = response.data || [];
+
+                        } else {
+
+                            $('#allTeCount, #pendingTeCount, #activeTeCount, #deactiveTeCount')
+                                .text('0');
+
+                            console.error(response.message || 'Unable to fetch Techno Enterprise data.');
+                        }
+                    },
+
+                    error: function (xhr, status, error) {
+
+                        $('#allTeCount, #pendingTeCount, #activeTeCount, #deactiveTeCount')
+                            .text('0');
+
+                        console.error('AJAX Error:', error);
+                        console.error(xhr.responseText);
+                    }
+                });
+            }
             const teTable = $('#example-dataTable').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -432,7 +562,20 @@
                     }
                 ],
                 language: {
-                    emptyTable: "No Pending Franchisee Found"
+                    // emptyTable: "No Pending Franchisee Found"
+                    emptyTable: `
+                        <div class="technoPendingFoundPosition">
+                            <div class="d-flex justify-content-center">
+                                <img src="../assets/images/technoEnterprise/pendingTEClipboardIcon.png" alt="" class="pendingTEClipboardIcon">
+                            </div>
+                            <p class="mb-1 fs-4 fw-bolder text-center" style="color: #0d0538;">
+                                No Pending Franchisee Found
+                            </p>
+                            <p class="mb-1 fs-6 text-center" style="color: #35239a;">
+                                There are no Franchisee applications awaiting approval at the moment.
+                            </p>
+                        </div>
+                    `
                 }
             });
             function loadPendingTEList(){
@@ -467,15 +610,30 @@
             }
             
             const teRegTable = $('#example-dataTable-2').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -641,7 +799,20 @@
                     }
                 ],
                 language: {
-                    emptyTable: 'No Franchisee Found'
+                    // emptyTable: 'No Franchisee Found'
+                    emptyTable: `
+                        <div class="technoPendingFoundPosition">
+                            <div class="d-flex justify-content-center">
+                                <img src="../assets/images/technoEnterprise/registerTEBadgeIcon.png" alt="" class="registerTEBadgeIcon">
+                            </div>
+                            <p class="mb-1 fs-4 fw-bolder text-center" style="color: #0d0538;">
+                                No Registered Franchisee Found
+                            </p>
+                            <p class="mb-1 fs-6 text-center" style="color: #35239a;">
+                                There are no approved and active Franchisee in your network yet.
+                            </p>
+                        </div>
+                    `
                 }
             });
 
@@ -761,7 +932,7 @@
 
             });
             $(document).ready(function(){
-
+                loadTechnoEnterpriseData();
                 loadPendingTEList();
                 loadRegisteredTEList();
 

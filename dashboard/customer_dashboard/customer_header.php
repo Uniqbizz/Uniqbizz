@@ -185,7 +185,7 @@
                             <div class="tab-pane fade show p-4" id="all-noti-tab" role="tabpanel">
                                 <div class="empty-notification-elem">
                                     <div class="w-25 w-sm-50 pt-3 mx-auto">
-                                        <img src="<?= $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
+                                        <img src="<?= ($_SESSION['customer_type'] ?? '') === 'Premium' ? '../' . $base_url : $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
                                     </div>
                                     <div class="text-center pb-5 mt-2">
                                         <h6 class="fs-18 fw-semibold lh-base">Hey! You have no any notifications </h6>
@@ -196,7 +196,7 @@
                             <div class="tab-pane fade p-4" id="messages-tab" role="tabpanel" aria-labelledby="messages-tab">
                                 <div class="empty-notification-elem">
                                     <div class="w-25 w-sm-50 pt-3 mx-auto">
-                                        <img src="<?= $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
+                                        <img src="<?= ($_SESSION['customer_type'] ?? '') === 'Premium' ? '../' . $base_url : $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
                                     </div>
                                     <div class="text-center pb-5 mt-2">
                                         <h6 class="fs-18 fw-semibold lh-base">Hey! You have no any notifications </h6>
@@ -206,7 +206,7 @@
                             <div class="tab-pane fade p-4" id="alerts-tab" role="tabpanel" aria-labelledby="alerts-tab">
                                 <div class="empty-notification-elem">
                                     <div class="w-25 w-sm-50 pt-3 mx-auto">
-                                        <img src="<?= $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
+                                        <img src="<?= ($_SESSION['customer_type'] ?? '') === 'Premium' ? '../' . $base_url : $base_url ?>assets/images/svg/bell.svg" class="img-fluid" alt="user-pic">
                                     </div>
                                     <div class="text-center pb-5 mt-2">
                                         <h6 class="fs-18 fw-semibold lh-base">Hey! You have no any notifications </h6>

@@ -1,53 +1,121 @@
 <?php
-if ($DBtable == 'business_consultant') { // 3
-    $sql = "SELECT * FROM business_consultant WHERE business_consultant_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'business_trainee') { // 15
-    $sql = "SELECT * FROM business_trainee WHERE business_trainee_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'corporate_agency') { // 16
-    $sql = "SELECT * FROM corporate_agency WHERE corporate_agency_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'ca_travelagency') { // 11
-    $sql = "SELECT * FROM ca_travelagency WHERE ca_travelagency_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'channel_business_director') { // 18
-    $sql = "SELECT * FROM channel_business_director WHERE channel_business_director_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'ca_customer') { // 10
-    $sql = "SELECT * FROM ca_customer WHERE ca_customer_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'business_chanel_manager') { // 24,
-    $sql = "SELECT * FROM employees WHERE employee_id = '" . $id . "' AND status = '1' AND user_type=24";
-} else if ($DBtable == 'business_developement_manager') { // 25
-    $sql = "SELECT * FROM employees WHERE employee_id = '" . $id . "' AND status = '1' AND user_type=25";
-} 
-else if ($DBtable == 'business_mentor') { // 26
-    $sql = "SELECT * FROM business_mentor WHERE business_mentor_id = '" . $id . "' AND status = '1'";
-}
-else if ($DBtable == 'master_franchisee') { // 28
-    $sql = "SELECT * FROM master_franchisee WHERE master_franchisee_id = '" . $id . "' AND status = '1'";
-}
-else if ($DBtable == 'sponsor_franchisee') { // 30
-    $sql = "SELECT * FROM sponsor_franchisee WHERE sponsor_franchisee_id = '" . $id . "' AND status = '1'";
-}
-else if ($DBtable == 'sub_franchisee') { // 29
-    $sql = "SELECT * FROM sub_franchisee WHERE sub_franchisee_id = '" . $id . "' AND status = '1'";
+$sql = '';
+$sqlParams = [$id];
+
+if ($DBtable === 'business_consultant') {
+
+    $sql = "SELECT * FROM business_consultant
+            WHERE business_consultant_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'business_trainee') {
+
+    $sql = "SELECT * FROM business_trainee
+            WHERE business_trainee_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'corporate_agency') {
+
+    $sql = "SELECT * FROM corporate_agency
+            WHERE corporate_agency_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'ca_travelagency' || $DBtable === 'travel_consultant') {
+
+    $sql = "SELECT * FROM ca_travelagency
+            WHERE ca_travelagency_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'channel_business_director') {
+
+    $sql = "SELECT * FROM channel_business_director
+            WHERE channel_business_director_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'ca_customer' || $DBtable === 'customer') {
+
+    $sql = "SELECT * FROM ca_customer
+            WHERE ca_customer_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'business_chanel_manager') {
+
+    $sql = "SELECT * FROM employees
+            WHERE employee_id = ? AND status = '1' AND user_type = 24";
+
+} elseif (
+    $DBtable === 'business_developement_manager' ||
+    $DBtable === 'business_development_manager'
+) {
+
+    $sql = "SELECT * FROM employees
+            WHERE employee_id = ? AND status = '1' AND user_type = 25";
+
+} elseif ($DBtable === 'relationship_manager') {
+
+    $sql = "SELECT * FROM employees
+            WHERE employee_id = ? AND status = '1' AND user_type = 31";
+
+} elseif ($DBtable === 'employees') {
+
+    $sql = "SELECT * FROM employees
+            WHERE employee_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'business_mentor') {
+
+    $sql = "SELECT * FROM business_mentor
+            WHERE business_mentor_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'master_franchisee') {
+
+    $sql = "SELECT * FROM master_franchisee
+            WHERE master_franchisee_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'sponsor_franchisee') {
+
+    $sql = "SELECT * FROM sponsor_franchisee
+            WHERE sponsor_franchisee_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'sub_franchisee') {
+
+    $sql = "SELECT * FROM sub_franchisee
+            WHERE sub_franchisee_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'institution') {
+
+    $sql = "SELECT * FROM institution
+            WHERE institution_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'zonal_manager') {
+
+    $sql = "SELECT * FROM zonal_manager
+            WHERE zonal_manager_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'institution_branch_manager') {
+
+    $sql = "SELECT * FROM institution_branch_manager
+            WHERE institution_branch_manager_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'chief_techno_enterprise') {
+
+    $sql = "SELECT * FROM chief_techno_enterprise
+            WHERE chief_techno_enterprise_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'executive_techno_enterprise') {
+
+    $sql = "SELECT * FROM executive_techno_enterprise
+            WHERE executive_techno_enterprise_id = ? AND status = '1'";
+
+} elseif ($DBtable === 'super_techno_enterprise') {
+
+    $sql = "SELECT * FROM super_techno_enterprise
+            WHERE super_techno_enterprise_id = ? AND status = '1'";
 
 }
-else if ($DBtable == 'institution'){ // 32
-    $sql = "SELECT * FROM institution WHERE institution_id = '" . $id . "' AND status = '1'";
+
+if ($sql === '') {
+    die(
+        'Invalid or unsupported profile type: ' .
+        htmlspecialchars($DBtable, ENT_QUOTES, 'UTF-8')
+    );
 }
-else if ($DBtable == 'zonal_manager') { // 27
-    $sql = "SELECT * FROM zonal_manager WHERE zonal_manager_id = '" . $id . "' AND status = '1'";
-}
-else if ($DBtable == 'relationship_manager') { // 31
-    $sql = "SELECT * FROM employees WHERE employee_id = '" . $id . "' AND status = '1' AND user_type=31";
-} else if ($DBtable == 'institution_branch_manager') { // 33
-    $sql = "SELECT * FROM institution_branch_manager WHERE institution_branch_manager_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'chief_techno_enterprise') { // 34
-    $sql = "SELECT * FROM chief_techno_enterprise WHERE chief_techno_enterprise_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'executive_techno_enterprise') { // 34
-    $sql = "SELECT * FROM executive_techno_enterprise WHERE executive_techno_enterprise_id = '" . $id . "' AND status = '1'";
-} else if ($DBtable == 'super_techno_enterprise') { // 34
-    $sql = "SELECT * FROM super_techno_enterprise WHERE super_techno_enterprise_id = '" . $id . "' AND status = '1'";
-}
+
 $stmt = $conn->prepare($sql);
-$stmt->execute();
+$stmt->execute($sqlParams);
 
 $stmt->setFetchMode(PDO::FETCH_ASSOC);
 $reporting_manager_name = '';
@@ -100,7 +168,7 @@ if ($stmt->rowCount() > 0) {
             $designations->setFetchMode(PDO::FETCH_ASSOC);
             if ($designations->rowCount() > 0) {
                 $desig = $designations->fetch();
-                $designation = $desig['designation_name'];
+                $employeeDesignationName = $desig['designation_name'];
             }
             //get city
             $zones = $conn->prepare("SELECT zone_name FROM zone where id='" . $zone . "' and status='1' ");
@@ -389,5 +457,17 @@ if ($stmt->rowCount() > 0) {
         }
     }
 }
-$User_name = ($DBtable == 'business_developement_manager' || $DBtable == 'business_chanel_manager' || $DBtable == 'zonal_manager' || $DBtable == 'relationship_manager') ? $name : $firstname . ' ' . $lastname;
-?>
+$employeeTables = [
+    'business_developement_manager',
+    'business_development_manager',
+    'business_chanel_manager',
+    'relationship_manager',
+    'employees',
+    'zonal_manager'
+];
+
+if (in_array($DBtable, $employeeTables, true)) {
+    $User_name = $name ?? '';
+} else {
+    $User_name = trim(($firstname ?? '') . ' ' . ($lastname ?? ''));
+}

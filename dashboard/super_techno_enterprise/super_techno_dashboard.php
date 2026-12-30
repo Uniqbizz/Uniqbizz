@@ -78,7 +78,7 @@
                                 <img src="../assets/images/superTechnoImage.png" alt="Package" class="greetingImage img-fluid w-100">
                             </div>
                             <div class="greetingCard">
-                                <p class="fw-bold text-dark gap-3 fs-4">Welcome Back,<span class="" id="userName"></span>! &#128075;</p>
+                                <p class="fw-bold text-dark gap-3 fs-4">Welcome Back,&nbsp;<span class="" id="userName"></span>! &#128075;</p>
                                 <h1 class="fw-bold text-dark gap-3">Super Techno Enterprise</h1>
                                 <p class="text-dark fs-4 mb-0">You're building something great.</p>
                                 <p class="text-dark fs-4">Here's your business overview.</p>
@@ -86,8 +86,8 @@
                         </div>
                         <!-- Card section 2 -->
                         <div class="row">
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-12">
-                                <div class="card rounded-4 p-3 stCard1">
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard1">
                                     <div class="d-flex gap-3">
                                         <div class="stIcon stIcon1">
                                             <i class="fa-solid fa-user-group fa-xl"></i>
@@ -100,8 +100,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-12">
-                                <div class="card rounded-4 p-3 stCard2">
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard2">
                                     <div class="d-flex gap-3">
                                         <div class="stIcon stIcon2">
                                             <i class="fa-solid fa-user-group fa-xl"></i>
@@ -114,8 +114,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-12">
-                                <div class="card rounded-4 p-3 stCard3">
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard3">
                                     <div class="d-flex gap-3">
                                         <div class="stIcon stIcon3">
                                             <i class="fa-solid fa-user-group fa-xl"></i>
@@ -128,8 +128,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-12">
-                                <div class="card rounded-4 p-3 stCard4">
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard4">
                                     <div class="d-flex gap-3">
                                         <div class="stIcon stIcon4">
                                             <i class="fa-solid fa-wallet fa-xl"></i>
@@ -145,10 +145,13 @@
                         </div>
                         <!-- Card section 3 -->
                         <div class="row">
-                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mt-3">
-                                <div class="commission-card px-2">
+                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mb-3">
+                                <div class="commission-card px-2 mb-0">
                                     <div class="card-title d-flex justify-content-between p-2">
-                                        <p class="commission-title fs-5">Overall Commission Earned</p>
+                                        <p class="commission-title fs-5">
+                                            <i class="fa-solid fa-chart-simple fa-lg me-2" style="color: #35239a;"></i>
+                                            Overall Commission Earned
+                                        </p>
                                         <p class="">
                                             <select class="form-select yearSelect py-1" id="pyearFilter">
                                                 
@@ -205,57 +208,99 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mb-2">
-                                <div class="commission-card px-2">
-                                    <div class="commission-title">
-                                        My Wallet
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-6 col-md-12 col-sm-6 col-12">
-                                            <div class="card rounded-4 p-3 stWalletCard1">
-                                                <div class="d-flex justify-content-between">
-                                                    <div class="">
-                                                        <p class="mb-1 fs-6 fw-bold">Paid Payout</p>
-                                                        <h4 class="fw-bolder text-dark mb-1" id="total_paid_earning">&#8377; 0</h4>
+                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mb-3">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-12 mb-3">
+                                        <div class="commission-card px-2 pt-3 pb-0 mb-0">
+                                            <div class="commission-title mb-2">
+                                                <i class="fa-solid fa-wallet" style="color: #35239a;"></i>
+                                                My Wallet
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                                    <div class="card rounded-4 p-3 stWalletCard1 mb-0">
+                                                        <div class="d-flex justify-content-between">
+                                                            <div class="">
+                                                                <p class="mb-1 fs-6 fw-bold">Paid Payout</p>
+                                                                <h4 class="fw-bolder text-dark mb-1" id="total_paid_earning">&#8377; 0</h4>
+                                                            </div>
+                                                            <div class="stWalletIcon1">
+                                                                <i class="fa-solid fa-wallet"></i>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                    <div class="stWalletIcon1">
-                                                        <i class="fa-solid fa-wallet"></i>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                                    <div class="card rounded-4 p-3 stWalletCard2 mb-0">
+                                                        <div class="d-flex justify-content-between">
+                                                            <div class="">
+                                                                <p class="mb-1 fs-6 fw-bold">Pending Payout</p>
+                                                                <h4 class="fw-bolder text-dark mb-1" id="total_pending_earning">&#8377; 0</h4>
+                                                            </div>
+                                                            <div class="stWalletIcon2">
+                                                                <i class="fa-regular fa-hourglass"></i>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-6 col-md-12 col-sm-6 col-12">
-                                            <div class="card rounded-4 p-3 stWalletCard2">
-                                                <div class="d-flex justify-content-between">
-                                                    <div class="">
-                                                        <p class="mb-1 fs-6 fw-bold">Pending Payout</p>
-                                                        <h4 class="fw-bolder text-dark mb-1" id="total_pending_earning">&#8377; 0</h4>
-                                                    </div>
-                                                    <div class="stWalletIcon2">
-                                                        <i class="fa-regular fa-hourglass"></i>
-                                                    </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                        <div class="commission-card px-2 pt-3 pb-0 mb-0">
+                                            <div class="commission-title mb-2">
+                                                <i class="fa-solid fa-bolt-lightning" style="color: #35239a;"></i>
+                                                Quick Actions
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-4 mb-3 columnWidth">
+                                                    <a href="add_techno_enterprise.php" class="text-decoration-none text-dark d-block">
+                                                        <div class="card rounded-4 p-2 quickCard1 mb-0">
+                                                            <div class="d-flex justify-content-center">
+                                                                <div class="quickIcon1">
+                                                                    <i class="fa-solid fa-user-plus"></i>
+                                                                </div>
+                                                            </div>
+                                                            <p class="mb-1 fs-6 fw-bold text-center">Add <br> Techno Enterprice</p>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-4 mb-3 columnWidth">
+                                                    <a href="travel_consultants_list.php" class="text-decoration-none text-dark d-block">
+                                                        <div class="card rounded-4 p-2 quickCard2 mb-0">
+                                                            <div class="d-flex justify-content-center">
+                                                                <div class="quickIcon2">
+                                                                    <i class="fa-solid fa-users"></i>
+                                                                </div>
+                                                            </div>
+                                                            <p class="mb-1 fs-6 fw-bold text-center">View <br> Travel Consultants</p>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-4 col-4 mb-3 columnWidth">
+                                                    <a href="customers_list.php" class="text-decoration-none text-dark d-block">
+                                                        <div class="card rounded-4 p-2 quickCard3 mb-0">
+                                                            <div class="d-flex justify-content-center">
+                                                                <div class="quickIcon3">
+                                                                    <i class="fa-solid fa-users"></i>
+                                                                </div>
+                                                            </div>
+                                                            <p class="mb-1 fs-6 fw-bold text-center">View Customers</p>
+                                                        </div>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- <div class="row d-flex justify-content-center">
-                                        <div class="col-lg-5">
-                                            <a href="#">
-                                                <div class="stWalletBtn">
-                                                    <p class="fs-5 mb-0 fw-bolder">Withdraw <i class="fa-solid fa-arrow-right"></i></p>
-                                                </div>
-                                            </a>
-                                        </div>
-                                    </div> -->
                                 </div>
                             </div>
                         </div>
                         <!-- Card section 4 -->
-                        <div class="row mt-3">
-                            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-                                <div class="cardChart card border-1">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mb-3">
+                                <div class="cardChart card mb-0 border-1">
                                     <div class="card-title d-flex justify-content-between p-2">
-                                        <p class="commission-title fs-5">Customer Count (Yearly)</p>
+                                        <p class="commission-title fs-5"><i class="fa-solid fa-users fa-lg me-2" style="color: #35239a;"></i> Customer Count (Yearly)</p>
                                         <p class="">
                                             <select class="form-select yearSelect py-1" id="yearFilter">
                                                 
@@ -264,13 +309,20 @@
                                     </div>
                                     <div class="card-body">
                                         <canvas id="customerTrendChart"></canvas>
+                                        <div class="customerCountPosition" style="display: none;">
+                                            <div class="d-flex justify-content-center">
+                                                <i class="fa-solid fa-users" style="color: #35239a; font-size: 60px;"></i>
+                                            </div>
+                                            <p class="mb-1 fs-5 fw-bold text-center">No customer data yet</p>
+                                            <p class="mb-1 fs-6 text-center">Start by adding customers and <br> activate more holiday accounts.</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-                                <div class="cardChart card border-1">
+                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 mb-3">
+                                <div class="cardChart card mb-0 border-1">
                                     <div class="card-title d-flex justify-content-between p-2">
-                                        <p class="commission-title fs-5">Techno Enterprise Enrollment Count (Yearly)</p>
+                                        <p class="commission-title fs-5"><i class="fa-solid fa-city fa-lg me-2" style="color: #35239a;"></i> Techno Enterprise Enrollment Count (Yearly)</p>
                                         <p class="">
                                             <select class="form-select yearSelect py-1" id="enrollmentYearFilter">
                                             </select>
@@ -278,45 +330,41 @@
                                     </div>
                                     <div class="card-body">
                                         <canvas id="enrollmentTrendChart"></canvas>
+                                        <div class="technoEnrollmentPosition" style="display: none;">
+                                            <div class="d-flex justify-content-center">
+                                                <i class="fa-solid fa-house" style="color: #35239a; font-size: 60px;"></i>
+                                            </div>
+                                            <p class="mb-1 fs-5 fw-bold text-center">No enrollments yet</p>
+                                            <p class="mb-1 fs-6 text-center">Onboard Techno Enterprises <br> and grow your network.</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <!-- Card section 5 -->
                         <div class="row">
-                            <div class="col-lg-5 col-sm-12 col-12">
-
-                                <div class="card rounded-4 border-1 p-3 h-100">
-
+                            <div class="col-lg-5 col-sm-12 col-12 mb-3">
+                                <div class="card rounded-4 border-1 p-3 h-100 mb-0">
                                     <div class="card-title d-flex justify-content-between align-items-center">
-
                                         <p class="commission-title fs-5 mb-0">
-                                            Recent Activities
+                                            <i class="fa-solid fa-clock-rotate-left fa-lg me-2" style="color: #35239a;"></i>Recent Activities
                                         </p>
                                         <a href="recent_activities.php" class="fs-6 fw-bold">
                                             View All
                                         </a>
-
                                     </div>
-
-                                    <div
-                                        class="cardDetails mt-3"
-                                        id="recentActivitiesContainer"
-                                    >
-
+                                    <div class="cardDetails mt-3" id="recentActivitiesContainer">
                                         <div class="text-center py-4">
                                             Loading...
                                         </div>
-
                                     </div>
-
                                 </div>
-
                             </div>
-                            <div class="col-lg-7 col-sm-12 col-12">
-                                <div class="card rounded-4 border-1 p-3">
+                            <div class="col-lg-7 col-sm-12 col-12 mb-3">
+                                <div class="card rounded-4 border-1 p-3 mb-0">
                                     <div class="card-title d-flex justify-content-start">
                                         <p class="commission-title fs-5 mb-1">
+                                            <i class="fa-solid fa-chart-simple fa-lg me-2" style="color: #35239a;"></i>
                                             Techno Enterprise Performance
                                         </p>
                                     </div>
@@ -338,7 +386,7 @@
                             </div>
                         </div>
                         <!-- card section 6 -->
-                        <div class="supportImagePosition mt-2">
+                        <div class="supportImagePosition">
                             <img src="../assets/images/supportImage.png" alt="Referral Image" class="supportImage">
                             <div class="supportDetails">
                                 <h3 class="text-white fw-bolder fs-2">Need Help Planning?</h3>
@@ -533,7 +581,7 @@
             function loadYearDropdown() {
 
                 const currentYear = new Date().getFullYear();
-                const startYear = 2023; // change if required
+                const startYear = 2025; // change if required
 
                 let options = '';
 
@@ -754,40 +802,87 @@
                             $.each(res.data.years, function(i, year) {
 
                                 options += `
-                                    <option value="${year}">
-                                        ${year}
-                                    </option>
+                                    <option value="${year}">${year}</option>
                                 `;
 
                             });
 
-                            $('#yearFilter').html(options);
-
-                            $('#yearFilter').val(
-                                res.data.selected_year
-                            );
+                            $('#yearFilter')
+                                .html(options)
+                                .val(res.data.selected_year);
 
                             yearsLoaded = true;
                         }
 
                         /*
                         |--------------------------------------------------------------------------
-                        | Chart Data
+                        | Check Customer Enrollment Data
+                        |--------------------------------------------------------------------------
+                        */
+
+                        let customerTrend = Array.isArray(res.data.customer_trend)
+                            ? res.data.customer_trend
+                            : [];
+
+                        let hasEnrollments = customerTrend.some(function(item) {
+                            return parseInt(item.total, 10) > 0;
+                        });
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | No Data Available
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (!hasEnrollments) {
+
+                            $('.customerCountPosition').show();
+                            // $('#customerTrendChart').hide();
+
+                            // Clear previous chart data
+                            customerTrendChart.data.datasets[0].data = Array(12).fill(0);
+
+                            customerTrendChart.update();
+
+                            return;
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Show Chart
+                        |--------------------------------------------------------------------------
+                        */
+
+                        $('.customerCountPosition').hide();
+                        $('#customerTrendChart').show();
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Prepare Chart Data
                         |--------------------------------------------------------------------------
                         */
 
                         let chartData = Array(12).fill(0);
 
-                        $.each(res.data.customer_trend, function(index, item) {
+                        $.each(customerTrend, function(index, item) {
 
-                            let monthIndex = parseInt(item.month) - 1;
+                            let monthIndex = parseInt(item.month, 10) - 1;
 
-                            chartData[monthIndex] = parseInt(item.total) || 0;
+                            if (monthIndex >= 0 && monthIndex < 12) {
+
+                                chartData[monthIndex] = parseInt(item.total, 10) || 0;
+
+                            }
 
                         });
 
-                        customerTrendChart.data.datasets[0].data =
-                            chartData;
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Update Chart
+                        |--------------------------------------------------------------------------
+                        */
+
+                        customerTrendChart.data.datasets[0].data = chartData;
 
                         customerTrendChart.update();
 
@@ -1177,7 +1272,7 @@
 
                         plugins: {
                             legend: {
-                                display: true
+                                display: false
                             }
                         },
 
@@ -1248,6 +1343,43 @@
 
                             enrollmentYearsLoaded = true;
                         }
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Check Enrollment Data
+                        |--------------------------------------------------------------------------
+                        */
+
+                        let hasEnrollments =
+                            Array.isArray(res.data.te_trend) &&
+                            res.data.te_trend.some(function(row) {
+                                return parseInt(row.te_count, 10) > 0;
+                            });
+
+                        if (!hasEnrollments) {
+
+                            $('.technoEnrollmentPosition').show();
+
+                            // $('#enrollmentTrendChart').hide();
+
+                            // Clear previous chart data
+                            enrollmentTrendChart.data.datasets[0].data = Array(12).fill(0);
+
+                            enrollmentTrendChart.update();
+
+                            return;
+
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Show Chart
+                        |--------------------------------------------------------------------------
+                        */
+
+                        $('.technoEnrollmentPosition').hide();
+
+                        $('#enrollmentTrendChart').show();
+
 
                         /*
                         |--------------------------------------------------------------------------
@@ -1327,8 +1459,25 @@
 
                             html = `
                                 <tr>
-                                    <td colspan="3" class="text-center py-4">
-                                        No data found
+                                    <td colspan="3" class="position-relative" style="height: 200px;">
+
+                                        <div class="tePerformanceBodyPosition">
+
+                                            <div class="d-flex justify-content-center">
+                                                <i class="fa-solid fa-chart-simple" style="color: #35239a; font-size: 60px;">
+                                                </i>
+                                            </div>
+
+                                            <p class="mb-1 fs-5 fw-bold text-center">
+                                                No data found
+                                            </p>
+
+                                            <p class="mb-1 fs-6 text-center">
+                                                Enroll Techno Enterprises (TEs) to view performance.
+                                            </p>
+
+                                        </div>
+
                                     </td>
                                 </tr>
                             `;
@@ -1460,14 +1609,12 @@
                         if (html === '') {
 
                             html = `
-                                <div class="text-center py-5">
-
-                                    <i class="fa-solid fa-clock-rotate-left fa-3x text-muted mb-3"></i>
-
-                                    <p class="text-muted mb-0">
-                                        No Recent Activities Found
-                                    </p>
-
+                                <div class="recentActivitiesPosition">
+                                    <div class="d-flex justify-content-center">
+                                        <i class="fa-solid fa-clock-rotate-left" style="color: #35239a; font-size: 60px;"></i>
+                                    </div>
+                                    <p class="mb-1 fs-5 fw-bold text-center">No enrollments yet</p>
+                                    <p class="mb-1 fs-6 text-center">Onboard Techno Enterprises <br> and grow your network.</p>
                                 </div>
                             `;
                         }

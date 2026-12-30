@@ -136,7 +136,7 @@
                                                                 <th data-ordering="false">Phone & Email</th>
                                                                 <th data-ordering="false">Joining Date</th>
                                                                 <th data-ordering="false">Status</th>
-                                                                <!-- <th data-ordering="false">Action</th> -->
+                                                                <th data-ordering="false">Action</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody id="cuTableBody">
@@ -263,15 +263,30 @@
         
         <script>
             const cuTable = $('#example-dataTable').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -373,37 +388,37 @@
                             }
                         }
                     },
-                    // {
-                    //     data: null,
-                    //     orderable: false,
-                    //     searchable: false,
-                    //     className: 'none',
-                    //     render: function(data) {
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        className: 'all',
+                        render: function(data) {
 
-                    //         return `
-                    //             <form action="edit_customer.php" method="POST" class="m-0">
-                    //                 <input
-                    //                     type="hidden"
-                    //                     name="id"
-                    //                     value="${data.id}"
-                    //                 >
-                    //                 <input
-                    //                         type="hidden"
-                    //                         name="status"
-                    //                         value="1"
-                    //                     >
-                    //                 <button
-                    //                     type="submit"
-                    //                     class="border-0 bg-transparent p-0 w-100"
-                    //                 >
-                    //                     <p class="teViewBtn text-center fw-bold mb-0">
-                    //                         <i class="fa-solid fa-eye me-2 mt-1"></i>View
-                    //                     </p>
-                    //                 </button>
-                    //             </form>
-                    //         `;
-                    //     }
-                    // }
+                            return `
+                                <form action="edit_customer.php" method="POST" class="m-0">
+                                    <input
+                                        type="hidden"
+                                        name="id"
+                                        value="${data.id}"
+                                    >
+                                    <input
+                                            type="hidden"
+                                            name="status"
+                                            value="2"
+                                        >
+                                    <button
+                                        type="submit"
+                                        class="border-0 bg-transparent p-0 w-100"
+                                    >
+                                        <p class="teViewBtn text-center fw-bold mb-0">
+                                            <i class="fa-solid fa-eye me-2 mt-1"></i>View
+                                        </p>
+                                    </button>
+                                </form>
+                            `;
+                        }
+                    }
                 ],
                 language: {
                     emptyTable: "No Pending Customers Found"
@@ -441,15 +456,30 @@
             }
             
             const cuRegTable = $('#example-dataTable-2').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [

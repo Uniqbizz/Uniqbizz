@@ -26,23 +26,42 @@ try {
     // =====================================================
     function generateRequestId($conn)
     {
-        do {
-            // 4-bit randomness
-            $requestId =
-            "RQ" .
-            date("ymdHis") .
-            strtoupper(bin2hex(random_bytes(4)));
-            $stmt = $conn->prepare("
-                SELECT id
-                FROM request_details
-                WHERE request_id = :request_id
-                LIMIT 1
-            ");
-            $stmt->execute([
-                ":request_id" => $requestId
-            ]);
-        } while ($stmt->fetch());
-        return $requestId;
+        $prefix = 'RQ' . date('my'); // Example: RQ1026
+
+        $stmt = $conn->prepare("
+            SELECT request_id
+            FROM request_details
+            WHERE request_id LIKE :prefix
+            ORDER BY CAST(RIGHT(request_id, 4) AS UNSIGNED) DESC
+            LIMIT 1
+        ");
+
+        $stmt->execute([
+            ':prefix' => $prefix . '%'
+        ]);
+
+        $lastRequestId = $stmt->fetchColumn();
+
+        if ($lastRequestId !== false) {
+            $lastNumber = (int) substr($lastRequestId, -4);
+            $nextNumber = $lastNumber + 1;
+        } else {
+            // Starting suffix: 0111
+            $nextNumber = 111;
+        }
+
+        if ($nextNumber > 9999) {
+            throw new RuntimeException(
+                'Request ID limit reached for this month.'
+            );
+        }
+
+        return $prefix . str_pad(
+            (string) $nextNumber,
+            4,
+            '0',
+            STR_PAD_LEFT
+        );
     }
     $requestId = generateRequestId($conn);
     // =====================================================
@@ -54,8 +73,6 @@ try {
     // =====================================================
     $travelStartDate =$_POST['travel_start_date'] ?? null;
     $travelEndDate =$_POST['travel_end_date'] ?? null;
-    $customerPickup =trim($_POST['pickup_location'] ?? '');
-    $customerDrop =trim($_POST['drop_location'] ?? '');
     $guestFullName =trim($_POST['guestFullName'] ?? '');
     $guestPhone =trim($_POST['guestPhone'] ?? '');
     $guestEmail =trim($_POST['guestEmail'] ?? '');
@@ -182,6 +199,17 @@ try {
     // =====================================================
     $pickupPoint =$package['travel_from'] ?? '';
     $dropPoint =$package['travel_to'] ?? '';
+    //customer requested
+    $customerPickup =trim($_POST['pickup_location'] ?? '');
+    $customerDrop =trim($_POST['drop_location'] ?? '');
+    // Blank customer locations if they match the package locations
+    if (strcasecmp($customerPickup, $pickupPoint) === 0) {
+        $customerPickup = '';
+    }
+
+    if (strcasecmp($customerDrop, $dropPoint) === 0) {
+        $customerDrop = '';
+    }
     // =====================================================
     // NIGHTS / DAYS
     // =====================================================
@@ -194,8 +222,7 @@ try {
     $nights = max(0, $calendarDays - 1);
 
     // Your business rule:
-    // 5 calendar days = 4 Nights / 3 Days
-    $days = max(0, $calendarDays - 2);
+    $days = max(0, $calendarDays);
 
     $noOfNightsDays =$nights . " Nights / " . $days . " Days";
     // =====================================================
@@ -262,7 +289,6 @@ try {
     // GROSS PRICE
     // Before coupon discount
     // =====================================================
-    $grossPrice =$subtotal +$convenienceFee +$gst;
     // =====================================================
     // JSON DATA
     // =====================================================
@@ -315,8 +341,6 @@ try {
             gst,
             coupons_applied_count,
             coupon_discount,
-            base_price,
-            gross_price,
             final_price,
             coupons,
             rooms,
@@ -363,8 +387,6 @@ try {
             :gst,
             :coupon_applied_count,
             :coupon_discount,
-            :base_price,
-            :gross_price,
             :final_price,
             :coupons,
             :rooms,
@@ -458,8 +480,6 @@ try {
         // -------------------------------------------------
         // FINAL PRICING
         // -------------------------------------------------
-        'base_price'  => $subtotal,
-        'gross_price' => $grossPrice,
         'final_price' => $finalPrice,
         // -------------------------------------------------
         // JSON

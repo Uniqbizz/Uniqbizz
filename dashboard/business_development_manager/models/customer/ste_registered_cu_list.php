@@ -65,7 +65,7 @@
                     ON ta.reference_no = ca.corporate_agency_id
 
                 INNER JOIN business_mentor ste
-                    ON ta.reference_no = ste.business_mentor_id
+                    ON ca.reference_no = ste.business_mentor_id
 
                 WHERE ste.reference_no = :user_id
                 AND cu.status IN (1,3)
@@ -197,7 +197,7 @@
                     ON ta.reference_no = ca.sub_franchisee_id
 
                 INNER JOIN business_mentor ste
-                    ON ta.reference_no = ste.business_mentor_id
+                    ON ca.reference_no = ste.business_mentor_id
 
                 WHERE ste.reference_no = :user_id
                 AND cu.status IN (1,3)

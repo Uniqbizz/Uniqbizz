@@ -885,7 +885,8 @@
                 }
 
                 const data = res.data;
-
+                $("#user_id_name").val(data.registrant);
+                $("#reference_name").val(data.reference_no);
                 $("#firstname").val(data.firstname);
                 $("#lastname").val(data.lastname);
 

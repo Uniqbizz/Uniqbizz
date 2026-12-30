@@ -473,7 +473,7 @@
         <script src="<?= $base_url ?>assets/libs/swiper/swiper-bundle.min.js"></script>
 
         <!-- App js -->
-        <script src="<?= $base_url ?>assets/js/app.js"></script>
+        <script src="<?= $base_url ?>assets/js/app1.js"></script>
 
         <script src="<?= $base_url ?>assets/libs/chart.js/Chart-2.5.0.min.js"></script>
 

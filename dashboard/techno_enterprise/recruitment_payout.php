@@ -191,7 +191,7 @@
                                                                         </p>
                                                                     </div>
                                                                     <?php 
-                                                                        $totalPayout = "SELECT SUM($columnCommision) as total_payable FROM $tablename WHERE $columnDesignation = '".$userId."'  AND  $columnStatus = '1'";
+                                                                        $totalPayout = "SELECT SUM($columnCommision) as total_payable FROM $tablename WHERE $columnDesignation = '".$userId."'";
                                                                         $Payout = $conn -> prepare($totalPayout);
                                                                         $Payout -> execute();
                                                                         $Payout -> setFetchMode(PDO::FETCH_ASSOC);
@@ -645,7 +645,7 @@
                                     <p class="font-size-18 pt-3">Total Payout<span class="fw-bold font-size-12 date-layout layout-1"><?php echo "$date" ?></span></p>
                                     <div class="d-flex justify-content-between">
                                         <?php 
-                                            $totalPayout = "SELECT SUM($columnCommision) as total_payable FROM $tablename WHERE $columnDesignation = '".$userId."'  AND  $columnStatus = '1'";
+                                            $totalPayout = "SELECT SUM($columnCommision) as total_payable FROM $tablename WHERE $columnDesignation = '".$userId."'";
                                             $Payout = $conn -> prepare($totalPayout);
                                             $Payout -> execute();
                                             $Payout -> setFetchMode(PDO::FETCH_ASSOC);
@@ -844,11 +844,42 @@
         <script src="../assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
         <script src="../assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
         <script>
-            $(document).ready(function(){
-                $("#payoutDetailsTable").DataTable();
-                $("#previous_payout_table").DataTable();
-                $("#next_payout_table").DataTable();
-                $("#total_payout_table").DataTable();
+            $(document).ready(function () {
+
+                const tableIds = [
+                    '#payoutDetailsTable',
+                    '#previous_payout_table',
+                    '#next_payout_table',
+                    '#total_payout_table'
+                ];
+
+                tableIds.forEach(function (tableId) {
+
+                    const $table = $(tableId);
+
+                    // Skip if the table does not exist.
+                    if (!$table.length) {
+                        return;
+                    }
+
+                    // Skip if DataTables is already initialized.
+                    if ($.fn.DataTable.isDataTable(tableId)) {
+                        return;
+                    }
+
+                    // Initialize DataTables even when the table has no data.
+                    $table.DataTable({
+                        responsive: true,
+                        pageLength: 10,
+                        lengthChange: true,
+                        lengthMenu: [10, 25, 50, 100],
+                        language: {
+                            emptyTable: 'No payout records found.',
+                            zeroRecords: 'No matching payout records found.'
+                        }
+                    });
+                });
+
             });
 
         </script>

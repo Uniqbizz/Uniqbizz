@@ -21,6 +21,7 @@ $userId = $_SESSION['user_id']??'0';
 require 'connect.php';
 include 'assets/submit/tour_details_data.php';
 
+
 $vehicleOptions = [
     [
         'value' => 4,
@@ -31,20 +32,8 @@ $vehicleOptions = [
     [
         'value' => 6,
         'name'  => '6 Seater',
-        'type'  => 'SUV',
+        'type'  => 'Ertiga / Innova',
         'icon'  => 'ri-car-line'
-    ],
-    [
-        'value' => 7,
-        'name'  => '7 Seater',
-        'type'  => 'SUV / Innova',
-        'icon'  => 'ri-car-line'
-    ],
-    [
-        'value' => 9,
-        'name'  => '9 Seater',
-        'type'  => 'Luxury Van',
-        'icon'  => 'ri-bus-line'
     ],
     [
         'value' => 12,
@@ -53,51 +42,33 @@ $vehicleOptions = [
         'icon'  => 'ri-bus-line'
     ],
     [
-        'value' => 15,
-        'name'  => '15 Seater',
+        'value' => 16,
+        'name'  => '16 Seater',
         'type'  => 'Tempo Traveller',
         'icon'  => 'ri-bus-line'
     ],
     [
-        'value' => 17,
-        'name'  => '17 Seater',
-        'type'  => 'Mini Bus',
+        'value' => 18,
+        'name'  => '18 Seater',
+        'type'  => 'Tempo Traveller',
         'icon'  => 'ri-bus-line'
     ],
     [
-        'value' => 20,
-        'name'  => '20 Seater',
-        'type'  => 'Mini Bus',
+        'value' => 22,
+        'name'  => '22 Seater',
+        'type'  => 'Tempo Traveller',
         'icon'  => 'ri-bus-line'
     ],
     [
-        'value' => 25,
-        'name'  => '25 Seater',
-        'type'  => 'Mini Bus',
-        'icon'  => 'ri-bus-line'
-    ],
-    [
-        'value' => 27,
-        'name'  => '27 Seater',
-        'type'  => 'Bus',
-        'icon'  => 'ri-bus-line'
-    ],
-    [
-        'value' => 32,
-        'name'  => '32 Seater',
-        'type'  => 'Bus',
+        'value' => 26,
+        'name'  => '26 Seater',
+        'type'  => 'Tempo Traveller',
         'icon'  => 'ri-bus-line'
     ],
     [
         'value' => 35,
         'name'  => '35 Seater',
         'type'  => 'Bus',
-        'icon'  => 'ri-bus-line'
-    ],
-    [
-        'value' => 40,
-        'name'  => '40 Seater',
-        'type' => 'Bus',
         'icon'  => 'ri-bus-line'
     ],
     [
@@ -212,7 +183,7 @@ $vehicleOptions = [
                                 <div class="card cardShadow">
                                     <div class="d-flex tabDisplayBlock">
                                         <div>
-                                            <img src="<?= $galleryImages[0]['image'] ?>" alt="" class="requestQuotePackageImg">
+                                            <img src="<?= $coverImage ?>" alt="" class="requestQuotePackageImg">
                                         </div>
                                         <div class="p-3 widthStretch">
                                             <p class="fw-bolder text-black mb-1 fs-5" id="pack_name"><?= $package['name'] ?></p>
@@ -236,15 +207,50 @@ $vehicleOptions = [
                                             <div class="p-2 priceGreenBtn">
                                                 <div class="d-flex justify-content-center align-items-end">Starting from 
                                                     <div class="d-block mx-2">
-                                                        <?php if ($showGuestPrice && $adultDisplayPrice < $adultPrice): ?>
+                                                        <?php if ($showGuestPrice && $adultDisplayPrice > $adultPrice): ?>
                                                             <p class="priceTextGreen1 fontSize10 text-center d-block">
-                                                                &#8377; <?= number_format($adultPrice, 2) ?> /-
+                                                                &#8377; <?= number_format($adultDisplayPrice, 2) ?> /-
                                                             </p>
                                                         <?php endif; ?>
-                                                        <p class="priceTextGreen">&#8377;<?= number_format($adultDisplayPrice, 2) ?> /-</p>
+                                                        <p class="priceTextGreen">&#8377;<?= (!$showGuestPrice)?number_format($adultDisplayPrice, 2):number_format($adultPrice, 2) ?> /-</p>
                                                     </div>
                                                      per adult
                                                 </div>
+                                            </div>
+                                            <?php
+                                                $formattedValidity = !empty($validity)
+                                                    ? date('d-F-Y', strtotime($validity))
+                                                    : '';
+                                            ?>
+
+                                            <div class="d-flex flex-column gap-1 mt-2">
+
+                                                <!-- Package Validity -->
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <i class="ri-calendar-check-line text-success"></i>
+                                                    <span class="small">
+                                                        Package validity:
+                                                        <strong class="priceTextGreen">
+                                                            <?= htmlspecialchars($formattedValidity) ?>
+                                                        </strong>
+                                                    </span>
+                                                </div>
+
+                                                <!-- Coupon Applicability -->
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <?php if (isset($_SESSION['user_type_id_value']) && $_SESSION['user_type_id_value'] == 10 && (int)$couponApplicable === 1) { ?>
+                                                        <i class="ri-coupon-3-line text-success"></i>
+                                                        <span class="small text-success">
+                                                            Coupons applicable on this package
+                                                        </span>
+                                                    <?php } else { ?>
+                                                        <i class="ri-coupon-3-line text-danger"></i>
+                                                        <span class="small text-danger">
+                                                            Coupons not applicable on this package
+                                                        </span>
+                                                    <?php } ?>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -396,27 +402,34 @@ $vehicleOptions = [
                                         </div>
                                     </div>
                                     <div class="card cardRoom mt-3 p-3" id="roomRecommendation">
-                                        <p class="fontSize10 fw-bold">Room 1</p>
-                                        <div class="row">
-                                            <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
-                                                <div class="d-flex justify-content-between mobileDisplayBlock">
-                                                    <div>
-                                                        <p class="fontSize10 fw-bold"><i class="ri-hotel-bed-fill destination-title fs-6"></i> 1 Double Bed</p>
-                                                        <p class="fontSize10">1 Pax will be accommendated in 1 room.</p>
-                                                    </div>
-                                                    <div class="py-1 px-2 text-center text-success-emphasis bg-success-subtle border border-success-subtle rounded-3 recommendedBtn fw-bold fontSize10">
-                                                        Recommended
+                                        <div class="roomRecommendationItem">
+                                            <p class="fontSize10 fw-bold">Room 1</p>
+
+                                            <div class="row">
+                                                <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
+                                                    <div class="d-flex justify-content-between mobileDisplayBlock">
+                                                        <div>
+                                                            <p class="fontSize10 fw-bold">
+                                                                <i class="ri-hotel-bed-fill destination-title fs-6"></i>
+                                                                1 Double Bed
+                                                            </p>
+                                                            <p class="fontSize10">
+                                                                1 Pax will be accommodated in 1 room.
+                                                            </p>
+                                                        </div>
+
+                                                        <div class="py-1 px-2 text-center text-success-emphasis bg-success-subtle border border-success-subtle rounded-3 recommendedBtn fw-bold fontSize10">
+                                                            Recommended
+                                                        </div>
                                                     </div>
                                                 </div>
+
+                                                <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
+                                                    <button class="btn modifyBtn" type="button" data-room="1">
+                                                        Modify Rooms
+                                                    </button>
+                                                </div>
                                             </div>
-                                            <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
-                                                <button class="btn modifyBtn" type="button">Modify Rooms</button>
-                                            </div>
-                                        </div>
-                                        <div class="d-flex justify-content-center">
-                                            <button class="btn addRoomBtn" type="button">
-                                                Add Room (If more travellers)
-                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -549,8 +562,8 @@ $vehicleOptions = [
                                                 <p class="fontSize10">Infant</p>
                                             </div>
                                             <div>
-                                                <p class="fontSize10 text-end">&#8377; <?= number_format($adultDisplayPrice, 2) ?></p>
-                                                <p class="fontSize10 text-end">&#8377; <?= number_format($childDisplayPrice, 2) ?></p>
+                                                <p class="fontSize10 text-end">&#8377; <?= (!$showGuestPrice)?number_format($adultDisplayPriceRD, 2):number_format($adultPriceRD, 2) ?></p>
+                                                <p class="fontSize10 text-end">&#8377; <?= (!$showGuestPrice)?number_format($childDisplayPriceRD, 2):number_format($childPriceRD, 2) ?></p>
                                                 <p class="fontSize10 text-end">FREE</p>
                                             </div>
                                         </div>
@@ -560,19 +573,19 @@ $vehicleOptions = [
                                         <p class="fw-bold">Price Based on Travelers</p>
                                         <div class="d-flex justify-content-between">
                                             <div>
-                                                <p class="fontSize10">Adult: <span class="" id="totalAdultCount">1</span> x &#8377; <?= number_format($adultDisplayPrice, 2) ?></p>
-                                                <p class="fontSize10">Children: <span class="" id="totalChildrenCount">0</span> x &#8377; <?= number_format($childDisplayPrice, 2) ?></p>
+                                                <p class="fontSize10">Adult: <span class="" id="totalAdultCount">1</span> x &#8377; <?= (!$showGuestPrice)?number_format($adultDisplayPriceRD, 2):number_format($adultPriceRD, 2) ?></p>
+                                                <p class="fontSize10">Children: <span class="" id="totalChildrenCount">0</span> x &#8377; <?= (!$showGuestPrice)?number_format($childDisplayPriceRD, 2):number_format($childPriceRD, 2) ?></p>
                                                 <p class="fontSize10">Infant: <span class="" id="totalInfantCount">0</span> x FREE</p>
                                             </div>
                                             <div>
-                                                <p class="fontSize10 text-end" id="adultTotal">&#8377; <?= number_format($adultDisplayPrice, 2) ?></p>
+                                                <p class="fontSize10 text-end" id="adultTotal">&#8377; <?= (!$showGuestPrice)?number_format($adultDisplayPriceRD, 2):number_format($adultPriceRD, 2) ?></p>
                                                 <p class="fontSize10 text-end" id="childrenTotal">&#8377; 0</p>
                                                 <p class="fontSize10 text-end">&#8377; 0</p>
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-between">
                                             <p class="fw-bold">Subtotal</p>
-                                            <p class="fontSize13 fw-bold" id="subTotal">&#8377; <?= number_format($adultDisplayPrice, 2) ?></p>
+                                            <p class="fontSize13 fw-bold" id="subTotal">&#8377; <?= (!$showGuestPrice)?number_format($adultDisplayPriceRD, 2):number_format($adultPriceRD, 2) ?></p>
                                         </div>
                                     </div>
                                     <hr class="my-1 border border-2 mx-3">
@@ -580,16 +593,17 @@ $vehicleOptions = [
                                         <p class="fw-bold">Transport</p>
                                         <div class="d-flex justify-content-between">
                                             <div>
-                                                <p class="fontSize10" id="selectedVehicleText">4 Seater AC Vehicle (For 1 Pax)</p>
+                                                <p class="fontSize10" id="selectedVehicleText">4 Seater Sedan (For 1 Pax)</p>
                                                 <a href="#" class="fontSize10 text-primary" id="changeVehicle">Change Vehicle</a>
                                             </div>
                                             <div>
-                                                <p class="fontSize10 text-end">Included</p>
+                                                <!-- <p class="fontSize10 text-end">Included</p> -->
                                             </div>
                                         </div>
                                     </div>
                                     
                                     <?php if(isset($_SESSION['user_type_id_value']) && $_SESSION['user_type_id_value'] == 10 && $_SESSION['customer_type'] == 'Neo Select'){  ?>
+                                    <?php if($couponApplicable == 1): ?>
                                     <hr class="my-1 border border-2 mx-3">
                                     <div class="p-3 pb-0">
                                         <p class="fontSize10 fw-bold mb-2">
@@ -611,7 +625,18 @@ $vehicleOptions = [
                                             - ₹ 0
                                         </p>
                                     </div>
+                                    <hr class="my-1 border border-2 mx-3">
+                                    <div class=" p-3 d-flex justify-content-between px-3">
+                                        <p class="fontSize10 textDark fw-bold">
+                                            After Discount
+                                        </p>
+                                        <p class="fontSize10 textDark fw-bold text-end"
+                                        id="totalAfterCouponDiscount">
+                                            - ₹ 0
+                                        </p>
+                                    </div>
                                     <?php
+                                    endif;
                                     $referralWalletBalance = $referralBalance ?? 0;
                                     $discountWalletBalance = $discountBalance ?? 0;
                                     ?>
@@ -669,36 +694,111 @@ $vehicleOptions = [
                                             </div>
                                         </div>
                                         <!-- COUPON SELECT -->
-                                        <div class="package-coupon-box d-flex justify-content-between">
-                                            <i class="ri-coupon-3-line"></i>
-                                            <div class="coupon-select-wrapper">
-                                                <select id="packageCouponSelect" class="form-select fontSize10 selectPadding coupon-select1">
-                                                    <option value="">Select Coupon</option>
-                                                    <?php if (!empty($cuCoupons)): ?>
-                                                        <optgroup label="Primary Coupons">
-                                                            <?php foreach ($cuCoupons as $coupon): ?>
-                                                                <option value="<?= htmlspecialchars($coupon['code']) ?>" data-type="primary" data-amount="<?= htmlspecialchars($coupon['coupon_amt']) ?>">
-                                                                    <?= htmlspecialchars($coupon['code']) ?>
-                                                                </option>
-                                                            <?php endforeach; ?>
-                                                        </optgroup>
-                                                    <?php endif; ?>
-                                                    <?php if (!empty($loyaltyCoupons)): ?>
-                                                        <optgroup label="Loyalty Coupons">
-                                                            <?php foreach ($loyaltyCoupons as $coupon): ?>
-                                                                <option value="<?= htmlspecialchars($coupon['code']) ?>" data-type="loyalty" data-amount="<?= htmlspecialchars($coupon['coupon_amt']) ?>">
-                                                                    <?= htmlspecialchars($coupon['code']) ?>
-                                                                </option>
-                                                            <?php endforeach; ?>
-                                                        </optgroup>
-                                                    <?php endif; ?>
-                                                </select>
+                                        <div class="package-coupon-box">
+                                            <?php if($couponApplicable == 1): ?>
+                                            <!-- COUPON SELECTION ROW -->
+                                            <div class="d-flex align-items-center gap-2 mb-3">
+
+                                                <i class="ri-coupon-3-line"></i>
+
+                                                <div class="coupon-select-wrapper flex-grow-1">
+                                                    <select id="packageCouponSelect"
+                                                            class="form-select fontSize10 selectPadding coupon-select1">
+
+                                                        <option value="">Select Coupon</option>
+
+                                                        <?php if (!empty($cuCoupons)): ?>
+                                                            <optgroup label="Primary Coupons">
+                                                                <?php foreach ($cuCoupons as $coupon): ?>
+                                                                    <option value="<?= htmlspecialchars($coupon['code']) ?>"
+                                                                            data-type="primary"
+                                                                            data-amount="<?= htmlspecialchars($coupon['coupon_amt']) ?>">
+                                                                        <?= htmlspecialchars($coupon['code']) ?>
+                                                                    </option>
+                                                                <?php endforeach; ?>
+                                                            </optgroup>
+                                                        <?php endif; ?>
+
+                                                        <?php if (!empty($loyaltyCoupons)): ?>
+                                                            <optgroup label="Loyalty Coupons">
+                                                                <?php foreach ($loyaltyCoupons as $coupon): ?>
+                                                                    <option value="<?= htmlspecialchars($coupon['code']) ?>"
+                                                                            data-type="loyalty"
+                                                                            data-amount="<?= htmlspecialchars($coupon['coupon_amt']) ?>">
+                                                                        <?= htmlspecialchars($coupon['code']) ?>
+                                                                    </option>
+                                                                <?php endforeach; ?>
+                                                            </optgroup>
+                                                        <?php endif; ?>
+
+                                                    </select>
+                                                </div>
+
                                             </div>
-                                            <!-- DISCOUNT -->
-                                            <div class="package-discount">
-                                                <span class="text-muted fontSize10">Discount</span>
-                                                <span class="discountGreen fw-bold fontSize10" id="packageCouponDiscount"> ₹ 0</span>
+                                            
+                                            <!-- COUPON DISCOUNT ROW -->
+                                            <div class="d-flex justify-content-between align-items-center px-2 mb-3">
+
+                                                <span class="text-muted fontSize10">
+                                                    Coupon Discount
+                                                </span>
+
+                                                <span class="discountGreen fw-bold fontSize10"
+                                                    id="packageCouponDiscount">
+                                                    ₹ 0
+                                                </span>
+
                                             </div>
+                                            
+                                            <hr class="my-1 border border-2 mx-3">
+                                            <div class=" p-3 d-flex justify-content-between px-3">
+                                                <p class="fontSize10 textDark fw-bold">
+                                                    After Discount
+                                                </p>
+                                                <p class="fontSize10 textDark fw-bold text-end"
+                                                id="totalAfterCouponDiscount">
+                                                    - ₹ 0
+                                                </p>
+                                            </div>
+                                            <?php 
+                                            endif; 
+                                            $referralWalletBalance = $referralBalance ?? 0;
+                                            ?>
+
+                                            <hr class="my-2 border border-2">
+
+                                            <!-- REFERRAL WALLET ROW -->
+                                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 px-2">
+
+                                                <div>
+                                                    <p class="fontSize10 discountGreen fw-bold mb-1">
+                                                        <i class="ri-wallet-3-line me-1"></i>
+                                                        Referral Wallet
+                                                    </p>
+
+                                                    <p class="fontSize10 text-muted mb-0"
+                                                    id="referralWalletBalance">
+                                                        Available: ₹ <?= number_format($referralWalletBalance, 2) ?>
+                                                    </p>
+                                                </div>
+
+                                                <div class="d-flex align-items-center">
+                                                    <span class="fontSize10 discountGreen fw-bold me-1">
+                                                        - ₹
+                                                    </span>
+
+                                                    <input type="number"
+                                                        class="form-control form-control-sm walletInput"
+                                                        id="appliedReferralWallet"
+                                                        value="0"
+                                                        min="0"
+                                                        step="1"
+                                                        disabled
+                                                        style="width: 80px;">
+                                                </div>
+
+                                            </div>
+
                                         </div>
                                     </div>
                                     <!-- TOTAL -->
@@ -713,15 +813,26 @@ $vehicleOptions = [
                                     <?php } ?>
                                     <hr class="my-1 border border-2 mx-3">
                                     <div class="p-3">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <p class="fw-bold fontSize10">After Wallet Deductions</p>
+                                            </div>
+                                            <div>
+                                                <p class="fontSize10 text-end" id="afterWalletDeduction">&#8377; 0</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr class="my-1 border border-2 mx-3">
+                                    <div class="p-3">
                                         <p class="fw-bold">Other Charges</p>
                                         <div class="d-flex justify-content-between">
                                             <div>
-                                                <p class="fontSize10">Convenience Fee</p>
                                                 <p class="fontSize10">GST (<span id="gstPercentage"><?= $gst['gst'] ?></span>%)</p>
+                                                <p class="fontSize10">Convenience Fee</p>
                                             </div>
                                             <div>
-                                                <p class="fontSize10 text-end" id="convenienceFeee">&#8377; 0</p>
                                                 <p class="fontSize10 text-end" id="gstValue">&#8377; 0</p>
+                                                <p class="fontSize10 text-end" id="convenienceFeee">&#8377; 0</p>
                                             </div>
                                         </div>
                                     </div>
@@ -735,8 +846,8 @@ $vehicleOptions = [
                                             </div>
                                             <div>
                                                 <p class="fs-5 text-danger fw-bolder text-end" id="finalPackagePrice">&#8377; 0</p>
-                                                <!-- <p class="fontSize10 text-end">&#8377; <?= number_format($adultDisplayPrice, 2) ?></p>
-                                                <p class="fontSize10 text-end">&#8377; <?= number_format($childDisplayPrice, 2) ?></p> -->
+                                                <!-- <p class="fontSize10 text-end">&#8377; <?= number_format($adultDisplayPriceRD, 2) ?></p>
+                                                <p class="fontSize10 text-end">&#8377; <?= number_format($childDisplayPriceRD, 2) ?></p> -->
                                             </div>
                                         </div>
                                     </div>
@@ -991,9 +1102,17 @@ $vehicleOptions = [
         <!-- keep this internal js as it is dated 27-08-2026 -->
         <script>
             // Price values from PHP
-            const perAdultPrice = <?= json_encode((float)($adultDisplayPrice ?? 0)) ?>;
-            const perChildPrice = <?= json_encode((float)($childDisplayPrice ?? 0)) ?>;
+            const perAdultPrice = <?= json_encode(
+                (float)($showGuestPrice
+                    ? $adultPriceRD
+                    : $adultDisplayPriceRD)
+            ) ?>;
 
+            const perChildPrice = <?= json_encode(
+                (float)($showGuestPrice
+                    ? $childPriceRD
+                    : $childDisplayPriceRD)
+            ) ?>;
             // Tour information
             const tourDays = <?= json_encode((int)($tour_days_total ?? 0)) ?>;
 
@@ -1009,7 +1128,15 @@ $vehicleOptions = [
             const gstPercentage = <?= json_encode((float)($gst['gst'] ?? 0)) ?>;
             // validity
             const packValidity = <?= json_encode($validity) ?>;
-            
+            const isCustomerLogin = <?= (
+                (int)($_SESSION['user_type_id_value'] ?? 0) === 10 &&
+                in_array($_SESSION['customer_type'] ?? '', ['Neo Select', 'Premium'], true)
+            ) ? 'true' : 'false' ?>;
+
+            const isCustomerLogin1 = <?= (
+                (int)($_SESSION['user_type_id_value'] ?? 0) === 10 &&
+                !in_array($_SESSION['customer_type'] ?? '', ['Neo Select', 'Premium'], true)
+            ) ? 'true' : 'false' ?>;
         </script>
         <script src="assets/js/requestDetails.js"></script>
         <script>

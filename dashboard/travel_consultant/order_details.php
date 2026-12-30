@@ -217,7 +217,7 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                             <div class="col-lg-12 col-md-12 col-sm-12">
                                                 <div class="row">
                                                     <div class="col-lg-12 col-md-12 col-sm-12 p-3 d-flex justify-content-between pt-5">
-                                                        <img src="../assets/images/bizz_logo.png" alt="uniqbizz logo" height="50px" width="100px">
+                                                        <img src="../assets/images/order_details_logo.png" alt="uniqbizz logo" height="50px" width="100px">
                                                         <div>
                                                             <p class="fw-bold pt-3 mb-0">Invoice No: <span class="fw-normal"> <?php echo $booking['invoice_no'] ?></span></p>
                                                             <p class="fw-bold pt-0 mb-0 text-end">Date: <span class="fw-normal"><?php echo $booked_on ?></span></p>
@@ -353,8 +353,8 @@ if ($today > $endDate && $booking['status'] != '2' && $booking['status'] != '3')
                                                         <li class="text-center text-dark fw-bolder" style="font-size: 10px; list-style:none;">This invoice is computer-generated.</li>
                                                     </ol>
                                                     <ol class="d-flex justify-content-between contDetails">
-                                                        <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">www.uniqbizz.com</li>
-                                                        <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">support@uniqbizz.com</li>
+                                                        <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">ca.uniqbizz.com</li>
+                                                        <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">support@bizzmirth.com</li>
                                                         <li class="text-dark fw-bolder" style="font-size: 10px; list-style:none;">8080785714 / 8010892265</li>
                                                     </ol>
                                                 </div>

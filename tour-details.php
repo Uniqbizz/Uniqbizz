@@ -153,7 +153,7 @@ include 'assets/submit/tour_details_data.php';
 
                                         <div class="col-xl-7 col-lg-12 mb-3">
                                             <div class="image-wrapper">
-                                                <img src="<?= $galleryImages[0]['image'] ?>" alt="<?= $package['name'] ?>" class="image-width">
+                                                <img src="<?= $coverImage ?>" alt="<?= $package['name'] ?>" class="image-width">
                                             </div>
                                         </div>
                                         <div class="col-xl-5 col-lg-12 position-relative">
@@ -262,7 +262,7 @@ include 'assets/submit/tour_details_data.php';
                                             </div>
                                             <div class="fontSize1">
                                                 <p class="fw-bolder">Visa</p>
-                                                <p class="text-muted"><?= $package['visa_required'] === '1' ? 'Visa Required' : 'Not Required' ?></p>
+                                                <p class="text-muted"><?= $package['visa_required'] === 1 ? 'Visa Required' : 'Not Required' ?></p>
                                             </div>
                                         </div>
                                     </div>
@@ -694,19 +694,19 @@ include 'assets/submit/tour_details_data.php';
 
                                                         <div class="position-relative">
 
-                                                            <?php if ($showGuestPrice && $adultDisplayPrice < $adultPrice): ?>
+                                                            <?php if ($showGuestPrice && $adultDisplayPrice > $adultPrice): ?>
 
                                                                 <div class="text-white text-decoration-line-through"
                                                                     style="font-size: 16px; opacity: .8;">
 
-                                                                    &#8377; <?= number_format($adultPrice, 2) ?>
+                                                                    &#8377; <?= number_format($adultDisplayPrice, 2) ?>
 
                                                                 </div>
 
                                                             <?php endif; ?>
 
                                                             <h5 class="fw-bold text-white mb-0">
-                                                                &#8377; <?= number_format($adultDisplayPrice, 2) ?>
+                                                                &#8377; <?= (!$showGuestPrice)?number_format($adultDisplayPrice, 2):number_format($adultPrice, 2) ?>
                                                             </h5>
 
                                                             <p class="text-white">
@@ -723,19 +723,19 @@ include 'assets/submit/tour_details_data.php';
 
                                                         <div class="position-relative">
 
-                                                            <?php if ($showGuestPrice && $childDisplayPrice < $childPrice): ?>
+                                                            <?php if ($showGuestPrice && $childDisplayPrice > $childPrice): ?>
 
                                                                 <div class="text-white text-decoration-line-through"
                                                                     style="font-size: 16px; opacity: .8;">
 
-                                                                    &#8377; <?= number_format($childPrice, 2) ?>
+                                                                    &#8377; <?= number_format($childDisplayPrice, 2) ?>
 
                                                                 </div>
 
                                                             <?php endif; ?>
 
                                                             <h5 class="fw-bold text-white mb-0">
-                                                                &#8377; <?= number_format($childDisplayPrice, 2) ?>
+                                                                &#8377; <?= (!$showGuestPrice)?number_format($childDisplayPrice, 2):number_format($childPrice, 2) ?>
                                                             </h5>
 
                                                             <p class="text-white">

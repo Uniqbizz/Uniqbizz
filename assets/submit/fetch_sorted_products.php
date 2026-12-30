@@ -270,12 +270,49 @@ switch ($sort) {
 
         $orderBy = "
             ORDER BY
-                p.highlight_type ASC
+                CASE
+                    WHEN p.highlight_type = 'Popular' THEN 0
+                    ELSE 1
+                END ASC
         ";
 
-        break;
+    break;
+    //Most Selling
+    case 'Most Selling':
 
+        $orderBy = "
+            ORDER BY
+                CASE
+                    WHEN p.highlight_type = 'Most Selling' THEN 0
+                    ELSE 1
+                END ASC
+        ";
 
+    break;
+    //Trending
+    case 'Trending':
+
+        $orderBy = "
+            ORDER BY
+                CASE
+                    WHEN p.highlight_type = 'Trending' THEN 0
+                    ELSE 1
+                END ASC
+        ";
+
+    break;
+    //New Arrival
+    case 'New Arrival':
+
+        $orderBy = "
+            ORDER BY
+                CASE
+                    WHEN p.highlight_type = 'New Arrival' THEN 0
+                    ELSE 1
+                END ASC
+        ";
+
+    break;
     // Default
     default:
 
@@ -326,12 +363,13 @@ $totalPages = $totalRecords > 0
 $userType = $_SESSION['user_type_id_value'] ?? null;
 
 $showGuestPrice = !empty($userType);
+$total_package_count=$totalRecords;
 ?>
 
-<div class="all-tour-list <?=$viewType == 1?'':'d-none'?> " id="all-tour-list">
+<div class="all-tour-list pt-0 <?=$viewType == 1?'':'d-none'?> " id="all-tour-list">
+    <p class="fw-bolder pb-3">Showing <span id="totalNumberOfPackageCount"><?= $total_package_count??0 ?></span> Packages </p>
     <div class="row g-4">
         <?php
-            require '../../connect.php';
 
             // $user_id = 0;
             $ta_id = 0;
@@ -358,7 +396,16 @@ $showGuestPrice = !empty($userType);
                     // echo $srno.' '.$name.'</br>';
 
                     // get images
-                    $data = $conn->prepare("SELECT * FROM package_pictures WHERE package_id = '" . $row['id'] . "' LIMIT 1");
+                    $data = $conn->prepare("SELECT *
+                            FROM package_pictures
+                            WHERE package_id = '" . $row['id'] . "'
+                            ORDER BY
+                                CASE
+                                    WHEN type = 'cover_image' THEN 0
+                                    ELSE 1
+                                END,
+                                id ASC
+                            LIMIT 1");
                     $data->execute();
                     $value = $data->fetch();
                     // echo $value['image'].'-id-'.$value['id'].'-package_id-'.$value['package_id'];
@@ -427,7 +474,7 @@ $showGuestPrice = !empty($userType);
                                             $badgeClass = 'badge-trending';
                                             break;
 
-                                        case 'Best Seller':
+                                        case 'Most Selling':
                                             $badgeText = 'Best Seller';
                                             $badgeClass = 'badge-bestseller';
                                             break;
@@ -498,9 +545,9 @@ $showGuestPrice = !empty($userType);
                                             if ($showGuestPrice && $hasGuestAdjustment) {
 
                                                 if ($guest_amount > 0) {
-                                                    $displayPrice = $final_price - $guest_amount;
+                                                    $displayPrice = $final_price + $guest_amount;
                                                 } elseif ($guest_percentage > 0) {
-                                                    $displayPrice = $final_price - (($total_price * $guest_percentage) / 100);
+                                                    $displayPrice = $final_price + (($total_price * $guest_percentage) / 100);
                                                 }
 
                                             } else {
@@ -509,14 +556,14 @@ $showGuestPrice = !empty($userType);
                                         ?>
 
                                         <p class="pera">
-                                            <span>&#8377;</span><?= $displayPrice ?>
+                                            <span>&#8377;</span><?= ($showGuestPrice && $hasGuestAdjustment) ?$final_price:$displayPrice ?>
                                         </p>
 
                                         <?php
                                         echo ($showGuestPrice && $hasGuestAdjustment)
                                             ? '
                                                 <p class="pera text-muted text-decoration-line-through">
-                                                    <small><span>&#8377;</span>' . $final_price . '</small>
+                                                    <small><span>&#8377;</span>' . $displayPrice . '</small>
                                                 </p>
                                             '
                                             : '';
@@ -536,8 +583,8 @@ $showGuestPrice = !empty($userType);
 
 </div>
 <div class="all-tour-grid <?=$viewType == 2?'':'d-none'?>" id="all-tour-grid">
+    <p class="fw-bolder pb-3">Showing <span id="totalNumberOfPackageCount"><?= $total_package_count??0 ?></span> Packages </p>
     <?php
-            require '../../connect.php';
 
             // $user_id = 0;
             $ta_id = 0;
@@ -562,7 +609,16 @@ $showGuestPrice = !empty($userType);
                     // echo $srno.' '.$name.'</br>';
 
                     // get images
-                    $data = $conn->prepare("SELECT * FROM package_pictures WHERE package_id = '" . $row['id'] . "' LIMIT 1");
+                    $data = $conn->prepare("SELECT *
+                            FROM package_pictures
+                            WHERE package_id = '" . $row['id'] . "'
+                            ORDER BY
+                                CASE
+                                    WHEN type = 'cover_image' THEN 0
+                                    ELSE 1
+                                END,
+                                id ASC
+                            LIMIT 1");
                     $data->execute();
                     $value = $data->fetch();
                     // echo $value['image'].'-id-'.$value['id'].'-package_id-'.$value['package_id'];
@@ -646,7 +702,7 @@ $showGuestPrice = !empty($userType);
                                             $badgeClass = 'badge-trending';
                                             break;
 
-                                        case 'Best Seller':
+                                        case 'Most Selling':
                                             $badgeText = 'Best Seller';
                                             $badgeClass = 'badge-bestseller';
                                             break;
@@ -726,9 +782,9 @@ $showGuestPrice = !empty($userType);
                                     if ($showGuestPrice && $hasGuestAdjustment) {
 
                                         if ($guest_amount > 0) {
-                                            $displayPrice = $final_price - $guest_amount;
+                                            $displayPrice = $final_price + $guest_amount;
                                         } elseif ($guest_percentage > 0) {
-                                            $displayPrice = $final_price - (($total_price * $guest_percentage) / 100);
+                                            $displayPrice = $final_price + (($total_price * $guest_percentage) / 100);
                                         }
 
                                     } else {
@@ -737,12 +793,12 @@ $showGuestPrice = !empty($userType);
                                 ?>
 
                                     <h4 class="fw-bolder pacakgePrice">
-                                        &#8377; <?= $displayPrice ?>
+                                        &#8377; <?= ($showGuestPrice && $hasGuestAdjustment) ?$final_price:$displayPrice ?>
                                     </h4>
 
                                 <?php if ($showGuestPrice && $hasGuestAdjustment): ?>
                                     <small class="fw-bolder pacakgePrice text-muted text-decoration-line-through">
-                                        &#8377; <?= $final_price ?>
+                                        &#8377; <?= $displayPrice ?>
                                     </small>
 
                                 <?php endif; ?>

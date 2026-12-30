@@ -47,7 +47,7 @@ $showGuestPrice = !empty($userType)
 $title = "Bizzmirth Holidays Pvt Ltd";
 $description = "Get latest and best deal on holiday packages";
 $siteName = "Holiday Packages";
-
+$total_package_count=0;
 /*
 |--------------------------------------------------------------------------
 | Replace this with your thumbnail image URL
@@ -148,19 +148,20 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                 margin-left: 12px;
             }
             .badge-color {
-                background-color: #0d81ceff;
-                padding: 25px 0px 10px 0px;
+                /* background-color: #0d81ceff; */
+                padding: 15px 0px 10px 0px;
                 text-align: center;
-                width: 130px;
-                transform: rotate(312deg);
+                width: 100px;
+                /* transform: rotate(312deg); */
                 position: absolute;
-                top: -6px;
-                left: -44px;
+                top: 0px;
+                left: 12px;
             }
             .trending{
                 color: #fff;
                 font-size: 13px;
                 font-weight: bolder;
+                border-radius: 10px;
             }
 
             /* Package Type 1 */
@@ -169,6 +170,7 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                 color: #fff;
                 font-size: 13px;
                 font-weight: bolder;
+                border-radius: 10px;
             }
 
             /* Package Type 2 */
@@ -177,6 +179,7 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                 color: #fff;
                 font-size: 13px;
                 font-weight: bolder;
+                border-radius: 10px;
             }
 
             /* Package Type 3 */
@@ -185,6 +188,7 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                 color: #fff;
                 font-size: 13px;
                 font-weight: bolder;
+                border-radius: 10px;
             }
 
             /* Default */
@@ -193,6 +197,34 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                 color: #fff;
                 font-size: 13px;
                 font-weight: bolder;
+                border-radius: 10px;
+            }
+            .badge-popular p::before {
+                content: "\f005";
+                font-family: "Font Awesome 5 Free";
+                margin-right: 8px;
+                font-size: 10px;
+            }
+            /* new arrival */
+            .badge-new-arrival p::before {
+                content: "\f5af";
+                font-family: "Font Awesome 5 Free";
+                margin-right: 4px;
+                font-size: 10px;
+            }
+            /* best seller */
+            .badge-bestseller p::before {
+                content: "\e561";
+                font-family: "Font Awesome 5 Free";
+                margin-right: 8px;
+                font-size: 10px;
+            }
+            /* trending */
+            .badge-trending p::before {
+                content: "\e098";
+                font-family: "Font Awesome 5 Free";
+                margin-right: 8px;
+                font-size: 10px;
             }
             .btn-background-color {
                 background-color: #e03d42 !important;
@@ -576,6 +608,25 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
             .theme-section .theme-checkbox input[type=checkbox]:checked + div span {
                 color: var(--white);
             }
+            /* Sort by Popular Section Start */
+            .showing-result .sorting-dropdown .select2-container--default .select2-selection--single {
+                background-color: #fff !important;
+                border: 1px solid #e1e4e8;
+                border-radius: 10px;
+                height: 52px; 
+                width: 190px !important;
+            }
+            .listGridColumnRed {
+                background-color: #fff !important;
+                border: 1px solid #e1e4e8;
+                border-radius: 10px;
+                height: 52px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 4px;
+            }
+            /* Sort by Popular Section End */
             /* ==========================================
             MOBILE
             ========================================== */
@@ -632,14 +683,12 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                     margin: 0px 12px;
                 }
                 .badge-color {
-                    background-color: #0d81ceff;
-                    padding: 25px 0px 10px 0px;
+                    padding: 15px 0px 10px 0px;
                     text-align: center;
-                    width: 130px;
-                    transform: rotate(312deg);
+                    width: 100px;
                     position: absolute;
-                    top: -6px;
-                    left: -44px;
+                    top: 0px;
+                    left: 12px;
                 }
                 .borderRemove {
                     border: none !important;
@@ -692,14 +741,12 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                     margin: 0px 12px;
                 }
                 .badge-color {
-                    background-color: #0d81ceff;
-                    padding: 25px 0px 10px 0px;
+                    padding: 15px 0px 10px 0px;
                     text-align: center;
-                    width: 130px;
-                    transform: rotate(312deg);
+                    width: 100px;
                     position: absolute;
-                    top: -6px;
-                    left: -44px;
+                    top: 0px;
+                    left: 12px;
                 }
                 .borderRemove {
                     border: none !important;
@@ -1031,531 +1078,83 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'
                             <div class="cover"></div>
                         </div>
                         <div class="col-xl-9">
-                            <div class="select-dropdown-section destination-search-wrapper mb-3">
-
-                                <div class="destination-search">
-
-                                    <i class="ri-map-pin-line destination-icon"></i>
-
-                                    <input
-                                        type="text"
-                                        id="destinationSearch"
-                                        class="destination-input"
-                                        placeholder="Search destination..."
-                                        autocomplete="off"
-                                    >
-
-                                    <i class="ri-close-line destination-clear" id="destinationClear"></i>
-
-                                    <i class="ri-arrow-down-s-line destination-dropdown-icon"
-                                    id="destinationArrow"></i>
-
-                                </div>
-
-                                <div class="destination-suggestions mb-2" id="destinationSuggestions">
-
-                                    <?php foreach ($destinations as $destination): ?>
-
-                                    <div
-                                        class="destination-option"
-                                        data-value="<?= htmlspecialchars($destination['destination']) ?>"
-                                    >
-                                        <i class="ri-map-pin-line"></i>
-
-                                        <span class="destination-option-text">
-
-                                            <strong>
-                                                <?= htmlspecialchars($destination['name']) ?>
-                                            </strong>
-                                            </br>
-                                            <small>
-                                                <?= htmlspecialchars($destination['destination']) ?>
-                                            </small>
-
-                                        </span>
-                                    </div>
-
-                                <?php endforeach; ?>
-
-                                </div>
-
-                            </div>
-                            <div class="showing-result d-flex justify-content-end">
-                                <div class="d-flex">
-                                    <div class="pe-2" id="list_column">
-                                    <i class="fa-solid fa-table-cells fa-2xl" style="color: #e03d42;"></i>
-                                    </div>
-                                    <div class="pe-2" id="grid_column">
-                                        <i class="fa-solid fa-table-list fa-2xl" style="color: #e03d42;"></i>
+                            <div class="row">
+                                <div class="col-xl-7 col-lg-6 col-md-5 col-sm-12 col-12 mb-3">
+                                    <div class="select-dropdown-section destination-search-wrapper mb-0">
+                                        <div class="destination-search">
+                                            <i class="ri-map-pin-line destination-icon"></i>
+                                            <input type="text" id="destinationSearch" class="destination-input" placeholder="Search destination..." autocomplete="off">
+                                            <i class="ri-close-line destination-clear" id="destinationClear"></i>
+                                            <i class="ri-arrow-down-s-line destination-dropdown-icon" id="destinationArrow"></i>
+                                        </div>
+                                        <div class="destination-suggestions mb-2" id="destinationSuggestions">
+                                            <?php foreach ($destinations as $destination): ?>
+                                                <div class="destination-option" data-value="<?= htmlspecialchars($destination['destination']) ?>">
+                                                    <i class="ri-map-pin-line"></i>
+                                                    <span class="destination-option-text">
+                                                        <strong>
+                                                            <?= htmlspecialchars($destination['name']) ?>
+                                                        </strong>
+                                                        </br>
+                                                        <small>
+                                                            <?= htmlspecialchars($destination['destination']) ?>
+                                                        </small>
+                                                    </span>
+                                                </div>
+                                            <?php endforeach; ?>
+                                        </div>
                                     </div>
                                 </div>
-                                <!-- <h4 class="title">Showing 6 of 10 Results</h4> -->
-                                <div class="d-flex gap-10 align-items-center">
-                                    <div class="expand-icon hamburger block d-xl-none" id="hamburger">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none">
-                                            <path
-                                                d="M3 7H10M10 7C10 8.65685 11.3431 10 13 10H14C15.6569 10 17 8.65685 17 7C17 5.34315 15.6569 4 14 4H13C11.3431 4 10 5.34315 10 7ZM16 17H21M20 7H21M3 17H6M6 17C6 18.6569 7.34315 20 9 20H10C11.6569 20 13 18.6569 13 17C13 15.3431 11.6569 14 10 14H9C7.34315 14 6 15.3431 6 17Z"
-                                                stroke="#071516" stroke-width="2" stroke-linecap="round"
-                                                stroke-linejoin="round" />
-                                        </svg>
-                                    </div>
-                                    <div class="sorting-dropdown ">
-                                        <select class="select2 sort-options">
-                                            <option value="Popular"> Sort by Popular</option>
-                                            <option value="Trending"> Sort by Trending</option>
-                                            <option value="Most Selling"> Sort by Most Selling</option>
-                                            <option value="New Arrival"> Sort by New Arrival</option>
-                                            <option value="low">Price low to high</option>
-                                            <option value="high">Price high to low</option>
-                                            <option value="new">Sort by Newset</option>
-                                        </select>
+                                <div class="col-xl-5 col-lg-6 col-md-7 col-sm-12 col-12 mb-3">
+                                    <div class="showing-result d-flex justify-content-end border-bottom-0 pb-0">
+                                        <div class="d-flex gap-2">
+                                            <div class="listGridColumnRed" id="list_column">
+                                                <i class="fa-solid fa-grip fa-2xl" style="color: #e03d42;"></i>
+                                            </div>
+                                            <div class="listGridColumnRed" id="grid_column">
+                                                <i class="fa-solid fa-list fa-2xl" style="color: #e03d42;"></i>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="title">Showing 6 of 10 Results</h4> -->
+                                        <div class="d-flex gap-10 align-items-center">
+                                            <div class="expand-icon hamburger block d-xl-none" id="hamburger">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path
+                                                        d="M3 7H10M10 7C10 8.65685 11.3431 10 13 10H14C15.6569 10 17 8.65685 17 7C17 5.34315 15.6569 4 14 4H13C11.3431 4 10 5.34315 10 7ZM16 17H21M20 7H21M3 17H6M6 17C6 18.6569 7.34315 20 9 20H10C11.6569 20 13 18.6569 13 17C13 15.3431 11.6569 14 10 14H9C7.34315 14 6 15.3431 6 17Z"
+                                                        stroke="#071516" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                            </div>
+                                            <div class="sorting-dropdown">
+                                                <select class="select2 sort-options">
+                                                    <option value="Popular"> Sort by Popular</option>
+                                                    <option value="Trending"> Sort by Trending</option>
+                                                    <option value="Most Selling"> Sort by Most Selling</option>
+                                                    <option value="New Arrival"> Sort by New Arrival</option>
+                                                    <option value="low">Price low to high</option>
+                                                    <option value="high">Price high to low</option>
+                                                    <option value="new">Sort by Newset</option>
+                                                </select>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="" id="all-tour-container">
-                                <div class="all-tour-list" id="all-tour-list">
+                                <div class="all-tour-list pt-0" id="all-tour-list">
                                     <input type="hidden" id="userId" value="<?= $user_id ?>" />
                                     <input type="hidden" id="userType" value="<?= $user_type ?>" />
+                                    <p class="fw-bolder pb-3">Showing <span id="totalNumberOfPackageCount"><?= $total_package_count??0 ?></span> Packages </p>
                                     <div class="row g-4">
-                                        <?php
-
-                                        require 'connect.php';
-
-                                        // $user_id = 0;
-                                        $ta_id = 0;
-                                        // get TA id
-                                        if ($user_id) {
-                                            if ($user_type == '10') {
-                                                $ta_data = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = '" . $user_id . "' ");
-                                                $ta_data->execute();
-                                                $ta = $ta_data->fetch();
-                                                $ta_id = $ta['ta_reference_no'];
-                                            } else if ($user_type == '11') {
-                                                $ta_id = $user_id;
-                                            }
-                                        }
-
-                                        $stmt = $conn->prepare(" SELECT p.id,p.created_date, p.name,p.description, p.destination, p.location, p.tour_days, 
-                                                                t.total_package_price_per_adult, COUNT(b.package_id) AS booking_count,p.highlight_type
-                                                                FROM package p JOIN package_pricing t ON p.id = t.package_id 
-                                                                JOIN category c ON p.category_id = c.id 
-                                                                LEFT JOIN bookings b ON b.package_id = p.id 
-                                                                WHERE p.status = '1' AND visibility = 1 AND DATE(validity) >= CURRENT_DATE
-                                                                GROUP BY p.id, p.description, p.destination, p.location, t.total_package_price_per_adult, t.markup_total 
-                                                                ORDER BY booking_count DESC, p.id  ");
-                                        $stmt->execute();
-                                        $stmt->SetFetchMode(PDO::FETCH_ASSOC);
-                                        if ($stmt->rowCount() > 0) {
-                                            foreach (($stmt->fetchAll()) as $key => $row) {
-                                                // $name = $row['name'].''.$row['unique_code'];
-                                                // echo $srno.' '.$name.'</br>';
-                                                $badgeText = 'Popular';
-                                                $badgeClass = 'badge-popular';
-                                                // get images
-                                                $data = $conn->prepare("SELECT * FROM package_pictures WHERE package_id = '" . $row['id'] . "' LIMIT 1");
-                                                $data->execute();
-                                                $value = $data->fetch();
-                                                // echo $value['image'].'-id-'.$value['id'].'-package_id-'.$value['package_id'];
-
-                                                $adult_price = (int)$row['total_package_price_per_adult'];
-
-                                                $tourDay = (int)$row['tour_days'] - 1;
-                                                $tourNight = (int)$row['tour_days'] - 2;
-
-                                                $total_price = $adult_price;
-                                                
-                                                // Get guest pricing from package_pricing
-                                                $stmt = $conn->prepare("
-                                                    SELECT guest_amount, guest_percentage
-                                                    FROM package_pricing
-                                                    WHERE package_id = ?
-                                                    LIMIT 1
-                                                ");
-                                                $stmt->execute([$row['id']]);
-
-                                                $guestPricing = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                                                $guest_amount = (float) ($guestPricing['guest_amount'] ?? 0);
-                                                $guest_percentage = (float) ($guestPricing['guest_percentage'] ?? 0);
-
-                                                // Calculate final price
-                                                $final_price = $total_price;
-
-                                                if ($guest_amount > 0) {
-                                                    $final_price += $guest_amount;
-                                                } elseif ($guest_percentage > 0) {
-                                                    $final_price += ($total_price * $guest_percentage / 100);
-                                                }
-                                                if ($ta_id) {
-                                                    $ta_markup_data = $conn->prepare("SELECT * FROM package_markup_travelagent WHERE travelagent_id = '" . $ta_id . "' AND package_id = '" . $row['id'] . "' AND status='1' LIMIT 1");
-                                                    $ta_markup_data->execute();
-                                                    $ta_markup = $ta_markup_data->fetch();
-
-                                                    $final_price = $ta_markup['selling_price'] ?? $total_price;
-                                                }
-
-                                                $packageType = trim((string)($row['highlight_type'] ?? ''));
-                                                
-                                                switch ($packageType) {
-
-                                                    case 'Trending':
-                                                        $badgeText = 'Trending';
-                                                        $badgeClass = 'badge-trending';
-                                                        break;
-
-                                                    case 'Best Seller':
-                                                        $badgeText = 'Best Seller';
-                                                        $badgeClass = 'badge-bestseller';
-                                                        break;
-
-                                                    case 'New Arrival':
-                                                        $badgeText = 'New Arrival';
-                                                        $badgeClass = 'badge-new-arrival';
-                                                        break;
-
-                                                    case '':
-                                                        $badgeText = 'Popular';
-                                                        $badgeClass = 'badge-popular';
-                                                        break;
-
-                                                    default:
-                                                        $badgeText = 'Popular';
-                                                        $badgeClass = 'badge-popular';
-                                                        break;
-                                                }
-                                                
-
-                                                $hasGuestAdjustment = ($guest_amount > 0 || $guest_percentage > 0);
-
-                                                if ($showGuestPrice && $hasGuestAdjustment) {
-
-                                                    if ($guest_amount > 0) {
-                                                        $displayPrice = $final_price - $guest_amount;
-                                                    } else {
-                                                        $displayPrice = $final_price - (($total_price * $guest_percentage) / 100);
-                                                    }
-
-                                                } else {
-                                                    $displayPrice = $final_price;
-                                                }
-                                
-                                                echo '
-                                                    <div class="col-xl-4 col-lg-4 col-sm-6">
-                                                        <div class="package-card">
-                                                            <div class="package-img imgEffect4">
-                                                                <a href="#" onclick=\'viewPackage("' . $row['id'] . '")\'>
-                                                                    <img src="' . $value['image'] . '" alt="BizzMirth">
-                                                                </a>
-                                                                <div class="badge-color ' . $badgeClass . '">
-                                                                    <p>' . htmlspecialchars($badgeText) . '</p>
-                                                                </div>
-                                                                <div class="wishlist-icon"
-                                                                    data-package-id="'.htmlspecialchars($row['id']) .'">
-                                                                    <i class="ri-heart-line"></i>
-                                                                </div>
-                                                                <div class="openShare1" onclick="openShare()">
-                                                                    <i class="ri-share-line"></i>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="package-content">
-
-                                                                <h4 class="area-name">
-                                                                    <a href="#" onclick=\'viewPackage("' . $row['id'] . '")\'>
-                                                                        ' . $row['name'] . '
-                                                                    </a>
-                                                                </h4>
-
-                                                                <div class="location">
-                                                                    <i class="ri-map-pin-line"></i>
-                                                                    <div class="name">' . $row['location'] . '</div>
-                                                                </div>
-
-                                                                <div class="packages-person">
-                                                                    <div class="count">
-                                                                        <i class="ri-time-line"></i>
-                                                                        <p class="pera">' . $tourNight . ' Night ' . $tourDay . ' Days</p>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div class="price-review">
-                                                                    <div class="d-flex gap-10">
-
-                                                                        <p class="light-pera">From</p>
-
-                                                                        <p class="pera">
-                                                                            <span>&#8377;</span>' . $displayPrice . '
-                                                                        </p>
-
-                                                                        ' . (
-                                                                            $showGuestPrice && $hasGuestAdjustment
-                                                                                ? '
-                                                                                    <p class="pera text-muted text-decoration-line-through">
-                                                                                        <small>
-                                                                                            <span>&#8377;</span>' . $final_price . '
-                                                                                        </small>
-                                                                                    </p>
-                                                                                '
-                                                                                : (
-                                                                                    !$showGuestPrice && $final_price != $total_price
-                                                                                        ? '
-                                                                                            <p class="pera text-muted text-decoration-line-through">
-                                                                                                <small>
-                                                                                                    <span>&#8377;</span>' . $total_price . '
-                                                                                                </small>
-                                                                                            </p>
-                                                                                        '
-                                                                                        : ''
-                                                                                )
-                                                                        ) . '
-
-                                                                    </div>
-                                                                </div>
-
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                ';
-                                            }
-                                        }
-
-                                        ?>
+                                    
                                     </div>
                                 </div>
                                 <div class="all-tour-grid d-none" id="all-tour-grid">
                                     <input type="hidden" id="userId" value="<?= $user_id ?>" />
                                     <input type="hidden" id="userType" value="<?= $user_type ?>" />
-                                    <?php
-
-                                        require 'connect.php';
-
-                                        // $user_id = 0;
-                                        $ta_id = 0;
-                                        // get TA id
-                                        if ($user_id) {
-                                            if ($user_type == '10') {
-                                                $ta_data = $conn->prepare("SELECT * FROM ca_customer WHERE ca_customer_id = '" . $user_id . "' ");
-                                                $ta_data->execute();
-                                                $ta = $ta_data->fetch();
-                                                $ta_id = $ta['ta_reference_no'];
-                                            } else if ($user_type == '11') {
-                                                $ta_id = $user_id;
-                                            }
-                                        }
-
-                                        $stmt = $conn->prepare(" SELECT p.id,p.created_date, p.name,p.description, p.destination, p.location, p.tour_days, 
-                                                                t.total_package_price_per_adult, COUNT(b.package_id) AS booking_count,p.highlight_type
-                                                                FROM package p JOIN package_pricing t ON p.id = t.package_id 
-                                                                JOIN category c ON p.category_id = c.id 
-                                                                LEFT JOIN bookings b ON b.package_id = p.id 
-                                                                WHERE p.status = '1' AND visibility = 1 AND DATE(validity) >= CURRENT_DATE
-                                                                GROUP BY p.id, p.description, p.destination, p.location, t.total_package_price_per_adult, t.markup_total 
-                                                                ORDER BY booking_count DESC, p.id  ");
-                                        $stmt->execute();
-                                        $stmt->SetFetchMode(PDO::FETCH_ASSOC);
-                                        if ($stmt->rowCount() > 0) {
-                                            foreach (($stmt->fetchAll()) as $key => $row) {
-                                                // $name = $row['name'].''.$row['unique_code'];
-                                                // echo $srno.' '.$name.'</br>';
-
-                                                // get images
-                                                $data = $conn->prepare("SELECT * FROM package_pictures WHERE package_id = '" . $row['id'] . "' LIMIT 1");
-                                                $data->execute();
-                                                $value = $data->fetch();
-                                                // echo $value['image'].'-id-'.$value['id'].'-package_id-'.$value['package_id'];
-
-                                                $adult_price = (int)$row['total_package_price_per_adult'];
-
-                                           //calculate nights and days from tour days number
-                                            $tourDay = (int)$row['tour_days'] - 1;
-                                            $tourNight = (int)$row['tour_days'] - 2;
-
-                                            // show inflated pricing and current price
-                                            // $total_price_inflated = $adult_price + 5000;
-                                            
-                                            // tour package description limit words counts to show in list view
-                                            $description = $row['description'];
-                                            $maxLength = 500;
-                                            if (strlen($description) > $maxLength) {
-                                                $truncatedString = substr($description, 0, $maxLength) . '...';
-                                            } else {
-                                                $truncatedString = $description;
-                                            }
-
-                                            $total_price = $adult_price;
-                                            
-                                            // Get guest pricing from package_pricing
-                                            $stmt = $conn->prepare("
-                                                SELECT guest_amount, guest_percentage
-                                                FROM package_pricing
-                                                WHERE package_id = ?
-                                                LIMIT 1
-                                            ");
-                                            $stmt->execute([$row['id']]);
-
-                                            $guestPricing = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                                            $guest_amount = (float) ($guestPricing['guest_amount'] ?? 0);
-                                            $guest_percentage = (float) ($guestPricing['guest_percentage'] ?? 0);
-
-                                            // Calculate final price
-                                            $final_price = $total_price;
-
-                                            if ($guest_amount > 0) {
-                                                $final_price += $guest_amount;
-                                            } elseif ($guest_percentage > 0) {
-                                                $final_price += ($total_price * $guest_percentage / 100);
-                                            }
-                                            if ($ta_id) {
-                                                $ta_markup_data = $conn->prepare("SELECT * FROM package_markup_travelagent WHERE travelagent_id = '" . $ta_id . "' AND package_id = '" . $row['id'] . "' AND status='1' LIMIT 1");
-                                                $ta_markup_data->execute();
-                                                $ta_markup = $ta_markup_data->fetch();
-
-                                                $final_price = $ta_markup['selling_price'] ?? $total_price;
-                                            } 
-                                            $packageType = trim((string)($row['highlight_type'] ?? ''));
-                                                
-                                            switch ($packageType) {
-
-                                                case 'Trending':
-                                                    $badgeText = 'Trending';
-                                                    $badgeClass = 'badge-trending';
-                                                    break;
-
-                                                case 'Best Seller':
-                                                    $badgeText = 'Best Seller';
-                                                    $badgeClass = 'badge-bestseller';
-                                                    break;
-
-                                                case 'New Arrival':
-                                                    $badgeText = 'New Arrival';
-                                                    $badgeClass = 'badge-new-arrival';
-                                                    break;
-
-                                                case '':
-                                                    $badgeText = 'Popular';
-                                                    $badgeClass = 'badge-popular';
-                                                    break;
-
-                                                default:
-                                                    $badgeText = 'Popular';
-                                                    $badgeClass = 'badge-popular';
-                                                    break;
-                                            }
-                                            
-
-                                            $hasGuestAdjustment = ($guest_amount > 0 || $guest_percentage > 0);
-
-                                            if ($showGuestPrice && $hasGuestAdjustment) {
-
-                                                if ($guest_amount > 0) {
-                                                    $displayPrice = $final_price - $guest_amount;
-                                                } else {
-                                                    $displayPrice = $final_price - (($total_price * $guest_percentage) / 100);
-                                                }
-
-                                            } else {
-                                                $displayPrice = $final_price;
-                                            }
-                                            echo '<div class="card rounded shadow-lg mb-5 bg-body-tertiary rounded-3 mt-5 border-0">
-                                                    <div class="row">
-                                                        <div class="col-lg-4 col-md-4 col-sm-12 col-12 px-0">
-                                                            <div class="parent-container-badge">
-                                                                <a href="#" onclick=\'viewPackage("' . $row['id'] . '")\'>
-                                                                    <img src="' . $value['image'] . '" alt="BizzMirth" class="rounded-start imageSize">
-                                                                </a>
-                                                                <div class="wishlist-icon"
-                                                                    data-package-id="'.htmlspecialchars($row['id']) .' ">
-                                                                    <i class="ri-heart-line"></i>
-                                                                </div>
-                                                                <div class="openShare1" onclick="openShare()">
-                                                                    <i class="ri-share-line"></i>
-                                                                </div>
-                                                                <div class="badge-color ' . $badgeClass . '">
-                                                                    <p>' . htmlspecialchars($badgeText) . '</p>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="col-lg-5 col-md-5 col-sm-12 col-12 py-3 px-0 border-end borderRemove">
-                                                            <h4 class="fw-bolder pb-2 packageTitle">
-                                                                <a href="#" onclick=\'viewPackage("' . $row['id'] . '")\'>' . $row['name'] . '</a>
-                                                            </h4>
-
-                                                            <p class="pb-2 packageLocation">
-                                                                <i class="fa-solid fa-location-dot fa-sm" style="color: #e03d42;"></i>
-                                                                <span class="text-muted">' . $row['location'] . '</span>
-                                                            </p>
-
-                                                            <div class="text-start list-desc packageDesc">
-                                                                ' . $truncatedString . '
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="col-lg-3 col-md-3 col-sm-12 col-12 ps-0">
-
-                                                            <div class="d-flex justify-content-evenly py-3 packageButton">
-                                                                <button class="rounded-2 btn border-danger-subtle border-2">
-                                                                    <p>
-                                                                        <i class="fa-solid fa-user fa-xs" style="color: #e03d42;"></i>
-                                                                        <span class="text-danger">60</span>
-                                                                    </p>
-                                                                </button>
-
-                                                                <div class="rounded-2 btn border-danger-subtle border-2">
-                                                                    <p class="text-danger">
-                                                                        <i class="fa-solid fa-clock-rotate-left fa-xs" style="color: #e03d42;"></i>
-                                                                        <span class="text-danger">' . $tourNight . ' Night ' . $tourDay . '</span>
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="d-flex justify-content-evenly py-3 packagePriceDiv">
-
-                                                                <!-- Main Price -->
-                                                                <h4 class="fw-bolder pacakgePrice">
-                                                                    &#8377; ' . $displayPrice . '
-                                                                </h4>
-
-                                                                ' . (
-                                                                    $showGuestPrice && $hasGuestAdjustment
-                                                                        ? '
-                                                                            <!-- Original price for guest-priced user -->
-                                                                            <h5 class="fw-bolder pacakgePrice text-muted text-decoration-line-through">
-                                                                                &#8377; ' . $final_price . '
-                                                                            </h5>
-                                                                        '
-                                                                        : (
-                                                                            !$showGuestPrice && $final_price != $total_price
-                                                                                ? '
-                                                                                    <!-- Normal discounted price -->
-                                                                                    <h5 class="fw-bolder pacakgePrice text-muted text-decoration-line-through">
-                                                                                        &#8377; ' . $total_price . '
-                                                                                    </h5>
-                                                                                '
-                                                                                : ''
-                                                                        )
-                                                                ) . '
-
-                                                            </div>
-
-                                                            <div class="d-flex justify-content-center py-3 packageExplore">
-                                                                <a class="btn btn-background-color fw-bolder"
-                                                                href="#"
-                                                                role="button"
-                                                                onclick=\'viewPackage("' . $row['id'] . '")\'>
-                                                                    Explore
-                                                                </a>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                </div>';
-                                        }
-                                    }
-                                ?>
+                                    <p class="fw-bolder pb-3">Showing <span id="totalNumberOfPackageCount1"><?= $total_package_count??0 ?></span> Packages </p>
                                 
+                                </div>
                             </div>
                             
                         </div>

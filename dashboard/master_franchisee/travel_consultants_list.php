@@ -96,20 +96,58 @@
                         <!-- start page title -->
                         <div class="row">
                             <div class="col-12">
-                                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                    <h4 class="mb-sm-0">TC | IBR</h4>
-
-                                    <div class="page-title-right">
-                                        <ol class="breadcrumb m-0">
-                                            <li class="breadcrumb-item"><a href="master_franchisee_dashboard.php">Dashboard</a></li>
-                                            <li class="breadcrumb-item active">View TC | IBR</li>
-                                        </ol>
+                                <div class="lavenderBanner2 mb-3">
+                                    <div class="imageDisaplay2">
+                                        <img src="../assets/images/travelConsultant/travelConsultantImage.png" alt="" class="lavenderImg2">
                                     </div>
-
+                                    <div class="lavenderDetails2">
+                                        <div class="page-title-right mb-2">
+                                            <ol class="breadcrumb m-0">
+                                                <li class="breadcrumb-item fw-bolder"><a href="master_franchisee_dashboard.php"><i class="fa-solid fa-house me-2" style="color: #35239a;"></i>Dashboard</a></li>
+                                                <li class="breadcrumb-item active">View TC | IBR</li>
+                                            </ol>
+                                        </div>
+                                        <div class="lavenderText ms-0">
+                                            <h4 class="mb-0 fs-3 fw-bolder textPurpleTE">Travel Consultants (TCs) | IBR</h4>
+                                            <p class="mb-0 fw-semibold">Manage TC | IBR in your network. View pending requests and registered TCs, track their status and activities.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <!-- end page title -->
+                        <!-- 2 card section Start -->
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard1">
+                                    <div class="d-flex gap-3">
+                                        <div class="stTcIcon stTcIcon1">
+                                            <i class="fa-solid fa-hourglass-half fa-2xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-5 fw-bolder">Pending TC | IBR</p>
+                                            <h4 class="fw-bolder text-dark mb-1 fs-1" id="pendingTC">0</h4>
+                                            <!-- <a href="techno_enterprise_list.php" class="mb-1 fs-6 fw-bold">View Pending <i class="fa-solid fa-arrow-right"></i></a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                <div class="card rounded-4 mb-0 p-3 stCard3">
+                                    <div class="d-flex gap-3">
+                                        <div class="stTcIcon stTcIcon2">
+                                            <i class="fa-solid fa-users fa-2xl"></i>
+                                        </div>
+                                        <div class="">
+                                            <p class="mb-1 fs-5 fw-bolder">Registered TC | IBR</p>
+                                            <h4 class="fw-bolder text-dark mb-1 fs-1" id="registeredTC">0</h4>
+                                            <!-- <a href="customers_list.php" class="mb-1 fs-6 fw-bold">View Registered <i class="fa-solid fa-arrow-right"></i></a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2 card section End -->
 
                         <div class="row">
                             <div class="col">
@@ -218,12 +256,8 @@
 
                 </div><!-- End Page-content -->
                 <?php 
-                    if ($userType == 34) {
-                        include_once(__DIR__ . '/master_franchisee_footer.php');
-                    }else{
 
-                        include_once "master_franchisee_footer.php"; 
-                    }
+                    include_once "master_franchisee_footer.php"; 
                 ?>
             </div><!-- end main content-->
         </div><!-- END layout-wrapper -->
@@ -264,16 +298,67 @@
          <!-- add on 10-06-2026 by SV END-->
 
         <script>
+            function loadTravelConsultantCounts() {
+
+                $.ajax({
+                    url: 'models/travel_consultant/tc_count_data.php',
+                    type: 'POST',
+                    dataType: 'json',
+
+                    success: function (response) {
+
+                        if (response.status) {
+
+                            $('#pendingTC').text(
+                                response.data.pending_count || 0
+                            );
+
+                            $('#registeredTC').text(
+                                response.data.registered_count || 0
+                            );
+
+                        } else {
+
+                            console.error('Travel Consultant Count Error:', response.message);
+
+                            $('#pendingTC, #registeredTC').text(0);
+                        }
+                    },
+
+                    error: function (xhr, status, error) {
+
+                        console.error('AJAX Error:', error);
+                        console.error(xhr.responseText);
+
+                        $('#pendingTC, #registeredTC').text(0);
+                    }
+                });
+            }
             const tcTable = $('#example-dataTable').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -425,7 +510,20 @@
                     }
                 ],
                 language: {
-                    emptyTable: "No Pending TC | IBR Found"
+                    // emptyTable: "No Pending TC | IBR Found"
+                    emptyTable: `
+                        <div class="technoPendingFoundPosition">
+                            <div class="d-flex justify-content-center">
+                                <img src="../assets/images/technoEnterprise/pendingTEClipboardIcon.png" alt="" class="pendingTEClipboardIcon">
+                            </div>
+                            <p class="mb-1 fs-4 fw-bolder text-center" style="color: #0d0538;">
+                                No Pending Travel Consultants | IBR Found
+                            </p>
+                            <p class="mb-1 fs-6 text-center" style="color: #35239a;">
+                                There are no TC | IBR registrations awaiting approval.
+                            </p>
+                        </div>
+                    `
                 }
             });
             function loadPendingTEList(){
@@ -460,15 +558,30 @@
             }
             
             const tcRegTable = $('#example-dataTable-2').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -616,7 +729,20 @@
                     }
                 ],
                 language: {
-                    emptyTable: 'No TC | IBR Found'
+                    // emptyTable: 'No TC | IBR Found'
+                    emptyTable: `
+                        <div class="technoPendingFoundPosition">
+                            <div class="d-flex justify-content-center">
+                                <img src="../assets/images/travelConsultant/userIconTC.png" alt="" class="registerTCBadgeIcon">
+                            </div>
+                            <p class="mb-1 fs-4 fw-bolder text-center" style="color: #0d0538;">
+                                No Travel Consultant | IBR Found
+                            </p>
+                            <p class="mb-1 fs-6 text-center" style="color: #35239a;">
+                                Approved Travel Consultants | IBR will appear here.
+                            </p>
+                        </div>
+                    `
                 }
             });
 
@@ -739,6 +865,7 @@
 
                 loadPendingTEList();
                 loadRegisteredTEList();
+                loadTravelConsultantCounts();
 
             });
             $('#exporttc').on('click', function(){

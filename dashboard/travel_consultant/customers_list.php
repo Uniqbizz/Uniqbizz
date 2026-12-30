@@ -266,15 +266,30 @@
         
         <script>
             const cuTable = $('#example-dataTable').DataTable({
+                // destroy: true,
+                // responsive: true,
+                // processing: true,
+                // searching: true,
+                // paging: true,
+                // ordering: false,
+                // autoWidth: false,
+                // scrollX: true,
+                // scrollCollapse: true,
+                // fixedHeader: false,
+                // data: [],
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -447,14 +462,18 @@
             
             const cuRegTable = $('#example-dataTable-2').DataTable({
                 destroy: true,
-                responsive: true,
+                responsive: {
+                    details: {
+                        type: 'inline'
+                    }
+                },
                 processing: true,
                 searching: true,
                 paging: true,
                 ordering: false,
                 autoWidth: false,
-                scrollX: true,
-                scrollCollapse: true,
+                scrollX: false,
+                scrollCollapse: false,
                 fixedHeader: false,
                 data: [],
                 columns: [
@@ -771,7 +790,7 @@
             });
             $('#exportcu').on('click', function(){
                 window.location.href =
-                'models/common/download_registered_list.php?' +
+                'ajax/common/download_registered_list.php?' +
                 'type=cu' +
                 '&start_date=' + startDate +
                 '&end_date=' + endDate;

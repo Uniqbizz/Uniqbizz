@@ -466,40 +466,80 @@ $('#upload_file61').change(function () {
 });
 
 //terms and condition upload for customer from overview profile page in Terms and condition tab
-$('#terms_condition').change(function(){
+// Upload file
+$('#terms_condition').on('change', function () {
+
     var folder = 'terms_condition';
-    
-    var file_data = $('#terms_condition').prop('files')[0];   
-    var form_data = new FormData();                  
+    var file_data = $(this).prop('files')[0];
+
+    if (!file_data) return;
+
+    var fileType = '';
+
+    if (file_data.type === 'application/pdf') {
+        fileType = 'pdf';
+    } else if (file_data.type.indexOf('image/') === 0) {
+        fileType = 'image';"jpg", "PNG", "jpeg", "png", "gif", "jfif","pdf"
+    } else {
+        Swal.fire('Invalid File', 'Only PDF and image files are allowed.', 'warning');
+        $(this).val('');
+        return;
+    }
+
+    var form_data = new FormData();
+
     form_data.append('file', file_data);
-    form_data.append('folder',folder);
+    form_data.append('folder', folder);
+    form_data.append('file_type', fileType);
+
+    Swal.fire({
+        title: 'Uploading...',
+        allowOutsideClick: false,
+        didOpen: function () {
+            Swal.showLoading();
+        }
+    });
+
     $.ajax({
         url: uploadTermsUrl,
-        type: "POST",
+        type: 'POST',
         data: form_data,
         contentType: false,
         cache: false,
-        processData:false,
-        success: function(data){
-            // console.log(data);
-            if(data == 1){
-                alert("Upload Failed");
+        processData: false,
+
+        success: function (data) {
+
+            data = String(data).trim();
+
+            if (['1', '2', '3', '4'].includes(data)) {
+                Swal.fire('Upload Failed', 'Please check your file and try again.', 'error');
                 $('#terms_condition').val('');
-            }else if(data == 2){
-                alert("Invalid file Extension");
-                $('#terms_condition').val('');
-            }else if(data == 3){
-                alert("Please select File");
-                $('#terms_condition').val('');
-            }else if(data == 4){
-                alert("File size is greater then 2 MB");
-                $('#terms_condition').val('');
-            }else{
-                $("#previewTerms").show();
-                $("#img_preTerms").attr("src","../../uploading/"+data);
-                $("#img_pathTerms").val(data);
+                return;
             }
-                
+
+            var fileUrl = '../../uploading/' + data;
+
+            $('#img_pathTerms').val(data);
+            $('#terms_file_type').val(fileType);
+
+            $('#newTermsPreview').show();
+
+            $('#viewTermsPdf').attr('href', fileUrl);
+
+            if (fileType === 'pdf') {
+                $('#pdf_preTerms').attr('src', fileUrl).show();
+                $('#img_preTerms').hide();
+            } else {
+                $('#img_preTerms').attr('src', fileUrl).show();
+                $('#pdf_preTerms').hide();
+            }
+
+            Swal.fire('Uploaded!', 'File uploaded successfully. Click Submit to save.', 'success');
+        },
+
+        error: function () {
+            Swal.fire('Error', 'Unable to upload the file.', 'error');
         }
     });
 });

@@ -33,8 +33,8 @@ if($tableSearch == "CA" || $tableSearch =="TE"){
     $bcNames = $conn -> prepare("SELECT * FROM institution WHERE institution_id = '".$designation  ."' AND status = 1");
 }else if($tableSearch == "BM"){
     $bcNames = $conn -> prepare("SELECT * FROM business_mentor WHERE business_mentor_id = '".$designation  ."' AND status = 1");
-}else if($tableSearch == "TA"){
-    $bcNames = $conn -> prepare("SELECT * FROM ca_travelagency WHERE ca_travelagency_id = '".$designation  ."' AND status = 1");
+}else if($tableSearch == "IB"){
+    $bcNames = $conn -> prepare("SELECT * FROM institution_branch_manager WHERE institution_branch_manager_id = '".$designation  ."' AND status = 1");
 }else{
     $bcNames = $conn -> prepare("SELECT * FROM business_consultant WHERE business_consultant_id = '".$designation  ."' AND status = 1");
 }
@@ -62,8 +62,8 @@ if($tableSearch == "CA" || $tableSearch =="TE"){
     $caNames = $conn -> prepare("SELECT * FROM institution WHERE institution_id = '".$id ."' AND status = 1");
 }else if($tableSearch == "BM"){
     $caNames = $conn -> prepare("SELECT * FROM business_mentor WHERE business_mentor_id = '".$id ."' AND status = 1");
-}else if($tableSearch == "TA"){
-    $caNames = $conn -> prepare("SELECT * FROM ca_travelagency WHERE ca_travelagency_id = '".$id ."' AND status = 1");
+}else if($tableSearch == "IB"){
+    $caNames = $conn -> prepare("SELECT * FROM institution_branch_manager WHERE institution_branch_manager_id = '".$id ."' AND status = 1");
 }else{
     $caNames = $conn -> prepare("SELECT * FROM business_consultant WHERE business_consultant_id = '".$id ."' AND status = 1");
 }
@@ -168,22 +168,18 @@ if($caNames -> rowCount()>0){
                                     <table class="orderTable text-center" style="padding-bottom:5px; margin:0px; border:1px solid #DDDDDD;">
                                         <thead>
                                             <tr class="tableHead" style="border-bottom: 1px solid #DDDDDD">
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Date</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px;" class="rowHeading">Payout Details</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Amount</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">TDS</th>
                                                 <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Total Payable</th>
-                                                <th style="font-size:12px; height: 100%; padding:5px; text-align:center;" class="rowHeading">Status</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr class="fw-normal">
-                                                <td class="ps-2 pe-2 pt-3 pb-3"><?php echo $date; ?></td></td>
                                                 <td class="ps-4 pe-4 text-start pt-3 pb-3"><?php echo $message; ?></td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $commission; ?>/-</td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $commissionTDS; ?>/-</td>
                                                 <td class="ps-2 pe-2 pt-3 pb-3">₹<?php echo $totalAmt; ?>/-</td>
-                                                <td class="ps-2 pe-2 pt-3 pb-3"><?php echo $message_status == 0 ? 'Pending' : 'Paid' ; ?></td>
                                             </tr>
                                         </tbody>
                                     </table>

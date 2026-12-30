@@ -21,22 +21,34 @@ function animatePrice($element, finalValue, duration = 800) {
 
             step: function (now) {
 
+                const truncatedValue =
+                    Math.trunc(now * 100) / 100;
+
                 $element.text(
                     '₹ ' +
-                    Math.round(now).toLocaleString('en-IN')
+                    truncatedValue.toLocaleString('en-IN', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })
                 );
             },
 
             complete: function () {
 
+                const truncatedFinalValue =
+                    Math.trunc(finalValue * 100) / 100;
+
                 $element.text(
                     '₹ ' +
-                    Math.round(finalValue).toLocaleString('en-IN')
+                    truncatedFinalValue.toLocaleString('en-IN', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })
                 );
 
                 $element.data(
                     'current-price',
-                    finalValue
+                    truncatedFinalValue
                 );
             }
         }
@@ -102,26 +114,28 @@ function updateRecommendedRooms() {
             accommodationText += '.';
         }
         roomsHTML += `
-            <p class="fontSize10 fw-bold">Room ${i}</p>
-            <div class="row">
-                <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
-                    <div class="d-flex justify-content-between mobileDisplayBlock">
-                        <div>
-                            <p class="fontSize10 fw-bold">
-                                <i class="ri-hotel-bed-fill destination-title fs-6"></i>
-                                ${bedText}
-                            </p>
-                            <p class="fontSize10">
-                                ${accommodationText}
-                            </p>
-                        </div>
-                        <div class="py-1 px-2 text-center text-success-emphasis bg-success-subtle border border-success-subtle rounded-3 recommendedBtn fw-bold fontSize10">
-                            Recommended
+            <div class="roomRecommendationItem">
+                <p class="fontSize10 fw-bold">Room ${i}</p>
+                <div class="row">
+                    <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
+                        <div class="d-flex justify-content-between mobileDisplayBlock">
+                            <div>
+                                <p class="fontSize10 fw-bold">
+                                    <i class="ri-hotel-bed-fill destination-title fs-6"></i>
+                                    ${bedText}
+                                </p>
+                                <p class="fontSize10">
+                                    ${accommodationText}
+                                </p>
+                            </div>
+                            <div class="py-1 px-2 text-center text-success-emphasis bg-success-subtle border border-success-subtle rounded-3 recommendedBtn fw-bold fontSize10">
+                                Recommended
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
-                    <button class="btn modifyBtn" type="button" data-room="${i}">Modify Rooms</button>
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
+                        <button class="btn modifyBtn" type="button" data-room="${i}">Modify Rooms</button>
+                    </div>
                 </div>
             </div>
         `;
@@ -492,80 +506,95 @@ function updateRoomExtraMattress(roomCard) {
 // UPDATE RECOMMENDATION FROM USER MODIFICATION
 // =====================================================
 
+
 function updateRecommendedRoomsFromModification(roomOccupancies, adults, children, infants) {
+
     let roomsHTML = '';
+
     roomOccupancies.forEach(function (room, index) {
+
         const roomNumber = index + 1;
-        const occupancy = room.occupancy;
-        const extraMattress = room.extraMattress;
+        const occupancy = parseInt(room.occupancy) || 1;
+        const extraMattress = room.extraMattress === true;
 
-        // =================================================
         // BED TEXT
-        // =================================================
-
         let bedText = '1 Double Bed';
+
         if (extraMattress) {
-            bedText +=
-                ' + 1 Extra Mattress';
+            bedText += ' + 1 Extra Mattress';
         }
 
-        // =================================================
         // ACCOMMODATION TEXT
-        // =================================================
-
-        let accommodationText = occupancy + ' Pax will be accommodated in 1 room';
+        let accommodationText =
+            occupancy + ' Pax will be accommodated in 1 room';
 
         if (extraMattress) {
-            accommodationText +=
-                ' with extra mattress.';
+            accommodationText += ' with extra mattress.';
         } else {
             accommodationText += '.';
         }
 
-        // =================================================
-        // RECOMMENDATION HTML
-        // =================================================
+        // ROOM HTML
         roomsHTML += `
-            <p class="fontSize10 fw-bold">Room ${roomNumber}</p>
-            <div class="row">
-                <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
-                    <div class="d-flex justify-content-between mobileDisplayBlock">
-                        <div>
-                            <p class="fontSize10 fw-bold">
-                                <i class="ri-hotel-bed-fill destination-title fs-6"></i>
-                                ${bedText}
-                            </p>
-                            <p class="fontSize10">${accommodationText}</p>
-                        </div>
-                        <div class="py-1 px-2 text-center text-info-emphasis bg-info-subtle border border-info-subtle rounded-3 userpreferenceBtn fw-bold fontSize10">
-                            <span>User Preference</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
-                    <button class="btn modifyBtn" type="button" data-room="${roomNumber}">Modify Rooms</button>
-                </div>
-            </div>
+            <div class="roomRecommendationItem">
 
+                <p class="fontSize10 fw-bold">
+                    Room ${roomNumber}
+                </p>
+
+                <div class="row">
+
+                    <div class="col-xl-9 col-lg-8 col-md-8 col-sm-7 col-12 mb-3">
+
+                        <div class="d-flex justify-content-between mobileDisplayBlock">
+
+                            <div>
+
+                                <p class="fontSize10 fw-bold">
+                                    <i class="ri-hotel-bed-fill destination-title fs-6"></i>
+                                    ${bedText}
+                                </p>
+
+                                <p class="fontSize10">
+                                    ${accommodationText}
+                                </p>
+
+                            </div>
+
+                            <div class="py-1 px-2 text-center text-info-emphasis bg-info-subtle border border-info-subtle rounded-3 userpreferenceBtn fw-bold fontSize10">
+                                <span>User Preference</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-12 mb-3">
+
+                        <button class="btn modifyBtn" type="button" data-room="${roomNumber}">
+                            Modify Rooms
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
         `;
     });
 
-    // =====================================================
     // ADD ROOM BUTTON
-    // =====================================================
-
     roomsHTML += `
         <div class="d-flex justify-content-center">
-            <button class="btn addRoomBtn" type="button">Add Room (If more travellers)</button>
+            <button class="btn addRoomBtn" type="button">
+                Add Room (If more travellers)
+            </button>
         </div>
     `;
 
-    // =====================================================
-    // UPDATE ONLY CONTENT
-    // =====================================================
-
     $('#roomRecommendation').html(roomsHTML);
 }
+
 //coupon drop down
 function updateCouponDropdowns() {
     const selectedCoupons = [];
@@ -694,40 +723,31 @@ function updateCouponDropdowns() {
 
 function generateCouponDropdowns() {
 
-    const adults =
-        parseInt($('#adultCount').val()) || 0;
+    if (!$('#couponPassengerContainer').length) {
+        return;
+    }
 
-    const children =
-        parseInt($('#childrenCount').val()) || 0;
+    adults = parseInt($('#adultCount').val()) || 0;
+    children = parseInt($('#childrenCount').val()) || 0;
 
-    const container =
-        $('#couponPassengerContainer');
+    container = $('#couponPassengerContainer');
 
     container.empty();
 
     // Create Adult rows
-    for (let i = 1; i <= adults; i++) {
-
-        container.append(
-            createCouponRow('Adult', i)
-        );
-
+    for (i = 1; i <= adults; i++) {
+        container.append(createCouponRow('Adult', i));
     }
 
     // Create Child rows
-    for (let i = 1; i <= children; i++) {
-
-        container.append(
-            createCouponRow('Child', i)
-        );
-
+    for (i = 1; i <= children; i++) {
+        container.append(createCouponRow('Child', i));
     }
 
     updateCouponDropdowns();
 
     // Reset total coupon discount
     updateTotalCouponDiscount();
-
 }
 
 // =====================================================
@@ -777,7 +797,6 @@ function updateFinalPackagePrice() {
     const adultTotal =
         adults * perAdultPrice;
 
-
     // =====================================================
     // CHILD TOTAL
     // =====================================================
@@ -785,34 +804,27 @@ function updateFinalPackagePrice() {
     const childrenTotal =
         children * perChildPrice;
 
-
     // =====================================================
     // COUPON DISCOUNT
     // =====================================================
 
     const couponDiscount =
-        getAmount("#totalCouponDiscount");
-
+        Math.abs(getAmount("#totalCouponDiscount"));
 
     // =====================================================
     // TOTAL AFTER COUPON
     // =====================================================
 
-    const totalAfterCoupon =
-        Math.max(
-            0,
-            adultTotal +
-            childrenTotal -
-            couponDiscount
-        );
-
+    const totalAfterCoupon = Math.trunc(
+        Math.max(0, (adultTotal + childrenTotal) - couponDiscount) * 100
+    ) / 100;
 
     // =====================================================
     // APPLIED REFERRAL WALLET
     // =====================================================
 
     const referralWallet =
-        getAmount("#appliedReferralWallet");
+        getAmount("#appliedReferralWallet") || 0;
 
 
     // =====================================================
@@ -820,7 +832,7 @@ function updateFinalPackagePrice() {
     // =====================================================
 
     const discountWallet =
-        getAmount("#appliedDiscountWallet");
+        getAmount("#appliedDiscountWallet") || 0;
 
 
     // =====================================================
@@ -828,49 +840,50 @@ function updateFinalPackagePrice() {
     // =====================================================
 
     const totalWalletDeduction =
-        referralWallet +
-        discountWallet;
+    Math.abs(referralWallet) +
+    Math.abs(discountWallet);
 
-
+    
+    
     // =====================================================
     // AMOUNT AFTER WALLET
     // =====================================================
 
-    const amountAfterWallet =
-        Math.max(
-            0,
-            totalAfterCoupon -
-            totalWalletDeduction
-        );
-
-
-    // =====================================================
-    // CONVENIENCE FEE - 1%
-    // CALCULATED AFTER WALLET
-    // =====================================================
-
-    const convenienceFee =
-        amountAfterWallet * 0.01;
-
-
+    const amountAfterWallet = Math.trunc(
+        Math.max(0, totalAfterCoupon - totalWalletDeduction) * 100
+    ) / 100;
     // =====================================================
     // GST
     // CALCULATED ON CONVENIENCE FEE
     // =====================================================
 
     const gstValue =
-        convenienceFee * (gstPercentage / 100);
+        amountAfterWallet * (gstPercentage / 100);
+    // =====================================================
+    // AMOUNT AFTER WALLET
+    // =====================================================
 
+    const amountAfterGST =
+        Math.max(
+            0,
+            totalAfterCoupon -
+            totalWalletDeduction +
+            gstValue
+        );
+    // =====================================================
+    // CONVENIENCE FEE - 1%
+    // CALCULATED AFTER WALLET
+    // =====================================================
 
+    const convenienceFee =
+        amountAfterGST * 0.01;
     // =====================================================
     // FINAL PAYABLE AMOUNT
     // =====================================================
 
     const finalAmount =
-        amountAfterWallet +
-        convenienceFee +
-        gstValue;
-
+        amountAfterGST +
+        convenienceFee ;
 
     // =====================================================
     // FORMAT FINAL AMOUNT
@@ -881,14 +894,21 @@ function updateFinalPackagePrice() {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
-
-
     // =====================================================
     // UPDATE FINAL PACKAGE PRICE
     // =====================================================
 
     $('#finalPackagePrice').text(
         '₹ ' + formattedFinalAmount
+    );
+    $('#totalAfterCouponDiscount').text(
+        '₹ ' + totalAfterCoupon
+    );
+    $('#afterWalletDeduction').text(
+        '₹ ' + amountAfterWallet.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
     );
 
     $('#finalPackagePrice1').text(
@@ -923,6 +943,7 @@ function updateFinalPackagePrice() {
         })
     );
 }
+
 function getAmount(selector) {
 
     const element = $(selector);
@@ -1028,11 +1049,10 @@ $('.guest-counter').each(function () {
 
 $('#adultCount').on('change', function () {
 
-    const adultCount =
-        parseInt($(this).val()) || 0;
+    const adultCount = parseInt($(this).val(), 10) || 0;
 
     const adultTotal =
-        adultCount * perAdultPrice;
+        Math.trunc((adultCount * perAdultPrice) * 100) / 100;
 
     $('#totalAdultCount').text(adultCount);
 
@@ -1051,8 +1071,9 @@ $('#adultCount').on('change', function () {
     // Update coupon passenger rows
     generateCouponDropdowns();
 
-    //update final price
+    // Update final price
     updateFinalPackagePrice();
+
     // Update vehicle text
     updateSelectedVehicleText();
 });
@@ -1064,11 +1085,10 @@ $('#adultCount').on('change', function () {
 
 $('#childrenCount').on('change', function () {
 
-    const childrenCount =
-        parseInt($(this).val()) || 0;
+    const childrenCount = parseInt($(this).val(), 10) || 0;
 
     const childrenTotal =
-        childrenCount * perChildPrice;
+        Math.trunc((childrenCount * perChildPrice) * 100) / 100;
 
     $('#totalChildrenCount').text(childrenCount);
 
@@ -1087,11 +1107,11 @@ $('#childrenCount').on('change', function () {
     // Update coupon passenger rows
     generateCouponDropdowns();
 
-    //update final price
+    // Update final price
     updateFinalPackagePrice();
+
     // Update vehicle text
     updateSelectedVehicleText();
-
 });
 
 // =====================================================
@@ -1126,7 +1146,7 @@ $('#travelStartDate').on('change', function () {
         return;
     }
 
-    const totalDays = parseInt(tourDays);
+    const totalDays = parseInt(tourDays)-1;
 
     if (totalDays <= 0) {
         return;
@@ -2108,8 +2128,8 @@ $("#submitRequst").on("click", function (e) {
     const convenienceFee = getAmount("#convenienceFeee");
     const gstValue = getAmount("#gstValue");
     const couponDiscount = getAmount("#totalCouponDiscount");
-    const referralWallet = getAmount("#appliedReferralWallet");
-    const discountWallet = getAmount("#appliedDiscountWallet");
+    const referralWallet = $("#appliedReferralWallet").val();
+    const discountWallet = $("#appliedDiscountWallet").val();
     const finalPackagePrice = getAmount("#finalPackagePrice");
     // =====================================================
     // COUPONS
@@ -2118,29 +2138,30 @@ $("#submitRequst").on("click", function (e) {
     // -----------------------------------------------------
     // PASSENGER COUPONS
     // -----------------------------------------------------
-    $("#couponPassengerContainer .coupon-passenger-row").each(function () {
-        const select = $(this).find(".coupon-select");
-        if (select.length && select.val()) {
-            const selectedOption = select.find("option:selected");
-            // Get Adult 1 / Adult 2 / Child 1 etc.
-            const passenger =
-                $(this)
+    if ($("#couponPassengerContainer").length) {
+
+        $("#couponPassengerContainer .coupon-passenger-row").each(function () {
+
+            const select = $(this).find(".coupon-select");
+
+            if (select.length && select.val()) {
+                const selectedOption = select.find("option:selected");
+
+                const passenger = $(this)
                     .find("p.fontSize10")
                     .first()
                     .text()
                     .trim();
-            coupons.push({
-                passenger: passenger || "",
-                code: select.val(),
-                type:
-                    selectedOption.data("type") || "",
-                amount:
-                    parseFloat(
-                        selectedOption.data("amount")
-                    ) || 0
-            });
-        }
-    });
+
+                coupons.push({
+                    passenger: passenger || "",
+                    code: select.val(),
+                    type: selectedOption.data("type") || "",
+                    amount: parseFloat(selectedOption.data("amount")) || 0
+                });
+            }
+        });
+    }
     // -----------------------------------------------------
     // NORMAL CUSTOMER - ONE COUPON PER PACKAGE
     // -----------------------------------------------------
@@ -2161,29 +2182,61 @@ $("#submitRequst").on("click", function (e) {
     // =====================================================
     // ROOM DETAILS
     // =====================================================
-    let rooms = [];
-    $("#roomRecommendation").each(function () {
-        const room = {
-            room_number:
-                $(this)
-                    .find(".fontSize10.fw-bold")
-                    .first()
-                    .text()
-                    .trim(),
-            description:
-                $(this)
-                    .find(".ri-hotel-bed-fill")
-                    .parent()
-                    .text()
-                    .trim(),
-            recommendation:
-                $(this)
-                    .find(".recommendedBtn")
-                    .text()
-                    .trim()
-        };
-        rooms.push(room);
+    
+    const rooms = [];
+
+    $("#roomRecommendation .roomRecommendationItem").each(function () {
+
+        const $room = $(this);
+
+        // Room number
+        const roomNumber = $room
+            .children("p.fontSize10.fw-bold")
+            .first()
+            .text()
+            .trim();
+
+        // Bed description
+        const description = $room
+            .find(".ri-hotel-bed-fill")
+            .parent()
+            .clone()
+            .children()
+            .remove()
+            .end()
+            .text()
+            .trim();
+
+        // Accommodation details
+        const accommodation = $room
+            .find(".ri-hotel-bed-fill")
+            .closest("div")
+            .find("p.fontSize10")
+            .not(".fw-bold")
+            .first()
+            .text()
+            .trim();
+
+        // Recommendation
+        const recommendation = $room
+            .find(".recommendedBtn")
+            .text()
+            .trim();
+
+        rooms.push({
+            room_number: roomNumber,
+            description: description,
+            accommodation: accommodation,
+            recommendation: recommendation
+        });
     });
+
+    console.log("Rooms JSON:", JSON.stringify(rooms, null, 4));
+
+
+    console.log(referralWallet);
+    
+    
     // =====================================================
     // CREATE FORM DATA
     // =====================================================
@@ -2372,20 +2425,37 @@ $("#submitRequst").on("click", function (e) {
                             </div>
                         </div>
                     `,
+                    showConfirmButton: true,
+                    showDenyButton: isCustomerLogin || isCustomerLogin1,
+
                     confirmButtonText: "Done",
+                    denyButtonText: "View Enquiry",
+
                     customClass: {
                         popup: "enquiry-success-popup",
-                        confirmButton: "enquiry-confirm-btn"
+                        confirmButton: "enquiry-confirm-btn",
+                        denyButton: "enquiry-view-btn"
                     },
+
                     buttonsStyling: false,
                     allowOutsideClick: false,
                     allowEscapeKey: false
-                }).then(function () {
-                    // =====================================
-                    // REFRESH AFTER DONE
-                    // =====================================
-                    window.location.reload();
-                });
+
+                    }).then(function (result) {
+
+                        if (result.isDenied) {
+
+                            if (isCustomerLogin) {
+                                window.location.href = 'dashboard/customer_dashboard/enquiries_list.php';
+                            } else if (isCustomerLogin1) {
+                                window.location.href = 'dashboard/enquiries_list.php';
+                            }
+
+                        } else if (result.isConfirmed) {
+                            window.location.reload();
+                        }
+
+                    });
             }
             // =============================================
             // SERVER RETURNED STATUS 0

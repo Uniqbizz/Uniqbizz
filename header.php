@@ -249,7 +249,7 @@
                                                                                 $dashboardFolder = "dashboard/customer_dashboard";
                                                                             }else{
                                                                                 $dashboardLink = "dashboard/index.php";
-                                                                                $dashboardFolder = "dashboard/";
+                                                                                $dashboardFolder = "dashboard";
                                                                             }
                                                                         }
                                                                         else if($userType == "33"){
@@ -463,7 +463,7 @@
                                                     $dashboardFolder = "dashboard/customer_dashboard";
                                                 }else{
                                                     $dashboardLink = "dashboard/index.php";
-                                                    $dashboardFolder = "dashboard/";
+                                                    $dashboardFolder = "dashboard";
                                                 }
                                             }
                                             else if($userType == "33"){

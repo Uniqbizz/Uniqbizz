@@ -665,20 +665,46 @@ function upgradeHistoryPage(id, ref, userType) {
 
 //comemted for temp reason
 function overviewPage(id, ref, cut, st, ct, message) {
-    if (message == 'business_consultant') {
-        var designation = 'Business Consultant';
-    } else if (message == 'corporate_agency') {
-        var designation = 'Corporate Agency';
-    } else if (message == 'ca_travelagency') {
-        var designation = 'Travel Agency';
-    } else if (message == 'ca_customer') {
-        var designation = 'Customer';
-    } else if (message == 'employees') {
-        var designation = 'Employees';
-    } else if (message == 'business_mentor') {
-        var designation = 'Business Mentor';
-    }
-    window.location.href = 'overview.php?id=' + id + '&ref=' + ref + '&cut=' + cut + '&st=' + st + '&ct=' + ct + '&message=' + message + '&designation=' + designation;
+
+    const designationMap = {
+        business_consultant: 'Business Consultant',
+        business_development_manager: 'Business Development Manager',
+        employees: 'Employees',
+
+        chief_techno_enterprise: 'Chief Techno Enterprise',
+        executive_techno_enterprise: 'Executive Techno Enterprise',
+        super_techno_enterprise: 'Super Techno Enterprise',
+
+        business_mentor: 'Business Mentor',
+        master_franchisee: 'Master Franchisee',
+        sponsor_franchisee: 'Sponsor Franchisee',
+
+        corporate_agency: 'Corporate Agency',
+        sub_franchisee: 'Sub Franchisee',
+
+        institution: 'Institution',
+        institution_branch_manager: 'Institution Branch Manager',
+
+        ca_travelagency: 'Travel Agency',
+        travel_consultant: 'Travel Agency',
+
+        ca_customer: 'Customer',
+        customer: 'Customer'
+    };
+
+    const designation = designationMap[message] || 'User';
+
+    const params = new URLSearchParams({
+        id: id ?? '',
+        ref: ref ?? '',
+        cut: cut ?? '',
+        st: st ?? '',
+        ct: ct ?? '',
+        message: message ?? '',
+        designation: designation
+    });
+
+    window.location.href = 'overview.php?' + params.toString();
 }
 //payment type
 $('#payment_fee').on('change', function () {
@@ -985,38 +1011,176 @@ $('#generate_coupons').on('click', function () {
         }
     });
 });
+
+
+
+// Save Terms And Conditions
+
+// Live character counter
+$('#terms_update_reason').on('input', function () {
+    $('#reasonCounter').text(this.value.length);
+});
+
 $('#terms_condition_submit').on('click', function (e) {
+
     e.preventDefault();
-    // console.log('terms_condition Clicked');
+
     var termsAndConditionImg = $('#img_pathTerms').val();
-    var termsAndConditionSection = $('#t_c').val();
-    // console.log(termsAndConditionImg);
-    if (termsAndConditionImg) {
-        var data = {
-            cust_id: cust_id,
-            termsAndConditionImg: termsAndConditionImg
-        }
-        // console.log(data);
-        $.ajax({
-            url: 'forms/upload_terms_condition.php',
-            type: 'POST',
-            data: data,
-            // dataType: 'json',
-            success: function (response) {
-                if (response == 1) {
-                    alert('Terms And Condition Image updated successfully!');
-                    $('#terms_condition_submit').prop('disabled', true);
-                    $('#terms_condition').prop('disabled', true);
-                } else {
-                    alert('Failed: ' + response.message);
-                }
-            },
-            error: function (xhr, status, error) {
-                console.error(error);
-                alert('An error occurred. Check console.');
-            }
-        });
-    } else {
-        alert("No Terms And Condition Image Found!")
+    var fileType = $('#terms_file_type').val();
+    var updateReason = $('#terms_update_reason').val().trim();
+
+    if (!termsAndConditionImg) {
+        Swal.fire('Required', 'Please upload a PDF or image first.', 'warning');
+        return;
     }
+
+    if (!fileType) {
+        Swal.fire('Required', 'File type is missing. Please upload again.', 'warning');
+        return;
+    }
+
+    if (!updateReason) {
+        Swal.fire('Required', 'Please enter the reason for updating Terms & Conditions.', 'warning');
+        $('#terms_update_reason').focus();
+        return;
+    }
+
+    if (updateReason.length > 200) {
+        Swal.fire('Invalid', 'Reason cannot exceed 200 characters.', 'warning');
+        $('#terms_update_reason').focus();
+        return;
+    }
+
+    var btn = $('#terms_condition_submit');
+
+    btn.prop('disabled', true);
+
+    $.ajax({
+        url: 'forms/upload_terms_condition.php',
+        type: 'POST',
+        dataType: 'json',
+
+        data: {
+            cust_id: cust_id,
+            termsAndConditionImg: termsAndConditionImg,
+            file_type: fileType,
+            update_reason: updateReason
+        },
+
+        success: function (response) {
+
+            if (response.status === true) {
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Terms & Conditions updated successfully.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                }).then(function () {
+                    location.reload();
+                });
+
+            } else {
+
+                btn.prop('disabled', false);
+
+                Swal.fire(
+                    'Failed',
+                    response.message || 'Unable to update Terms & Conditions.',
+                    'error'
+                );
+            }
+        },
+
+        error: function (xhr) {
+
+            btn.prop('disabled', false);
+
+            console.log(xhr.responseText);
+
+            Swal.fire(
+                'Error',
+                'Something went wrong while updating the record.',
+                'error'
+            );
+        }
+    });
+
+});
+
+$(document).on('click', '.openTermsDocument', function (e) {
+
+    var fileUrl = $(this).data('file');
+    var fileType = $(this).data('type');
+
+    if (fileType !== 'image') {
+        // PDF opens directly in a new tab
+        return;
+    }
+
+    e.preventDefault();
+
+    var newTab = window.open('', '_blank');
+
+    if (!newTab) {
+        Swal.fire('Popup Blocked', 'Please allow popups to open the image.', 'warning');
+        return;
+    }
+
+    var doc = newTab.document;
+
+    doc.open();
+    doc.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Terms And Conditions</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+                body {
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    background: #f5f5f5;
+                }
+                .toolbar {
+                    padding: 12px 20px;
+                    background: #fff;
+                    border-bottom: 1px solid #ddd;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                .download-btn {
+                    background: #0d6efd;
+                    color: white;
+                    padding: 9px 16px;
+                    border-radius: 5px;
+                    text-decoration: none;
+                }
+                .image-container {
+                    padding: 20px;
+                    text-align: center;
+                }
+                img {
+                    max-width: 100%;
+                    max-height: calc(100vh - 100px);
+                    object-fit: contain;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="toolbar">
+                <strong>Terms And Conditions</strong>
+                <a href="${fileUrl}" download class="download-btn">
+                    Download Image
+                </a>
+            </div>
+
+            <div class="image-container">
+                <img src="${fileUrl}" alt="Terms And Conditions">
+            </div>
+        </body>
+        </html>
+    `);
+    doc.close();
 });

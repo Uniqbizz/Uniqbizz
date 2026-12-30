@@ -10,7 +10,7 @@
     $prevdate = date(" F,Y", strtotime("-1 months")); //month and year. 'F' - month in Text form. '-1' to get prev month
     $prevDateMonth = date('m', strtotime("-1 months")); //month in number form. '-1' to get prev month
     $prevDateYear = date('Y');  //Year in number form. 
-    if ($userType == '10') {
+    if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
         $base_url_sidebar = "/ca.uniqbizz.com/dashboard/customer_dashboard/";
         $base_url_asset = "/ca.uniqbizz.com/dashboard/";
         $home_url = "/ca.uniqbizz.com/";
@@ -67,7 +67,7 @@
     <!-- Date Range Picker CSS End -->
     
     <?php 
-        if ($userType == '10') {
+        if ($userType == '10' && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
     ?>
     <!-- Customer Dashboard CSS -->
     <link rel="stylesheet" href="assets/css/customer_dashboard.css" />
@@ -197,7 +197,7 @@
 <body>
     <div id="layout-wrapper">
        <?php 
-            if ($userType == 10) {
+            if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                 include_once(__DIR__ . '/customer_dashboard/customer_header.php');
             }else{
 
@@ -205,7 +205,7 @@
             }
         ?>
         <?php 
-            if ($userType == 10) {
+            if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                 include_once(__DIR__ . '/customer_dashboard/customer_sidebar.php');
             }else{
 
@@ -828,7 +828,7 @@
             $mindate= "01-01-2022";
             $maxdate=$today;
             foreach ($bookings as $booking) {
-                $maxdate=$booking['max_b_date'] ?? $today;
+                // $maxdate=$booking['max_b_date'] ?? $today;
                 // Ensure 'date' exists in booking data
                 if (!isset($booking['date']) || empty($booking['date'])) {
                     continue; // Skip if date is not set
@@ -2149,7 +2149,7 @@
                     </div>
                 </div>
                 <?php 
-                    if ($userType == 10) {
+                    if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
                         include_once(__DIR__ . '/customer_dashboard/customer_footer.php');
                     }else{
 
@@ -2306,7 +2306,7 @@
     <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
    
     <?php 
-        if ($userType == 10) {
+        if ($userType == 10 && in_array($_SESSION['customer_type'],['Neo Select','Premium'])) {
     ?>
     <script src="assets/js/pages/remix-icons-listing.js"></script>
     <!-- Vector map-->
@@ -2322,6 +2322,7 @@
     ?>
      <!-- Calendar init -->
     <script src="assets/libs/fullcalendar/index.global.min.js"></script>
+    <link rel="stylesheet" href="assets/css/insta_icon.css" />
     <!-- Date Range Picker Script Start -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
