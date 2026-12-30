@@ -685,7 +685,8 @@ function overviewPage(id, ref, cut, st, ct, message) {
         business_mentor: 'Business Mentor',
         master_franchisee: 'Master Franchisee',
         sponsor_franchisee: 'Sponsor Franchisee',
-        sub_franchisee: 'Sub Franchisee',
+        sub_franchisee: 'Franchisee',
+        Franchisee: 'Franchisee',
 
         corporate_agency: 'Techno Enterprise',
         institution: 'Institution',

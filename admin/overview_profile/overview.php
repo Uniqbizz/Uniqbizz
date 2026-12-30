@@ -39,7 +39,8 @@
         'sponsor_franchisee'=> 'Sponsor Franchisee',
 
         'corporate_agency'=> 'Corporate Agency',
-        'sub_franchisee'=> 'Sub Franchisee',
+        'sub_franchisee'=> 'Franchisee',
+        'Franchisee'=> 'Franchisee',
 
         'institution'=> 'Institution',
         'institution_branch_manager'=> 'Institution Branch Manager',
