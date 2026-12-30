@@ -20,7 +20,36 @@
 
     $DBtable = trim($_GET['message'] ?? '');
     $designation = trim($_GET['designation'] ?? '');
+    $designationMap = [
+        'business_consultant'=> 'Business Consultant',
+        'business_development_manager'=> 'Business Development Manager',
+        'business_developement_manager'=> 'Business Development Manager',
+        'relationship_manager'=> 'Relationship Manager',
+        'employees'=> 'Employees',
 
+        'chief_techno_enterprise'=> 'Chief Techno Enterprise',
+        'executive_techno_enterprise'=> 'Executive Techno Enterprise',
+        'super_techno_enterprise'=> 'Super Techno Enterprise',
+        'Chief Techno Enterprise'=> 'Chief Techno Enterprise',
+        'Executive Techno Enterprise'=> 'Executive Techno Enterprise',
+        'Super Techno Enterprise'=> 'Super Techno Enterprise',
+
+        'business_mentor'=> 'Business Mentor',
+        'master_franchisee'=> 'Master Franchisee',
+        'sponsor_franchisee'=> 'Sponsor Franchisee',
+
+        'corporate_agency'=> 'Corporate Agency',
+        'sub_franchisee'=> 'Sub Franchisee',
+
+        'institution'=> 'Institution',
+        'institution_branch_manager'=> 'Institution Branch Manager',
+
+        'ca_travelagency'=> 'Travel Agency',
+        'travel_consultant'=> 'Travel Agency',
+
+        'ca_customer'=> 'Customer',
+        'customer'=> 'Customer'
+    ];
     $tamount = '';
     $initial_inv = '';
 
@@ -740,6 +769,49 @@
             --designation-bg: #f8fafc;
             --designation-border: #e2e8f0;
         }
+        .team-designation-bdm {
+            --designation-color: #7c3aed;
+            --designation-gradient-end: #c084fc;
+            --designation-bg: #faf5ff;
+            --designation-border: #e9d5ff;
+        }
+
+        .team-designation-bm {
+            --designation-color: #2563eb;
+            --designation-gradient-end: #60a5fa;
+            --designation-bg: #eff6ff;
+            --designation-border: #bfdbfe;
+        }
+
+        .team-designation-franchise {
+            --designation-color: #ea580c;
+            --designation-gradient-end: #fdba74;
+            --designation-bg: #fff7ed;
+            --designation-border: #fed7aa;
+        }
+        /* Master Franchise */
+        .team-designation-master-franchise {
+            --designation-color: #9333ea;
+            --designation-gradient-end: #d8b4fe;
+            --designation-bg: #faf5ff;
+            --designation-border: #e9d5ff;
+        }
+
+        /* Sponsor Franchise */
+        .team-designation-sponsor-franchise {
+            --designation-color: #ea580c;
+            --designation-gradient-end: #fdba74;
+            --designation-bg: #fff7ed;
+            --designation-border: #fed7aa;
+        }
+
+        /* Sub Franchise */
+        .team-designation-sub-franchise {
+            --designation-color: #0d9488;
+            --designation-gradient-end: #5eead4;
+            --designation-bg: #f0fdfa;
+            --designation-border: #99f6e4;
+        }
 
         @media(max-width:767px) {
 
@@ -799,7 +871,7 @@
                                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                             <div class="row">
                                                 <div class="<?=$customer_type== 'Premium Plus'?'col-xl-3 col-lg-3':'col-xl-4 col-lg-4'?> col-md-12 col-sm-12 col-12 pe-0">
-                                                    <p><span><i class="fa-solid fa-user-tie pe-2"></i></span><?= $designation; ?></p>
+                                                    <p><span><i class="fa-solid fa-user-tie pe-2"></i></span><?= $designationMap[$designation]; ?></p>
                                                 </div>
                                                 <div class="<?=$customer_type== 'Premium Plus'?'col-xl-3 col-lg-3':'col-xl-3 col-lg-3'?> col-md-12 col-sm-12 col-12 px-0">
                                                     <p class="peraPadding"> Create Date: <span class="fw-bold"><?= $rdate; ?></span></p>

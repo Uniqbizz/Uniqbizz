@@ -664,11 +664,18 @@ function upgradeHistoryPage(id, ref, userType) {
 
 
 //comemted for temp reason
+
+
+
 function overviewPage(id, ref, cut, st, ct, message) {
 
     const designationMap = {
         business_consultant: 'Business Consultant',
+        business_channel_manager: 'Business Channel Manager',
+        business_chanel_manager: 'Business Channel Manager',
         business_development_manager: 'Business Development Manager',
+        business_developement_manager: 'Business Development Manager',
+        relationship_manager: 'Relationship Manager',
         employees: 'Employees',
 
         chief_techno_enterprise: 'Chief Techno Enterprise',
@@ -678,34 +685,53 @@ function overviewPage(id, ref, cut, st, ct, message) {
         business_mentor: 'Business Mentor',
         master_franchisee: 'Master Franchisee',
         sponsor_franchisee: 'Sponsor Franchisee',
-
-        corporate_agency: 'Corporate Agency',
         sub_franchisee: 'Sub Franchisee',
 
+        corporate_agency: 'Techno Enterprise',
         institution: 'Institution',
         institution_branch_manager: 'Institution Branch Manager',
 
-        ca_travelagency: 'Travel Agency',
-        travel_consultant: 'Travel Agency',
+        ca_travelagency: 'Travel Consultant',
+        travel_consultant: 'Travel Consultant',
 
         ca_customer: 'Customer',
         customer: 'Customer'
     };
 
-    const designation = designationMap[message] || 'User';
+    id = String(id ?? '').trim();
+    ref = String(ref ?? '').trim();
+    cut = String(cut ?? '').trim();
+    st = String(st ?? '').trim();
+    ct = String(ct ?? '').trim();
+    message = String(message ?? '').trim();
+
+    const designation = designationMap[message];
+
+    if (!designation) {
+        console.error('Invalid profile type:', message);
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Invalid Profile Type',
+            text: 'Invalid or unsupported profile type: ' + message
+        });
+
+        return;
+    }
 
     const params = new URLSearchParams({
-        id: id ?? '',
-        ref: ref ?? '',
-        cut: cut ?? '',
-        st: st ?? '',
-        ct: ct ?? '',
-        message: message ?? '',
+        id: id,
+        ref: ref,
+        cut: cut,
+        st: st,
+        ct: ct,
+        message: message,
         designation: designation
     });
 
     window.location.href = 'overview.php?' + params.toString();
 }
+
 //payment type
 $('#payment_fee').on('change', function () {
     var payval = $(this).val();

@@ -85,6 +85,17 @@
         );
 
     }
+    //RM
+    if ($DBtable == 'relationship_manager') {
+
+        renderTeamHierarchy(
+            $conn,
+            $id,
+            'relationship_manager',
+            $hierarchyConfig
+        );
+
+    }
     //BM
     if ($DBtable == 'business_mentor') {
 

@@ -1,6 +1,14 @@
 <?php
 
 $designationMap = [
+    // Business Development Manager
+    'business_development_manager' => 'bdm',
+    'bdm' => 'bdm',
+    '25' => 'bdm',
+    // Relational Manager
+    'relationship_manager' => 'rm',
+    'rm' => 'rm',
+    '31' => 'rm',
 
     // Chief Techno Enterprise
     'chief_techno_enterprise' => 'cte',
@@ -37,8 +45,8 @@ $designationMap = [
     'institution' => 'institution',
     '32' => 'institution',
 
-    // Independent Business Representative
-    'independent_business_representative' => 'ibr',
+    // Institution Branch Manager
+    'institution_branch_manager' => 'ibr',
     'ibr' => 'ibr',
     '33' => 'ibr'
 ];
@@ -205,20 +213,14 @@ function renderTeamHierarchy(
             |--------------------------------------------------------------------------
             */
 
-            $overviewData = json_encode(
-                [
-                    $memberId,
-                    $referenceNo,
-                    $country,
-                    $state,
-                    $city,
-                    $childType
-                ],
-                JSON_HEX_TAG |
-                JSON_HEX_APOS |
-                JSON_HEX_QUOT |
-                JSON_HEX_AMP
-            );
+            $overviewData = [
+                $memberId,
+                $referenceNo,
+                $country,
+                $state,
+                $city,
+                $childType
+            ];
 
             ?>
 
@@ -342,16 +344,23 @@ function renderTeamHierarchy(
 
                                 <div class="text-center">
 
+                                    
+                                    
                                     <a
                                         href="#"
-                                        onclick='overviewPage(<?php echo $overviewData; ?>); return false;'
+                                        onclick='overviewPage(...<?php echo json_encode(
+                                            $overviewData,
+                                            JSON_HEX_TAG |
+                                            JSON_HEX_APOS |
+                                            JSON_HEX_QUOT |
+                                            JSON_HEX_AMP
+                                        ); ?>); return false;'
                                         class="btn team-member-view-btn"
                                     >
-
                                         <i class="fa fa-eye me-1"></i>
                                         View Profile
-
                                     </a>
+
 
                                 </div>
 
