@@ -9,7 +9,7 @@
 
 function getMemberName($member, $type)
 {
-    if ($type === 'business_development_manager') {
+    if ($type === 'business_development_manager' || $type === 'business_channel_manager' || $type === 'relationship_manager') {
         return trim(
             ($member['name'] ?? '') . ' ' .
             ($member['employee_id'] ?? '')
@@ -28,6 +28,9 @@ function getMemberName($member, $type)
         'executive_techno_enterprise' => 'executive_techno_enterprise_id',
         'super_techno_enterprise' => 'super_techno_enterprise_id',
         'business_mentor' => 'business_mentor_id',
+        'business_development_manager' => 'employee_id',
+        'relationship_manager' => 'employee_id',
+        'business_channel_manager' => 'employee_id',
         'master_franchisee' => 'master_franchisee_id',
         'sponsor_franchisee' => 'sponsor_franchisee_id',
         'corporate_agency' => 'corporate_agency_id',
@@ -232,6 +235,8 @@ function getPackageCount(
         'chief_techno_enterprise' => 'bch_id',
 
         'business_development_manager' => 'bdm_id',
+        
+        'relationship_manager' => 'bdm_id',
 
         'executive_techno_enterprise' => 'bdm_id',
 

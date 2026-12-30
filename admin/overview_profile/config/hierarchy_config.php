@@ -8,7 +8,7 @@ $hierarchyConfig = array(
     |--------------------------------------------------------------------------
     */
 
-    'business_chanel_manager' => array(
+    'business_channel_manager' => array(
 
         array(
             'table'         => 'employees',
@@ -101,7 +101,7 @@ $hierarchyConfig = array(
     |--------------------------------------------------------------------------
     */
 
-    'business_development_manager' => array(
+    'business_developement_manager' => array(
 
         array(
             'table'         => 'business_mentor',
@@ -121,6 +121,52 @@ $hierarchyConfig = array(
 
             'type'  => 'corporate_agency',
             'title' => 'Techno Enterprise'
+        ),
+        array(
+            'table'         => 'sub_franchisee',
+            'id_column'     => 'sub_franchisee_id',
+            'parent_column' => 'reference_no',
+            'conditions'    => array(),
+
+            'type'  => 'sub_franchisee',
+            'title' => 'Franchisee'
+        ),
+        array(
+            'table'         => 'institution',
+            'id_column'     => 'institution_id',
+            'parent_column' => 'reference_no',
+            'conditions'    => array(),
+
+            'type'  => 'institution',
+            'title' => 'Institution'
+        ),
+
+    ),
+    /*
+    |--------------------------------------------------------------------------
+    | Relational Manager
+    |--------------------------------------------------------------------------
+    */
+
+    'relationship_manager' => array(
+
+        array(
+            'table'         => 'corporate_agency',
+            'id_column'     => 'corporate_agency_id',
+            'parent_column' => 'reference_no',
+            'conditions'    => array(),
+
+            'type'  => 'corporate_agency',
+            'title' => 'Techno Enterprise'
+        ),
+        array(
+            'table'         => 'sub_franchisee',
+            'id_column'     => 'sub_franchisee_id',
+            'parent_column' => 'reference_no',
+            'conditions'    => array(),
+
+            'type'  => 'sub_franchisee',
+            'title' => 'Franchisee'
         ),
         array(
             'table'         => 'institution',
@@ -151,6 +197,15 @@ $hierarchyConfig = array(
 
             'type'  => 'corporate_agency',
             'title' => 'Techno Enterprise'
+        ),
+        array(
+            'table'         => 'sub_franchisee',
+            'id_column'     => 'sub_franchisee_id',
+            'parent_column' => 'reference_no',
+            'conditions'    => array(),
+
+            'type'  => 'sub_franchisee',
+            'title' => 'Franchisee'
         ),
         array(
             'table'         => 'institution',
@@ -236,16 +291,6 @@ $hierarchyConfig = array(
 
             'type'  => 'institution',
             'title' => 'Institution'
-        ),
-
-        array(
-            'table'         => 'ca_travelagency',
-            'id_column'     => 'ca_travelagency_id',
-            'parent_column' => 'reference_no',
-            'conditions'    => array(),
-
-            'type'  => 'travel_consultant',
-            'title' => 'Travel Consultant'
         )
 
     ),
