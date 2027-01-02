@@ -102,6 +102,7 @@
                                                         <select id="registered" class="form-select">
                                                             <option value="">--Select --</option>
                                                             <option value="corporate_agency">Techno Enterprise </option>
+                                                            <option value="te_lite">Techno Enterprise Lite </option>
                                                             <option value="sub_franchisee">Franchisee</option>
                                                             <!-- <option value="institution">Institution</option> -->
                                                         </select>
@@ -204,6 +205,15 @@
                                                     <div class="input-block mb-3">
                                                         <label class="col-form-label" for="gst_no">GST No</label>
                                                         <input type="text" class="form-control" id="gst_no" placeholder="GST NO">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-sm-12">
+                                                    <div class="form-group mb-3">
+                                                        <label class="col-form-label d-block">GST:<span class="text-danger">*</span></label>
+                                                        <div class="form-control d-flex justify-content-around">
+                                                            <label class="radio-inline mb-0 ms-3" for="wgst"><input class="gender form-check-input" type="radio" name="gstSection" id="wgst" value="male">&nbsp;&nbsp;&nbsp;Male</label>
+                                                            <label class="radio-inline mb-0 ms-3" for="wogst"><input class="gender form-check-input" type="radio" name="gstSection" id="wogst" value="female">&nbsp;&nbsp;&nbsp;Female</label>
+                                                        </div>    
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6 col-sm-12">
@@ -507,6 +517,16 @@
                     $('#designation2').removeClass('d-none');
                     $('#business_package_amount2').removeClass('d-none');
                     $('#business_package_amount1').addClass('d-none');
+                    $('.gender').prop('disabled', false);
+                    // var business_package_amount = $('#business_package_amount2').val();
+                    // $('#flex_amount').val(business_package_amount);
+                }else if(register_type == 'te_lite'){
+                    $('#designation1').prop('disabled', false);
+                    $('#designation1').removeClass('d-none');
+                    $('#designation2').addClass('d-none');
+                    $('#business_package_amount1').prop('disabled', false);
+                    $('#business_package_amount1').removeClass('d-none');
+                    $('#business_package_amount2').addClass('d-none');
                     $('.gender').prop('disabled', false);
                     // var business_package_amount = $('#business_package_amount2').val();
                     // $('#flex_amount').val(business_package_amount);
