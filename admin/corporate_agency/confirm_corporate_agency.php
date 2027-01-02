@@ -539,6 +539,196 @@
 							":te_message" 		=>	$TE_message,
 							":te_amount"		=>	$amount
 						]);
+					} else if (strpos($reference_no, 'MF') === 0) {
+
+						$master_franchisee = $reference_no;
+
+						$stmt = $conn->prepare("
+							SELECT reference_no, firstname, lastname
+							FROM master_franchisee
+							WHERE master_franchisee_id = :ref
+						");
+						$stmt->execute([':ref' => $master_franchisee]);
+						$row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+						if ($row) {
+
+							$mf_name = $row['firstname'] . ' ' . $row['lastname'];
+
+							if ($converted == "1") {
+								$STECommiAmt = 0;
+								$convertedMark = "(Converted)";
+							} else {
+								$STECommiAmt = $amount * 0.05;
+								$convertedMark = "";
+							}
+
+							// Keep MF title in message
+							$STE_message = "Master Franchisee (MF) $mf_name ($master_franchisee) earned Rs $STECommiAmt/- on registering Techno Enterprise Lite. Techno Enterprise Lite Name - $name (ID:$uid). Techno Enterprise Lite Amount: Rs $amount/- $convertedMark";
+
+							$TE_message = "$name ($uid) was onboarded via Master Franchisee (MF) $mf_name ($master_franchisee) as a Techno Enterprise Lite and paid Rs $amount/- $convertedMark";
+
+							// Store MF payout in STE columns
+							$sqlTEPayout = $conn->prepare("
+								INSERT INTO techno_enterprise_payout
+								(
+									ste_id,
+									ste_message,
+									ste_amount,
+									ste_status,
+									te_id,
+									te_message,
+									te_amount
+								)
+								VALUES
+								(
+									:ste_id,
+									:ste_message,
+									:ste_amount,
+									:ste_status,
+									:te_id,
+									:te_message,
+									:te_amount
+								)
+							");
+
+							$result4 = $sqlTEPayout->execute([
+								':ste_id'      => $master_franchisee,
+								':ste_message' => $STE_message,
+								':ste_amount'  => $STECommiAmt,
+								':ste_status'  => 2,
+								':te_id'       => $uid,
+								':te_message'  => $TE_message,
+								':te_amount'   => $amount
+							]);
+
+							// Referring employee
+							if (
+								!empty($row['reference_no']) &&
+								$row['reference_no'] != 'Not Applicable' &&
+								$row['reference_no'] != 'NA'
+							) {
+
+								$ref_manager = $row['reference_no'];
+
+								$stmt2 = $conn->prepare("
+									SELECT name, user_type
+									FROM employees
+									WHERE employee_id = :employee_id
+								");
+								$stmt2->execute([':employee_id' => $ref_manager]);
+								$ref = $stmt2->fetch(PDO::FETCH_ASSOC);
+
+								if ($ref) {
+
+									$refCommiAmt = ($converted == "1") ? 0 : $amount * 0.025;
+
+									$ref_name = $ref['name'];
+
+									$ref_designation =
+										$ref['user_type'] == '24' ? 'BCM' :
+										($ref['user_type'] == '25' ? 'BDM' :
+										($ref['user_type'] == '31' ? 'RM' : 'Unknown'));
+
+									$message_ref = "$ref_designation - $ref_name ($ref_manager) earned Rs $refCommiAmt/- on registering Techno Enterprise Lite. Techno Enterprise Lite Name - $name (ID:$uid) via Master Franchisee (MF) $mf_name ($master_franchisee) $convertedMark";
+								}
+							}
+						}
+					}elseif (strpos($reference_no, 'SF') === 0) {
+
+						$master_franchisee = $reference_no;
+
+						$stmt = $conn->prepare("
+							SELECT firstname, lastname, reference_no
+							FROM sponsor_franchisee
+							WHERE sponsor_franchisee_id = :sf_id
+						");
+						$stmt->execute([':sf_id' => $master_franchisee]);
+						$sf = $stmt->fetch(PDO::FETCH_ASSOC);
+
+						if ($sf) {
+
+							$sf_name = $sf['firstname'] . ' ' . $sf['lastname'];
+
+							if ($converted == "1") {
+								$STECommiAmt = 0;
+								$convertedMark = "(Converted)";
+							} else {
+								$STECommiAmt = $amount * 0.05;
+								$convertedMark = "";
+							}
+
+							// Keep SF title in message
+							$STE_message = "Sponsor Franchisee (SF) $sf_name ($master_franchisee) earned Rs $STECommiAmt/- on registering Techno Enterprise Lite. Techno Enterprise Lite Name - $name (ID:$uid). Techno Enterprise Lite Amount: Rs $amount/- $convertedMark";
+
+							$TE_message = "$name ($uid) was onboarded via Sponsor Franchisee (SF) $sf_name ($master_franchisee) as a Techno Enterprise Lite and paid Rs $amount/- $convertedMark";
+
+							// Store SF payout in STE columns
+							$sqlTEPayout = $conn->prepare("
+								INSERT INTO techno_enterprise_payout
+								(
+									ste_id,
+									ste_message,
+									ste_amount,
+									ste_status,
+									te_id,
+									te_message,
+									te_amount
+								)
+								VALUES
+								(
+									:ste_id,
+									:ste_message,
+									:ste_amount,
+									:ste_status,
+									:te_id,
+									:te_message,
+									:te_amount
+								)
+							");
+
+							$result4 = $sqlTEPayout->execute([
+								':ste_id'      => $master_franchisee,
+								':ste_message' => $STE_message,
+								':ste_amount'  => $STECommiAmt,
+								':ste_status'  => 2,
+								':te_id'       => $uid,
+								':te_message'  => $TE_message,
+								':te_amount'   => $amount
+							]);
+
+							// Referring employee
+							if (
+								!empty($sf['reference_no']) &&
+								$sf['reference_no'] != 'Not Applicable' &&
+								$sf['reference_no'] != 'NA'
+							) {
+
+								$ref_manager = $sf['reference_no'];
+
+								$stmt2 = $conn->prepare("
+									SELECT name, user_type
+									FROM employees
+									WHERE employee_id = :employee_id
+								");
+								$stmt2->execute([':employee_id' => $ref_manager]);
+								$ref = $stmt2->fetch(PDO::FETCH_ASSOC);
+
+								if ($ref) {
+
+									$refCommiAmt = ($converted == "1") ? 0 : $amount * 0.025;
+
+									$ref_name = $ref['name'];
+
+									$ref_designation =
+										$ref['user_type'] == '24' ? 'BCM' :
+										($ref['user_type'] == '25' ? 'BDM' :
+										($ref['user_type'] == '31' ? 'RM' : 'Unknown'));
+
+									$message_ref = "$ref_designation - $ref_name ($ref_manager) earned Rs $refCommiAmt/- on registering Techno Enterprise Lite. Techno Enterprise Lite Name - $name (ID:$uid) via Sponsor Franchisee (SF) $sf_name ($master_franchisee) $convertedMark";
+								}
+							}
+						}
 					}
 
 					if ($result4) {

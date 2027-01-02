@@ -3022,7 +3022,7 @@ $("#editBusinessTrainee").on("click", function (e) {
 $("#addCorporateAgency").on("click", function (e) {
     e.preventDefault();
     var register_as = $('#registered').val();
-    var url = register_as == 'corporate_agency'
+    var url = (register_as == 'corporate_agency'|| register_as =='te_lite')
         ? 'add_corporate_agency_data.php'
         : register_as == 'sub_franchisee'
         ? 'add_sub_franchisee_data.php'
@@ -3030,7 +3030,14 @@ $("#addCorporateAgency").on("click", function (e) {
         ? 'add_institution_data.php'
         : '';
     // console.log('Add customer button clicked');
-
+    var te_lite_flag=te_gst=te_tab=total_amount=te_gst_sec='';
+    if (register_as == 'te_lite') {
+        te_lite_flag=1;
+        te_gst=$('#wgst').is(':checked') ? 1 : 0;
+        te_gst_sec = $('input[name="gstSection"]:checked').val();
+        te_tab=$('#tabSection').is(':checked') ? 1 : 0;
+        total_amount=$('#total_amount').val();
+    }
     //var designation = $("#designation").val() ? "travel_agent" : "";
     var converted = $('#is_converted').is(':checked') ? 1 : 2;//1 converted 2 non converted
     var user_id_name = $("#user_id_name").val() == 'NA' ? 'Not Applicable' :  $("#user_id_name").val();
@@ -3113,6 +3120,8 @@ $("#addCorporateAgency").on("click", function (e) {
         alert("Select Business Package");
     } else if (gender !== "male" && gender !== "female" && gender !== "others") {
         alert("Please Select Gender");
+    }else if(register_as == 'te_lite' && te_gst_sec !== "1" && te_gst_sec !== "0") {
+        alert("Please Select GST Section");
     } else if (phone === "") {
         alert("Please enter contact number");
     } else if (!phoneReg.test(phone)) {
@@ -3204,7 +3213,17 @@ $("#addCorporateAgency").on("click", function (e) {
             "&note=" +
             note+
             "&converted="+
-            converted;
+            converted+
+            "&register_as="+
+            register_as+
+            "&te_lite_flag="+
+            te_lite_flag+
+            "&te_gst="+
+            te_gst+
+            "&te_tab="+
+            te_tab+
+            "&total_amount="+
+            total_amount;
         console.log(dataString);
 
         if (validateForm()) {
@@ -3236,7 +3255,7 @@ $("#editCorporateAgency").on("click", function (e) {
     e.preventDefault();
     var register_as = $('#registered').val();
 
-    var url = register_as == 'te'
+    var url = register_as == 'te' || register_as == 'tel'
     ? 'edit_corporate_agency_data.php'
     : register_as == 'sf'
     ? 'edit_sub_franchisee_data.php'
@@ -3454,7 +3473,8 @@ $("#editCorporateAgency").on("click", function (e) {
             + "&tenure=" + tenure
             + "&roi=" + roi
             + "&tax=" + tax
-            + "&repayAmount=" + repayAmount;
+            + "&repayAmount=" + repayAmount+
+            "&register_as="+register_as ;
         //console.log(dataString);
 
         $("#editCorporateAgency").attr("disabled", "disabled");

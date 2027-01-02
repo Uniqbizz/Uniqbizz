@@ -48,6 +48,9 @@
             .lable-width{
                 width: 18px;
             }
+            .tel-width{
+                width: 22px;
+            }
             /* for tool tip of user indication */
             .tooltip-cell {
                 position: relative;
@@ -191,18 +194,18 @@
                                                     <?php
                                                         $sql = "
                                                             SELECT 'te' AS user_type, id AS id, firstname, lastname, reference_no, registrant, country_code, contact_no, email, amount, date_of_birth, added_on, status,
-                                                            register_by, country, state, city,'NA' AS upgrade_status_val,'NA' AS upgrade_id 
+                                                            register_by, country, state, city,'NA' AS upgrade_status_val,'NA' AS upgrade_id, te_lite_flag
                                                             FROM corporate_agency 
                                                             WHERE status IN ('0', '2','4') 
                                                             UNION ALL 
                                                             SELECT 'sf' AS user_type, id AS id, firstname, lastname, reference_no, registrant, country_code, contact_no, email, amount, date_of_birth, added_on, status, 
-                                                            register_by, country, state, city,upgrade_status AS upgrade_status_val, 'NA' AS upgrade_id 
+                                                            register_by, country, state, city,upgrade_status AS upgrade_status_val, 'NA' AS upgrade_id, 'NA' AS te_lite_flag
                                                             FROM sub_franchisee 
                                                             WHERE status IN ('0', '2','4')
                                                             UNION ALL 
                                                             SELECT 'sf' AS user_type, f.sub_franchisee_id AS id, f.firstname, f.lastname, f.reference_no, f.registrant, f.country_code, 
                                                             f.contact_no, f.email, f.amount, f.date_of_birth, f.added_on, f.status, f.register_by, f.country, f.state, f.city, f.upgrade_status AS upgrade_status_val,
-                                                            su.id AS upgrade_id
+                                                            su.id AS upgrade_id, 'NA' AS te_lite_flag
                                                             FROM sub_franchisee f
                                                             LEFT JOIN sub_franchisee_upgrade su 
                                                                 ON su.sub_franchisee_id = f.sub_franchisee_id
@@ -213,7 +216,7 @@
                                                             UNION ALL 
                                                             SELECT 'te' AS user_type, f.corporate_agency_id AS id, f.firstname, f.lastname, f.reference_no, f.registrant, f.country_code, 
                                                             f.contact_no, f.email, f.amount, f.date_of_birth, f.added_on, f.status, f.register_by, f.country, f.state, f.city, f.upgrade_status AS upgrade_status_val,
-                                                            su.id AS upgrade_id
+                                                            su.id AS upgrade_id, 'NA' AS te_lite_flag
                                                             FROM corporate_agency f
                                                             LEFT JOIN techno_enterprise_upgrade su 
                                                                 ON su.techno_enterprise_id = f.corporate_agency_id
@@ -238,7 +241,18 @@
 
                                                                 echo '<tr>
                                                                     <td>' . $row['id'] . '</td>
-                                                                    <td><span class="badge bg-secondary lable-width">' . strtoupper($row['user_type']=='sf'?'f':($row['user_type']=='te'?'te':($row['user_type']=='in'?'in':''))) . '</span>&nbsp' . ucfirst($row['firstname']) . ' ' . ucfirst($row['lastname']) . '</td>
+                                                                    <td><span class="badge bg-secondary ' .
+                                                                        ($row['user_type'] == 'te' && $row['te_lite_flag'] == 1 ? 'tel-width' : 'lable-width') .
+                                                                    '">' .
+                                                                        strtoupper(
+                                                                            $row['user_type'] == 'sf' ? 'f' :
+                                                                            ($row['user_type'] == 'te' && $row['te_lite_flag'] == 1 ? 'tel' :
+                                                                            ($row['user_type'] == 'te' ? 'te' :
+                                                                            ($row['user_type'] == 'in' ? 'in' : '')))
+                                                                        ) .
+                                                                        '</span>&nbsp;' .
+                                                                        ucfirst($row['firstname']) . ' ' . ucfirst($row['lastname']) .
+                                                                    '</td>
                                                                     <td><p class="mb-1">' . $row['reference_no'] . '</p>
                                                                         <p class="mb-0">' . $row['registrant'] . '</p></td>
                                                                     <td>
@@ -412,11 +426,16 @@
                                                 <tbody>
                                                     <?php
                                                         $sql = "
-                                                            SELECT 'te' AS user_type, id, corporate_agency_id AS user_id, firstname, lastname, reference_no, registrant, country_code, contact_no, email, amount, date_of_birth, register_date, status, register_by, country, state, city,no_tc_alloted,tc_assign_status,upgrade_status as upgrade_pack 
+                                                            SELECT 'te' AS user_type, id, corporate_agency_id AS user_id, firstname, lastname, reference_no, 
+                                                            registrant, country_code, contact_no, email, amount, date_of_birth, register_date, status, 
+                                                            register_by, country, state, city,no_tc_alloted,tc_assign_status,upgrade_status as upgrade_pack,te_lite_flag 
                                                             FROM corporate_agency 
                                                             WHERE status IN ('1') 
                                                             UNION ALL 
-                                                            SELECT 'sf' AS user_type, id, sub_franchisee_id AS user_id, firstname, lastname, reference_no, registrant, country_code, contact_no, email, amount, date_of_birth, register_date, status, register_by, country, state, city,no_tc_alloted,tc_assign_status,upgrade_status as upgrade_pack 
+                                                            SELECT 'sf' AS user_type, id, sub_franchisee_id AS user_id, firstname, lastname, 
+                                                            reference_no, registrant, country_code, contact_no, email, amount, date_of_birth, 
+                                                            register_date, status, register_by, country, state, city,no_tc_alloted,tc_assign_status,
+                                                            upgrade_status as upgrade_pack, 'NA' AS te_lite_flag
                                                             FROM sub_franchisee 
                                                             WHERE status IN ('1') 
                                                             ORDER BY register_date ASC
@@ -454,9 +473,15 @@
                                                                             <span class="tooltip-msg">'.$msg .'</span>
                                                                         </td>
                                                                         <td> 
-                                                                            <span class="badge '.$rowClass.' lable-width">'
-                                                                                . strtoupper($row['user_type'] == 'sf' ? 'f' : ($row['user_type'] == 'te' ? 'te' : ($row['user_type'] == 'in' ? 'in' : ''))) . 
-                                                                            '</span>&nbsp;' . $row['firstname'] . ' ' . $row['lastname'] ;
+                                                                            <span class="badge bg-secondary ' .
+                                                                                ($row['user_type'] == 'te' && $row['te_lite_flag'] == 1 ? 'tel-width' : 'lable-width') .
+                                                                            '">' .
+                                                                            strtoupper(
+                                                                                $row['user_type'] == 'sf' ? 'f' :
+                                                                                ($row['user_type'] == 'te' && $row['te_lite_flag'] == 1 ? 'tel' :
+                                                                                ($row['user_type'] == 'te' ? 'te' :
+                                                                                ($row['user_type'] == 'in' ? 'in' : '')))
+                                                                            ) .'</span>&nbsp;' . $row['firstname'] . ' ' . $row['lastname'] ;
                                                                             if($row["tc_assign_status"] == 1){
                                                                                 echo '<small class=" d-flex justify-content-center d-block fw-bold text-success px-2 py-1 rounded" style="font-size: 12px; background-color: #e6f4ea;">
                                                                                         TC Allotted

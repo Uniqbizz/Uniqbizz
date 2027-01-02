@@ -207,13 +207,42 @@
                                                         <input type="text" class="form-control" id="gst_no" placeholder="GST NO">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-6 col-sm-12">
-                                                    <div class="form-group mb-3">
-                                                        <label class="col-form-label d-block">GST:<span class="text-danger">*</span></label>
-                                                        <div class="form-control d-flex justify-content-around">
-                                                            <label class="radio-inline mb-0 ms-3" for="wgst"><input class="gender form-check-input" type="radio" name="gstSection" id="wgst" value="male">&nbsp;&nbsp;&nbsp;Male</label>
-                                                            <label class="radio-inline mb-0 ms-3" for="wogst"><input class="gender form-check-input" type="radio" name="gstSection" id="wogst" value="female">&nbsp;&nbsp;&nbsp;Female</label>
-                                                        </div>    
+                                                <div class="row d-none" id="te_lite_div">
+                                                    <div class="col-md-4 col-sm-12">
+                                                        <div class="form-group mb-3">
+                                                            <label class="col-form-label d-block">GST:(18%)<span class="text-danger">*</span></label>
+                                                            <div class="form-control d-flex justify-content-around">
+                                                                <label class="radio-inline mb-0 ms-3" for="wgst"><input class="form-check-input gstSection" type="radio" name="gstSection" id="wgst" value="1">&nbsp;&nbsp;&nbsp;With GST</label>
+                                                                <label class="radio-inline mb-0 ms-3" for="wogst"><input class="form-check-input gstSection" type="radio" name="gstSection" id="wogst" value="0">&nbsp;&nbsp;&nbsp;Without GST</label>
+                                                            </div>    
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-12">
+                                                        <div class="form-group mb-3">
+                                                            <label class="col-form-label d-block">
+                                                                Tab:
+                                                            </label>
+    
+                                                            <div class="form-control">
+                                                                <label class="radio-inline mb-0 ms-0" for="tabSection">
+                                                                    <input
+                                                                        class="form-check-input"
+                                                                        type="checkbox"
+                                                                        name="tabSection"
+                                                                        id="tabSection"
+                                                                        value="1"
+                                                                        disabled
+                                                                    >
+                                                                    &nbsp;&nbsp;&nbsp;Tab Included
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-5 col-sm-12">
+                                                        <div class="input-block mb-3">
+                                                            <label class="col-form-label" for="total_amount">Total Amount<span class="text-danger">*</span></label>
+                                                            <input type="text" class="form-control" id="total_amount" placeholder="Amount" readonly>
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6 col-sm-12">
@@ -512,24 +541,32 @@
                     $('#business_package_amount1').removeClass('d-none');
                     $('#business_package_amount2').addClass('d-none');
                     $('.gender').prop('disabled', false);
+                    $('#te_lite_div').addClass('d-none');
                 }else if(register_type == 'sub_franchisee'){
                     $('#designation1').addClass('d-none');
                     $('#designation2').removeClass('d-none');
                     $('#business_package_amount2').removeClass('d-none');
                     $('#business_package_amount1').addClass('d-none');
                     $('.gender').prop('disabled', false);
+                    $('#te_lite_div').addClass('d-none');
                     // var business_package_amount = $('#business_package_amount2').val();
                     // $('#flex_amount').val(business_package_amount);
-                }else if(register_type == 'te_lite'){
-                    $('#designation1').prop('disabled', false);
-                    $('#designation1').removeClass('d-none');
-                    $('#designation2').addClass('d-none');
+                } else if (register_type == 'te_lite') {
+
+                    $('#designation1').addClass('d-none');
+                    $('#designation2').removeClass('d-none');
+
                     $('#business_package_amount1').prop('disabled', false);
                     $('#business_package_amount1').removeClass('d-none');
+
+                    // Show only ₹2,00,000 for TE Lite
+                    $('#business_package_amount1 option').hide();
+                    $('#business_package_amount1 option[value=""]').show();
+                    $('#business_package_amount1 option[value="200000"]').show();
+
                     $('#business_package_amount2').addClass('d-none');
+                    $('#te_lite_div').removeClass('d-none');
                     $('.gender').prop('disabled', false);
-                    // var business_package_amount = $('#business_package_amount2').val();
-                    // $('#flex_amount').val(business_package_amount);
                 }
                 // else if(register_type == 'institution'){
                 //     $('#designation1').addClass('d-none');
@@ -691,6 +728,57 @@
                     $("#transactionNo").val("");
                 }
             });
+            //te lite cal
+            function calculateTotal() {
+
+                let amount = parseFloat($('#flex_amount').val()) || 0;
+                let gst = $('input[name="gstSection"]:checked').val();
+
+                let total = amount;
+
+                // Add 18% GST only when With GST is selected
+                if (gst === '1') {
+                    total += amount * 0.18;
+                }
+
+                // Add Rs. 14,000 when Tab is selected
+                if ($('#tabSection').is(':checked')) {
+                    total += 14000;
+                }
+
+                $('#total_amount').val(total.toFixed(2));
+            }
+
+            // GST selection
+            $('input[name="gstSection"]').on('change', function () {
+
+                if ($('#wgst').is(':checked')) {
+
+                    // Enable Tab when With GST is selected
+                    $('#tabSection').prop('disabled', false);
+
+                } else {
+
+                    // Disable and uncheck Tab when Without GST is selected
+                    $('#tabSection')
+                        .prop('checked', false)
+                        .prop('disabled', true);
+                }
+
+                calculateTotal();
+
+            });
+
+            // Tab selection
+            $('#tabSection').on('change', function () {
+                calculateTotal();
+            });
+
+            // Amount change
+            $('#flex_amount').on('input', function () {
+                calculateTotal();
+            });
+
         </script>
         
     </body>

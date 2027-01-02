@@ -84,6 +84,28 @@ if($user_type == 'te'){
             $assign_roi=$row['roi']??null;
             $assign_tax=$row['tax']??null;
             $assign_repay_amount=$row['repay_amount']??null;
+            $te_lite_flag=$row['te_lite_flag']??null;
+            if ($te_lite_flag == 1) {
+
+                $stmt = $conn->prepare("
+                    SELECT 
+                        id,
+                        te_id,
+                        gst_check,
+                        tab_check,
+                        total_amount,
+                        created_date
+                    FROM te_lite_additional_details
+                    WHERE te_id = :te_id
+                    LIMIT 1
+                ");
+
+                $stmt->execute([
+                    ':te_id' => $fid
+                ]);
+
+                $teLiteData = $stmt->fetch(PDO::FETCH_ASSOC);
+            }
             // $complimentary=$row['complimentary'];
             // $converted=$row['converted'];
 
@@ -145,7 +167,30 @@ if($user_type == 'te'){
                     $reference_no_fname = $super_techno_enterprise['firstname'];
                     $reference_no_lname = $super_techno_enterprise['lastname'];
                 }
-            } else {
+            } else if ($reference_id == "MF") {
+                // business Mentor name
+                $business_mentors = $conn->prepare("SELECT firstname, lastname, reference_no FROM master_franchisee where master_franchisee_id='" . $reference_no . "'");
+                $business_mentors->execute();
+                //print_r($business_mentors);
+                $business_mentors->setFetchMode(PDO::FETCH_ASSOC);
+                if ($business_mentors->rowCount() > 0) {
+                    $business_mentor = $business_mentors->fetch();
+                    $reference_no_fname = $business_mentor['firstname'];
+                    $reference_no_lname = $business_mentor['lastname'];
+                    // $business_trainees_reference_no = $business_trainee['reference_no'];
+                }
+            } else if ($reference_id == "SF") {
+                // business development manger name
+                $business_development_manager = $conn->prepare("SELECT firstname, lastname FROM sponsor_franchisee where sponsor_franchisee_id='" . $reference_no . "'");
+                $business_development_manager->execute();
+                $business_development_manager->setFetchMode(PDO::FETCH_ASSOC);
+                if ($business_development_manager->rowCount() > 0) {
+                    $business_development_manager = $business_development_manager->fetch();
+                    $reference_no_fname = $business_development_manager['firstname'];
+                    $reference_no_lname = $business_development_manager['lastname'];
+                    // $business_trainees_reference_no = $business_trainee['reference_no'];
+                }
+            }else{
                 // business_consultant name
                 $business_consultants = $conn->prepare("SELECT firstname, lastname FROM business_consultant where business_consultant_id='" . $reference_no . "'");
                 $business_consultants->execute();
@@ -211,6 +256,7 @@ if($user_type == 'te'){
             $comm_per=$row['current_commission_per']??null;
             $ins_per=$row['current_incentive_per']??null;
             $f_status=$row['status'];
+            
             // $complimentary=$row['complimentary'];
             // $converted=$row['converted'];
 
@@ -321,7 +367,6 @@ if($user_type == 'te'){
         }
     }
 }
-
 
 ?>
 
@@ -496,7 +541,45 @@ if($user_type == 'te'){
                                             <?php
                                                 }
                                             ?>
-                                            
+                                            <div class="row <?= $te_lite_flag==1?'':'d-none' ?>" id="te_lite_div">
+                                                <div class="col-md-4 col-sm-12">
+                                                    <div class="form-group mb-3">
+                                                        <label class="col-form-label d-block">GST:(18%)<span class="text-danger">*</span></label>
+                                                        <div class="form-control d-flex justify-content-around">
+                                                            <label class="radio-inline mb-0 ms-3" for="wgst"><input class="form-check-input gstSection" type="radio" name="gstSection" id="wgst" value="1" <?= $teLiteData['gst_check'] == 1?'checked':'' ?> disabled>&nbsp;&nbsp;&nbsp;With GST</label>
+                                                            <label class="radio-inline mb-0 ms-3" for="wogst"><input class="form-check-input gstSection" type="radio" name="gstSection" id="wogst" value="0" <?= $teLiteData['gst_check'] == 0?'checked':'' ?> disabled>&nbsp;&nbsp;&nbsp;Without GST</label>
+                                                        </div>    
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-sm-12">
+                                                    <div class="form-group mb-3">
+                                                        <label class="col-form-label d-block">
+                                                            Tab:
+                                                        </label>
+
+                                                        <div class="form-control">
+                                                            <label class="radio-inline mb-0 ms-0" for="tabSection">
+                                                                <input
+                                                                    class="form-check-input"
+                                                                    type="checkbox"
+                                                                    name="tabSection"
+                                                                    id="tabSection"
+                                                                    value="1"
+                                                                    <?= $teLiteData['tab_check'] == 1?'checked':'' ?>
+                                                                    disabled
+                                                                >
+                                                                &nbsp;&nbsp;&nbsp;Tab Included
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-5 col-sm-12">
+                                                    <div class="input-block mb-3">
+                                                        <label class="col-form-label" for="total_amount">Total Amount<span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="total_amount" placeholder="Amount" value="<?= $teLiteData['total_amount'] ?>" readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="col-md-6 col-sm-12">
                                                 <div class="input-block mb-3">
                                                     <div class="mb-3">
@@ -893,7 +976,8 @@ if($user_type == 'te'){
                                         <input type="hidden" id="ref_id" name="ref_id" value="<?php echo $reference_no; ?>">
                                         <input type="hidden" id="editfor" name="editfor" value="<?php echo $editfor; ?>">
                                         <input type="hidden" id="id" name="id" value="<?php echo $id; ?>">
-                                        <input type="hidden" id="registered" name="registered" value="<?php echo $user_type; ?>">
+                                        <input type="hidden" id="registered" name="registered"
+                                            value="<?= $user_type == 'te' ? ($te_lite_flag == 1 ? 'tel' : $user_type) : $user_type ?>">
 
                                         <div class="submit-section d-flex justify-content-center mb-4">
                                             <button type="submit" class="btn btn-primary px-5 py-2" id="editCorporateAgency">Submit</button>
