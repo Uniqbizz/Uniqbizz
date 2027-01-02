@@ -545,6 +545,8 @@
                 }else if(register_type == 'sub_franchisee'){
                     $('#designation1').addClass('d-none');
                     $('#designation2').removeClass('d-none');
+                    // Remove Super Techno Enterprise option
+                    $('#designation2 option[value="super_techno_enterprise"]').remove();
                     $('#business_package_amount2').removeClass('d-none');
                     $('#business_package_amount1').addClass('d-none');
                     $('.gender').prop('disabled', false);
@@ -555,6 +557,13 @@
 
                     $('#designation1').addClass('d-none');
                     $('#designation2').removeClass('d-none');
+
+                    // Add Super Techno Enterprise option if it doesn't already exist
+                    if ($('#designation2 option[value="super_techno_enterprise"]').length === 0) {
+                        $('#designation2').append(
+                            '<option value="super_techno_enterprise">Super Techno Enterprise</option>'
+                        );
+                    }
 
                     $('#business_package_amount1').prop('disabled', false);
                     $('#business_package_amount1').removeClass('d-none');
